@@ -19,18 +19,17 @@ services:
     build:
       context: ./apps/api
     environment:
-      NODE_ENV: development
+      APP_ENV: development
       PORT: 5000
       DATABASE_URL: postgresql://hanlearn:hanlearn@postgres:5432/hanlearn?schema=public
       JWT_ACCESS_SECRET: local-access-secret-change-me
-      JWT_REFRESH_SECRET: local-refresh-secret-change-me
       FRONTEND_URL: http://localhost:5173
       UPLOAD_DIR: /app/uploads
     volumes:
       - hanlearn_uploads:/app/uploads
     ports:
       - "5000:5000"
-    command: ["sh", "-c", "npx prisma db push && node dist/prisma/seed.js && node dist/src/server.js"]
+    command: ["sh", "-c", "hanlearn-seed && hanlearn-api"]
     depends_on:
       postgres:
         condition: service_healthy

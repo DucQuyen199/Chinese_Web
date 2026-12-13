@@ -63,7 +63,7 @@ Authorization is enforced by the API. Frontend route guards improve UX but are n
 - Logout with refresh-token revocation.
 - Current-user endpoint and client session bootstrap.
 - Active-account check and role-aware access.
-- Password hashing with bcryptjs.
+- Password hashing with bcrypt (cost 12).
 - Account/profile, settings, notifications, and personal learning state.
 
 ### 3.3 Courses and lessons
@@ -153,10 +153,10 @@ Browser
 React + Vite (apps/web)
   │ Axios, JSON, httpOnly refresh cookie
   ▼
-Express API (apps/api)
-  │ routes → middleware → controllers → services
+Rust API (apps/api, Axum)
+  │ routes → middleware → handlers → services
   ▼
-Prisma ORM
+SQLx
   │
   ▼
 PostgreSQL
@@ -170,26 +170,26 @@ PostgreSQL
 | Styling | Tailwind CSS 4 and project CSS |
 | Client state/data | React Router, TanStack Query, Zustand, Axios |
 | UI/form | React Hook Form, Zod, Lucide React, Recharts |
-| Backend | Node.js 22, Express 4, TypeScript |
-| Persistence | PostgreSQL 16, Prisma 6 |
-| Security | JWT, bcryptjs, Helmet, CORS, rate limiting |
-| Operations | Pino, Multer, Docker Compose, Nginx |
-| Tests | Vitest |
+| Backend | Rust, Axum 0.8, Tokio |
+| Persistence | PostgreSQL 16, SQLx 0.8 with versioned SQL migrations |
+| Security | JWT (HS256), bcrypt, security headers, CORS, rate limiting |
+| Operations | tracing, multipart uploads, Docker Compose, Nginx |
+| Tests | Vitest (web), cargo test (API) |
 
 ### 5.2 Backend request flow
 
 ```text
 HTTP request
   → route
-  → authentication/role middleware
-  → Zod validation
-  → controller
+  → authentication/role middleware or extractor
+  → input validation (validation.rs)
+  → handler
   → service/business rule
-  → Prisma query/transaction
+  → SQLx query/transaction
   → response envelope
 ```
 
-Controllers should remain thin. Business rules belong in services. Untrusted input is validated at the API boundary.
+Handlers should remain thin. Business rules belong in services. Untrusted input is validated at the API boundary.
 
 ### 5.3 Repository layout
 
@@ -200,14 +200,18 @@ apps/web/
   src/pages/        route-level screens
   src/stores/       Zustand stores
 
-apps/api/
-  prisma/           schema, seed, vocabulary and HSK data
-  src/config/       environment parsing
-  src/controllers/  HTTP adapters
-  src/middleware/   auth, validation and errors
+apps/api/           (see apps/api/README.md)
+  migrations/       versioned SQL migrations
+  data/             vocabulary decks for the seed
   src/routes/       endpoint registration
-  src/services/     business logic
-  src/utils/        tokens and HTTP helpers
+  src/handlers/     HTTP adapters
+  src/services/     business logic and SQL
+  src/dto/          request inputs and response shapes
+  src/models/       database rows and enums
+  src/middleware/   auth, rate limit, security headers
+  src/seed/         demo and reference data
+  src/utils/        tokens, passwords, ids, time
+  tests/            HTTP tests
 
 ops/                Nginx and tunnel examples
 docker-compose.yml  local stack
@@ -276,7 +280,7 @@ POST /api/v1/media/upload accepts multipart/form-data and is restricted to admin
 
 ## 7. Data model
 
-The Prisma schema currently includes:
+The database schema (apps/api/migrations) currently includes:
 
 - Identity: User, UserProfile, Role, Permission, UserRole, RefreshToken, AuditLog.
 - Catalog: Course, CourseLevel, CourseCategory, Module, Lesson, LessonSection, LessonContentBlock.
@@ -294,15 +298,15 @@ Schema changes must be reviewed for indexes, constraints, cascade behavior, priv
 
 | Variable | Development default | Purpose |
 | --- | --- | --- |
-| NODE_ENV | development | Runtime mode |
+| APP_ENV (or NODE_ENV) | development | Runtime mode |
 | PORT | 5000 | API port |
 | DATABASE_URL | Local PostgreSQL URL | Database connection |
 | JWT_ACCESS_SECRET | Local placeholder | Access-token signing secret |
-| JWT_REFRESH_SECRET | Local placeholder | Refresh-token signing secret |
 | JWT_ACCESS_EXPIRES_IN | 15m | Access-token lifetime |
 | JWT_REFRESH_EXPIRES_IN | 30d | Refresh-token lifetime |
 | FRONTEND_URL | http://localhost:5173 | Allowed browser origin |
 | UPLOAD_DIR | ./uploads | Media storage path |
+| RUST_LOG | info,sqlx=warn | Log filter |
 
 ### 8.2 Web environment
 
@@ -317,6 +321,7 @@ Never place server secrets in VITE_* variables.
 ### 9.1 Requirements
 
 - Node.js 22+ and npm.
+- Rust 1.85+ (rustup).
 - Docker Compose v2.
 - PostgreSQL 16 when not using Docker.
 - A modern browser.
@@ -328,7 +333,6 @@ npm install
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 docker compose up -d postgres
-npm run db:generate
 npm run db:migrate
 npm run db:seed
 npm run dev
@@ -343,13 +347,12 @@ The web app runs at http://localhost:5173; the API runs at http://localhost:5000
 | Command | Purpose |
 | --- | --- |
 | npm run dev | Start web and API |
-| npm run build | Build all workspaces |
-| npm run typecheck | Type-check all workspaces |
-| npm run lint | Run ESLint |
-| npm test | Run tests |
-| npm run db:generate | Generate Prisma Client |
-| npm run db:migrate | Development prisma db push |
-| npm run db:seed | Load reference/demo data |
+| npm run build | Build the web app and the API (release) |
+| npm run typecheck | Type-check the web app, cargo check the API |
+| npm run lint | ESLint, Clippy and rustfmt |
+| npm test | Vitest and cargo test |
+| npm run db:migrate | Apply pending SQL migrations |
+| npm run db:seed | Apply migrations and load reference/demo data |
 
 ### 9.4 Demo accounts
 
@@ -380,7 +383,7 @@ Demo credentials must never be used in public environments.
 
 A feature is ready for review when:
 
-- TypeScript, lint, tests, and production build pass.
+- Type checks, lint (ESLint, Clippy), tests, and production build pass.
 - Loading, empty, success, and error states are handled.
 - API validation and authorization are covered.
 - Sensitive fields are not returned unnecessarily.
@@ -398,7 +401,7 @@ npm test
 npm run build
 ```
 
-The current development migration command uses prisma db push. Production must adopt reviewed, versioned migrations before handling real data.
+Schema changes ship as reviewed, versioned SQL migrations in apps/api/migrations; the API applies pending migrations on start.
 
 ## 12. Production readiness
 

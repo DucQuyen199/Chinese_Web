@@ -6,4 +6,5 @@ dist
 .DS_Store
 coverage
 *.log
-apps/api/prisma/dev.db
+apps/api/target
+apps/api/uploads

@@ -1,0 +1,53 @@
+[package]
+name = "hanlearn-api"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "HanLearn REST API (Axum + SQLx + PostgreSQL)"
+license = "Apache-2.0"
+publish = false
+default-run = "hanlearn-api"
+
+[lib]
+name = "hanlearn_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hanlearn-api"
+path = "src/main.rs"
+
+[[bin]]
+name = "hanlearn-seed"
+path = "src/bin/seed.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["multipart", "macros"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+bcrypt = "0.17"
+cookie = "0.18"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+cuid2 = "0.1"
+dotenvy = "0.15"
+hex = "0.4"
+jsonwebtoken = "9"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "chrono", "json", "macros", "migrate"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "fs", "io-util"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "set-header", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = "2"
+
+[dev-dependencies]
+http-body-util = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

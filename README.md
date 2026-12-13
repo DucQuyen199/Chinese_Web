@@ -2,6 +2,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Node.js: 22+](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
+[![Rust: 1.85+](https://img.shields.io/badge/Rust-1.85%2B-DEA584.svg)](https://www.rust-lang.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
 
 HanLearn (repository name: **Chinese_Web**) is an open-source, self-hostable Chinese-learning platform for Vietnamese learners. It supports structured courses, four-skill practice, vocabulary review, HSK learning, Chinese characters, grammar, progress tracking, and administration.
@@ -26,13 +27,13 @@ For the complete product, API, data model, architecture, configuration, and acce
 
 - React 18, TypeScript, Vite 6, Tailwind CSS 4.
 - React Router, TanStack Query, Zustand, Axios, Zod, React Hook Form.
-- Node.js 22, Express 4, Prisma 6, PostgreSQL 16.
-- JWT, bcryptjs, Helmet, CORS, rate limiting, Pino, Multer.
-- Docker Compose, Nginx, and Vitest.
+- Rust, Axum 0.8, SQLx 0.8, PostgreSQL 16 (API in `apps/api`).
+- JWT, bcrypt, security headers, CORS, rate limiting, tracing, multipart uploads.
+- Docker Compose, Nginx, Vitest and `cargo test`.
 
 ## Quick start
 
-Requirements: Node.js 22+, npm, and Docker Compose v2.
+Requirements: Node.js 22+ and npm (web), Rust 1.85+ via rustup (API), and Docker Compose v2.
 
 Clone and install:
 
@@ -62,7 +63,6 @@ Start PostgreSQL and seed development data:
 
 ```bash
 docker compose up -d postgres
-npm run db:generate
 npm run db:migrate
 npm run db:seed
 npm run dev
@@ -82,20 +82,19 @@ For a full Docker stack:
 docker compose up --build
 ```
 
-The development migration command currently uses Prisma db push. Use reviewed, versioned migrations before production.
+Database migrations are versioned SQL files in `apps/api/migrations` and run automatically when the API starts. See [apps/api/README.md](apps/api/README.md) for the API layout and commands.
 
 ## Development commands
 
 | Command | Purpose |
 | --- | --- |
 | npm run dev | Start web and API |
-| npm run build | Build all workspaces |
-| npm run typecheck | Type-check all workspaces |
-| npm run lint | Run ESLint |
-| npm test | Run tests |
-| npm run db:generate | Generate Prisma Client |
-| npm run db:migrate | Synchronize the development schema |
-| npm run db:seed | Load demo/reference data |
+| npm run build | Build the web app and the API (release) |
+| npm run typecheck | Type-check the web app, `cargo check` the API |
+| npm run lint | ESLint, Clippy and rustfmt |
+| npm test | Vitest and `cargo test` |
+| npm run db:migrate | Apply pending SQL migrations |
+| npm run db:seed | Apply migrations and load demo/reference data |
 
 ## Demo accounts
 
@@ -119,7 +118,7 @@ Demo credentials are for local development only. Replace or disable them before 
 
 ```text
 apps/web/       React/Vite frontend
-apps/api/       Express API, Prisma schema, seed data
+apps/api/       Rust API (Axum + SQLx), SQL migrations, seed data
 ops/            Nginx and tunnel examples
 docs/           Detailed project specification
 docker-compose.yml

@@ -6,10 +6,9 @@ services:
   api:
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      APP_ENV: production
       FRONTEND_URL: ${FRONTEND_URL:-https://learn.featai.tech}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
     ports: !reset []
 
   web:

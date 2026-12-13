@@ -3,16 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "description": "HanLearn Chinese learning platform monorepo",
-  "workspaces": ["apps/*"],
+  "workspaces": ["apps/web"],
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,green \"npm run dev --workspace @hanlearn/api\" \"npm run dev --workspace @hanlearn/web\"",
-    "build": "npm run build --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
-    "lint": "npm run lint --workspaces",
-    "test": "npm run test --workspaces",
-    "db:generate": "npm run db:generate --workspace @hanlearn/api",
-    "db:migrate": "npm run db:migrate --workspace @hanlearn/api",
-    "db:seed": "npm run db:seed --workspace @hanlearn/api"
+    "dev": "concurrently -n api,web -c blue,green \"npm run api:dev\" \"npm run dev --workspace @hanlearn/web\"",
+    "api:dev": "cd apps/api && cargo run --bin hanlearn-api",
+    "build": "npm run build --workspace @hanlearn/web && cargo build --release --manifest-path apps/api/Cargo.toml",
+    "typecheck": "npm run typecheck --workspace @hanlearn/web && cargo check --all-targets --manifest-path apps/api/Cargo.toml",
+    "lint": "npm run lint --workspace @hanlearn/web && cargo clippy --all-targets --manifest-path apps/api/Cargo.toml -- -D warnings && cargo fmt --check --manifest-path apps/api/Cargo.toml",
+    "test": "npm run test --workspace @hanlearn/web && cargo test --manifest-path apps/api/Cargo.toml",
+    "db:migrate": "cd apps/api && cargo run --bin hanlearn-seed -- --migrate-only",
+    "db:seed": "cd apps/api && cargo run --bin hanlearn-seed"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

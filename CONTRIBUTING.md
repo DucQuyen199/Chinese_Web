@@ -17,8 +17,8 @@ Please read and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Be respectful, 
 
 Requirements:
 
-- Node.js 22 or newer
-- npm
+- Node.js 22 or newer and npm (web app)
+- Rust 1.85 or newer, installed with rustup (API)
 - Docker Compose v2 and PostgreSQL 16 for the full local stack
 
 ```bash
@@ -27,7 +27,6 @@ cd Chinese_Web
 npm install
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
-npm run db:generate
 npm run db:migrate
 npm run db:seed
 npm run dev
@@ -91,17 +90,17 @@ Keep pull requests reviewable. If a change is large, split it into logically ind
 
 ### Backend
 
-- Follow the route → middleware → controller → service → Prisma flow.
-- Validate untrusted input at the API boundary with Zod.
+- Follow the route → middleware → handler → service → SQLx flow in `apps/api` (see `apps/api/README.md`).
+- Validate untrusted input at the API boundary (Zod in the web app, `validation.rs` in the API).
 - Enforce authentication and authorization on the server, not only in the UI.
-- Use safe, parameterized Prisma queries and avoid leaking sensitive fields in responses.
+- Use parameterized SQLx queries (never format user input into SQL) and avoid leaking sensitive fields in responses.
 - Add tests for authentication, authorization, validation, transactions, and failure cases.
 
 ### Database
 
 - Review schema changes for indexes, constraints, cascade behavior, and data privacy.
 - Update seed data only when it is deterministic and safe for local development.
-- Do not use `prisma db push` as a production release strategy; use reviewed, versioned migrations for production.
+- Add schema changes as new, reviewed SQL files in `apps/api/migrations`; never edit a migration that has been released.
 - Document any backfill, rollback, or data-loss risk in the pull request.
 
 ## Issues and security reports
