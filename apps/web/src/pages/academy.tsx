@@ -1,0 +1,465 @@
+import { Examples } from '../components/examples';
+import { SiteHeader } from '../components/navigation';
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Check, LockKeyhole, LibraryBig } from 'lucide-react';
+import { contexts, starts } from '../courseData';
+import { Scene } from './scene';
+import { useMaterials, type Materials } from '../materials';
+import { useAuthStore } from '../stores/auth.store';
+import { RecordVoice, Sound, Trace } from './practice';
+import { StudyFooter, Pic, icons, scenes } from '../components/study';
+import pictures from '../pictures.json';
+import './academy.css';
+const imageFor = (word: string) => (pictures.words as Record<string, string>)[word];
+
+function toneHint(pinyin: string) {
+  const mark = pinyin.normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/)?.[0];
+  const labels: Record<string, string> = {
+    '\u0304': 'Thanh 1 · Cao, ngang',
+    '\u0301': 'Thanh 2 · Đi lên',
+    '\u030c': 'Thanh 3 · Xuống rồi lên',
+    '\u0300': 'Thanh 4 · Đi xuống',
+  };
+  return mark ? labels[mark] : 'Thanh nhẹ';
+}
+const skills = ['Từ vựng', 'Nghe', 'Nói', 'Đọc', 'Viết'];
+const routes = ['words', 'listening', 'speaking', 'reading', 'writing'];
+function shuffled<T>(items: T[]) {
+  const list = items.slice();
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[j], list[i]] = [list[i], list[j]];
+  }
+  return list;
+}
+function Choice({ answers, done }: { answers: string[]; done: () => void }) {
+  const [choices] = useState(() =>
+    shuffled([
+      answers[0],
+      ...shuffled([...new Set(answers.slice(1))].filter((a) => a !== answers[0])).slice(0, 3),
+    ]),
+  );
+  const [picked, set] = useState('');
+  return (
+    <>
+      <div className="hl-grid">
+        {choices.map((a) => (
+          <button
+            key={a}
+            className={picked === a ? (a === answers[0] ? 'hl-right' : 'hl-wrong') : ''}
+            disabled={picked === answers[0]}
+            onClick={() => {
+              set(a);
+              if (a === answers[0]) done();
+            }}
+          >
+            {a}
+          </button>
+        ))}
+      </div>
+      <p role="status">{picked && (picked === answers[0] ? 'Chính xác!' : 'Chưa đúng, thử lại nhé.')}</p>
+    </>
+  );
+}
+function Compose({ text, done }: { text: string; done: () => void }) {
+  const goal = text.replace(/[，、。？！]/g, '');
+  const [chars] = useState(() => shuffled([...goal]));
+  const [ids, set] = useState<number[]>([]);
+  const current = ids.map((i) => chars[i]).join('');
+  return (
+    <>
+      <p>Sắp xếp chữ thành câu theo mẫu đã học.</p>
+      <h2 lang="zh">{current || '…'}</h2>
+      <div className="hl-row">
+        {chars.map((c, i) => (
+          <button
+            key={i}
+            disabled={ids.includes(i)}
+            onClick={() => {
+              set([...ids, i]);
+              if (current + c === goal) done();
+            }}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+      <button onClick={() => set(ids.slice(0, -1))}>Xóa chữ cuối</button>
+      {!goal.startsWith(current) && (
+        <p>
+          Kiểm tra lại trật tự từ. <bdi>{text}</bdi>
+        </p>
+      )}
+    </>
+  );
+}
+export function Academy() {
+  const { user, isBootstrapping } = useAuthStore();
+  const { pathname, search } = useLocation();
+  const params = new URLSearchParams(search);
+  const level = [1, 2, 3, 4].find((l) => l === Number(params.get('level'))) || 1;
+  const lesson = Math.min(
+    starts[level] - starts[level - 1],
+    Math.max(0, parseInt(params.get('lesson') || '0') || 0),
+  );
+  const locked = !user && (params.get('scene') === '1' || (lesson > 0 && (level !== 1 || lesson > 3)));
+  const { data, isError, refetch } = useMaterials(!locked);
+  if (isBootstrapping) return <p role="status">Đang mở bài học…</p>;
+  if (locked) return <Navigate replace to={'/login?next=' + encodeURIComponent(pathname + search)} />;
+  return (
+    <>
+      <SiteHeader />
+      {isError ? (
+        <main className={lesson ? 'hl-school hl-session' : 'hl-school'}>
+          <p role="alert">Chưa tải được bài học.</p>
+          <button onClick={() => void refetch()}>Thử lại</button>
+          <Link to={'/login?next=' + encodeURIComponent(pathname + search)}>Đăng nhập lại</Link>
+        </main>
+      ) : data ? (
+        <Course
+          key={user?.id || 'guest'}
+          level={level}
+          lesson={lesson}
+          materials={data}
+          guest={!user}
+          storage={'hanlearn-hsk-v1-' + (user?.id || 'guest')}
+        />
+      ) : (
+        <main className="hl-school" role="status">
+          Đang tải bài học…
+        </main>
+      )}
+      <StudyFooter />
+    </>
+  );
+}
+function Course({
+  storage,
+  materials,
+  guest,
+  level,
+  lesson,
+}: {
+  storage: string;
+  materials: Materials;
+  guest: boolean;
+  level: number;
+  lesson: number;
+}) {
+  const { deck, notes, units, titles } = materials;
+  const [params, go] = useSearchParams();
+  const start = starts[level - 1],
+    end = starts[level];
+
+  const unit = start + lesson - 1;
+  const skill = Math.max(0, routes.indexOf(params.get('mode') || ''));
+  const pos = Math.min(10, Math.max(0, parseInt(params.get('item') || '0') || 0));
+  const [resume, setResume] = useState(() => {
+    try {
+      return localStorage.getItem(storage + '-last') || '';
+    } catch {
+      return '';
+    }
+  });
+  useEffect(() => {
+    if (!lesson) return;
+    const url = '/hoc?' + params.toString();
+    setResume(url);
+    try {
+      localStorage.setItem(storage + '-last', url);
+    } catch {
+      setError(true);
+    }
+  }, [params, lesson, storage]);
+  const [page, setPage] = useState(0);
+
+  const [saved, setSaved] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(storage) || '{}');
+    } catch {
+      return {};
+    }
+  });
+  const [error, setError] = useState(false);
+  const id = (u: number, s: number, i: number) => [u, s, i].join('-');
+  const count = (u: number, s: number) =>
+    Array.from({ length: 11 }, (_, i) => (saved[id(u, s, i)] ? 1 : 0)).filter(Boolean).length;
+  const total = (u: number) => [1, 2, 3, 4].reduce((n, s) => n + count(u, s), 0);
+  const jump = (l: number, n = 0, s = skill, i = 0, replace = false) => {
+    setPassed('');
+
+    setPage(n ? Math.floor((n - 1) / 12) : l === level && !lesson ? page : 0);
+    go({ level: String(l), lesson: String(n), mode: routes[s], item: String(i) }, { replace });
+    window.scrollTo(0, 0);
+  };
+  const key = id(unit, skill, pos);
+  const done = () => {
+    const next = { ...saved, [key]: true };
+    setSaved(next);
+    try {
+      localStorage.setItem(storage, JSON.stringify(next));
+    } catch {
+      setError(true);
+    }
+  };
+  const offset = Math.min(page, Math.floor((end - start - 1) / 12)) * 12;
+  const u = units[unit];
+  const items = deck.slice(unit * 10, unit * 10 + 10);
+  const sentence = pos === 10;
+  const w = sentence ? { ...u, a: (guest ? '/trial/s' : '/members/audio/s') + unit + '.mp3' } : items[pos];
+  const context = w && contexts[w.z + w.v];
+  const answers = sentence ? units.slice(start, end) : items;
+  const [passed, setPassed] = useState('');
+  function finish() {
+    setPassed(key);
+    done();
+  }
+  const passedNow = passed === key;
+  if (params.get('scene') === '1')
+    return <Scene s={materials.scenes[level - 1]} key={level} level={level} storage={storage} />;
+
+  return (
+    <main className={lesson ? 'hl-school hl-session' : 'hl-school'}>
+      {error && <p role="alert">Không lưu được tiến độ. Kiểm tra bộ nhớ trình duyệt.</p>}
+      {!lesson ? (
+        <>
+          <section className="hl-intro hl-cover-intro">
+            <img alt="" width="800" height="400" src={'/course-media/level-' + level + '.webp'} />
+            <small>TIẾNG TRUNG • HSK 1–4</small>
+            <h1>Chọn bài học</h1>
+            {guest ? (
+              <div className="hl-trial">
+                <p>Học thử miễn phí 3 bài đầu HSK 1 với đủ 4 kỹ năng.</p>
+                <Link to={'/login?next=' + encodeURIComponent('/hoc' + (params.size ? '?' + params : ''))}>
+                  Đăng nhập để mở 120 bài <ArrowRight size={16} />
+                </Link>
+              </div>
+            ) : (
+              <p>Chọn cấp độ và kỹ năng, rồi mở bài bạn muốn học.</p>
+            )}
+            {resume.startsWith('/hoc?') && (
+              <Link to={resume}>
+                Tiếp tục bài gần nhất <ArrowRight size={17} />
+              </Link>
+            )}
+            <div className="hl-row">
+              {[1, 2, 3, 4].map((l) => (
+                <button key={l} aria-pressed={l === level} onClick={() => jump(l)}>
+                  HSK {l}
+                </button>
+              ))}
+            </div>
+          </section>
+          <div className="hl-row hl-modes">
+            {skills.map((s, i) => (
+              <button key={s} aria-pressed={skill === i} onClick={() => jump(level, 0, i)}>
+                <Pic id={icons[i]} size={23} />
+                {s}
+              </button>
+            ))}
+          </div>
+          <Link className="hl-note" to={'/hoc?scene=1&level=' + level}>
+            <Pic id={scenes[level - 1]} size={26} /> Bài tổng hợp HSK {level} · Hội thoại và đọc hiểu{' '}
+            {guest ? <LockKeyhole aria-label="Cần đăng nhập" size={18} /> : <ArrowRight size={17} />}
+          </Link>
+          <h2 id="hl-list">
+            HSK {level} · {end - start} bài
+          </h2>
+          <div className="hl-row hl-pages" aria-label="Nhóm bài học">
+            {Array.from({ length: Math.ceil((end - start) / 12) }, (_, n) => (
+              <button key={n} aria-pressed={n * 12 === offset} onClick={() => setPage(n)}>
+                Bài {n * 12 + 1}–{Math.min(end - start, n * 12 + 12)}
+              </button>
+            ))}
+          </div>
+          <div className="hl-grid hl-lessons">
+            {titles.slice(start, Math.min(end, start + offset + 12)).map((title, i) =>
+              i < offset ? null : (
+                <button
+                  className={'hl-unit' + (!units[start + i] ? ' hl-locked' : '')}
+                  key={start + i}
+                  onClick={() => jump(level, i + 1)}
+                >
+                  <Pic id={pictures.lessons[start + i]} size={45} />
+                  <small>
+                    BÀI {i + 1} ·{' '}
+                    {!units[start + i] ? 'ĐÃ KHÓA' : guest ? 'HỌC THỬ' : total(start + i) + '/44 hoạt động'}
+                  </small>
+                  <strong>{title}</strong>
+                  {units[start + i] ? (
+                    <>
+                      <span lang="zh">{units[start + i].z}</span>
+                      <progress value={total(start + i)} max={44} />
+                    </>
+                  ) : (
+                    <span>
+                      <LockKeyhole size={15} /> Đăng nhập để học
+                    </span>
+                  )}
+                </button>
+              ),
+            )}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="hl-title">
+            {guest && (
+              <Link className="hl-unlock" to={'/login?next=' + encodeURIComponent('/hoc?' + params)}>
+                Học thử {lesson}/3 · Đăng nhập
+              </Link>
+            )}
+            <button
+              onClick={() => {
+                jump(level);
+                setPage(Math.floor((lesson - 1) / 12));
+              }}
+            >
+              <LibraryBig size={17} /> HSK {level} · Danh sách bài
+            </button>
+            <h1>
+              Bài {lesson} · {u.t}
+            </h1>
+          </div>
+          <div className="hl-row hl-modes">
+            {skills.map((s, i) => (
+              <button key={s} aria-pressed={skill === i} onClick={() => jump(level, lesson, i)}>
+                <Pic id={icons[i]} size={22} />
+                {s} {i > 0 && <span>{count(unit, i) + '/11'}</span>}
+              </button>
+            ))}
+          </div>
+          <div className="hl-row hl-steps" aria-label="Chọn từ hoặc câu mẫu">
+            {[...items, u].map((_, i) => (
+              <button key={i} aria-pressed={pos === i} onClick={() => jump(level, lesson, skill, i, true)}>
+                {i === 10 ? 'Câu mẫu' : i + 1}
+                {saved[id(unit, skill, i)] && <Check size={13} />}
+              </button>
+            ))}
+          </div>
+          <section
+            key={key}
+            className={'hl-card hl-current' + (skill === 4 && !sentence ? ' hl-tracing' : '')}
+          >
+            <small>
+              {skills[skill].toUpperCase()} · {sentence ? 'CÂU MẪU' : 'TỪ ' + (pos + 1) + ' / 10'}
+            </small>
+            {skill === 1 && <p>Nghe và chọn {sentence ? 'nghĩa của câu' : 'chữ Hán tương ứng'}.</p>}
+            {(skill !== 1 || passedNow) && !(skill === 4 && sentence && !passedNow) && (
+              <>
+                {(skill === 0 || skill === 2 || passedNow) && (
+                  <Pic id={sentence ? pictures.lessons[unit] : imageFor(w.z)} size={sentence ? 48 : 70} />
+                )}
+                <h2 lang="zh" className={sentence ? '' : 'hl-word'}>
+                  {w.z}
+                </h2>
+              </>
+            )}
+            {(passedNow ||
+              skill === 0 ||
+              skill === 2 ||
+              (!sentence && skill === 4) ||
+              (skill === 3 && context)) && (
+              <div className="hl-pinyin">
+                <b>{w.p.replace(/ ([，。？！、])/g, '$1')}</b>
+                {!sentence && w.z.length === 1 && (skill === 0 || skill === 2 || passedNow) && (
+                  <span>{toneHint(w.p)}</span>
+                )}
+              </div>
+            )}
+            {context && skill !== 1 && <p>{context}</p>}
+            {((skill !== 1 && skill !== 3) || passedNow) && <p>{w.v}</p>}
+            {(skill !== 3 || passedNow) && <Sound src={w.a} />}
+            {sentence && (skill === 0 || passedNow) && (
+              <aside className="hl-note">
+                <strong>Ghi nhớ</strong>
+                <p>{notes[unit]}</p>
+                <Examples rows={materials.examples[unit]} />
+              </aside>
+            )}
+            {!sentence && skill === 0 && (
+              <button onClick={() => jump(level, lesson, 0, 10, true)}>Xem 3 câu ví dụ</button>
+            )}
+            {skill === 0 && (
+              <button className="hl-main" onClick={() => jump(level, lesson, 1, pos)}>
+                Luyện nghe mục này
+              </button>
+            )}
+            {skill === 1 && (
+              <Choice
+                answers={
+                  sentence
+                    ? [w.v, ...answers.map((a) => a.v)]
+                    : [w.z, ...items.filter((a) => a.p !== w.p).map((a) => a.z)]
+                }
+                done={finish}
+              />
+            )}
+            {skill === 2 && <RecordVoice done={finish} />}
+            {skill === 3 && (
+              <>
+                <p>Chọn nghĩa phù hợp.</p>
+                <Choice answers={[w.v, ...answers.map((a) => a.v)]} done={finish} />
+              </>
+            )}
+            {skill === 4 &&
+              (sentence ? <Compose text={w.z} done={finish} /> : <Trace word={w.z} done={finish} />)}
+            {skill > 0 && passedNow && <strong role="status">✓ Đã hoàn thành</strong>}
+          </section>
+          {total(unit) === 44 && (
+            <p className="hl-note">
+              Hoàn thành cả 4 kỹ năng của bài {lesson}. Bạn có thể luyện lại bất kỳ mục nào.
+            </p>
+          )}
+          <div className="hl-row hl-next">
+            <button disabled={!pos} onClick={() => jump(level, lesson, skill, pos - 1, true)}>
+              Quay lại
+            </button>
+            <button
+              className="hl-main"
+              onClick={() =>
+                pos < 10
+                  ? jump(level, lesson, skill, pos + 1, true)
+                  : skill < 4
+                    ? jump(level, lesson, skill + 1)
+                    : lesson < end - start
+                      ? jump(level, lesson + 1, 0)
+                      : go({ scene: '1', level: String(level) })
+              }
+            >
+              {pos < 10
+                ? skill && !saved[key]
+                  ? 'Bỏ qua'
+                  : pos === 9
+                    ? 'Câu mẫu'
+                    : 'Tiếp theo'
+                : skill < 4
+                  ? 'Luyện ' + skills[skill + 1].toLowerCase()
+                  : lesson < end - start
+                    ? guest && lesson === 3
+                      ? 'Đăng nhập học bài 4'
+                      : 'Bài tiếp theo'
+                    : 'Bài tổng hợp'}{' '}
+              <ArrowRight size={16} />
+            </button>
+          </div>
+          {!skill && (
+            <>
+              <h2>Ôn nhanh</h2>
+              <div className="hl-grid">
+                {items.map((x, i) => (
+                  <button key={x.a} onClick={() => jump(level, lesson, 0, i, true)}>
+                    <small>HSK {x.l}</small>
+                    <Pic id={imageFor(x.z)} size={28} />
+                    {x.z} · {x.p} · {x.v}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </main>
+  );
+}

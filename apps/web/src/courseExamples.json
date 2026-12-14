@@ -1,0 +1,254 @@
+{
+  "Làm quen với tiếng Trung": [
+    {
+      "z": "你好！你会说中文吗？",
+      "p": "nǐ hǎo！ nǐ huì shuō zhōng wén ma？",
+      "v": "Xin chào! Bạn biết nói tiếng Trung không?"
+    },
+    {
+      "z": "我会说一点儿。",
+      "p": "wǒ huì shuō yì diǎnr。",
+      "v": "Tôi biết nói một chút."
+    }
+  ],
+  "Gia đình và bạn bè": [
+    {
+      "z": "你家有几口人？",
+      "p": "nǐ jiā yǒu jǐ kǒu rén？",
+      "v": "Nhà bạn có mấy người?"
+    },
+    {
+      "z": "我家有四口人。",
+      "p": "wǒ jiā yǒu sì kǒu rén。",
+      "v": "Nhà tôi có bốn người."
+    }
+  ],
+  "Giới thiệu bản thân": [
+    {
+      "z": "你是哪国人？",
+      "p": "nǐ shì nǎ guó rén？",
+      "v": "Bạn là người nước nào?"
+    },
+    {
+      "z": "我是越南人，我叫小安。",
+      "p": "wǒ shì yuè nán rén， wǒ jiào xiǎo ān。",
+      "v": "Tôi là người Việt Nam, tôi tên là Tiểu An."
+    }
+  ],
+  "Mua sắm đơn giản": [
+    {
+      "z": "这个杯子多少钱？",
+      "p": "zhè ge bēi zi duō shao qián？",
+      "v": "Cái cốc này bao nhiêu tiền?"
+    },
+    {
+      "z": "一个十块钱。",
+      "p": "yí gè shí kuài qián。",
+      "v": "Mười tệ một cái."
+    }
+  ],
+  "Chào hỏi mỗi ngày": [
+    {
+      "z": "早上好，今天忙吗？",
+      "p": "zǎo shang hǎo， jīn tiān máng ma？",
+      "v": "Chào buổi sáng, hôm nay bạn bận không?"
+    },
+    {
+      "z": "不忙，一起喝茶吧。",
+      "p": "bù máng， yì qǐ hē chá ba。",
+      "v": "Không bận, cùng uống trà nhé."
+    }
+  ],
+  "Thời gian và lịch trình": [
+    {
+      "z": "你几点去学校？",
+      "p": "nǐ jǐ diǎn qù xué xiào？",
+      "v": "Mấy giờ bạn đi học?"
+    },
+    {
+      "z": "我早上七点出门。",
+      "p": "wǒ zǎo shang qī diǎn chū mén。",
+      "v": "Tôi ra khỏi nhà lúc bảy giờ sáng."
+    }
+  ],
+  "Một ngày của tôi": [
+    {
+      "z": "你下班以后做什么？",
+      "p": "nǐ xià bān yǐ hòu zuò shén me？",
+      "v": "Tan làm bạn làm gì?"
+    },
+    {
+      "z": "我先做饭，再看电视。",
+      "p": "wǒ xiān zuò fàn， zài kàn diàn shì。",
+      "v": "Tôi nấu ăn trước rồi xem tivi."
+    }
+  ],
+  "Cuối tuần cùng bạn bè": [
+    {
+      "z": "星期六一起去公园吧。",
+      "p": "xīng qī liù yì qǐ qù gōng yuán ba。",
+      "v": "Thứ Bảy mình đi công viên nhé."
+    },
+    {
+      "z": "好啊，我带些水果。",
+      "p": "hǎo a， wǒ dài xiē shuǐ guǒ。",
+      "v": "Được đấy, tôi sẽ mang ít hoa quả."
+    }
+  ],
+  "Thời tiết hôm nay": [
+    {
+      "z": "外面还在下雨吗？",
+      "p": "wài miàn hái zài xià yǔ ma？",
+      "v": "Ngoài trời vẫn mưa à?"
+    },
+    {
+      "z": "雨停了，但是风很大。",
+      "p": "yǔ tíng le， dàn shì fēng hěn dà。",
+      "v": "Mưa tạnh rồi nhưng gió rất mạnh."
+    }
+  ],
+  "Du lịch và trải nghiệm": [
+    {
+      "z": "这次旅行你最喜欢哪里？",
+      "p": "zhè cì lǚ xíng nǐ zuì xǐ huan nǎ lǐ？",
+      "v": "Trong chuyến đi này bạn thích nơi nào nhất?"
+    },
+    {
+      "z": "我最喜欢那座安静的小城。",
+      "p": "wǒ zuì xǐ huan nà zuò ān jìng de xiǎo chéng。",
+      "v": "Tôi thích nhất thị trấn yên bình ấy."
+    }
+  ],
+  "Công việc và kế hoạch": [
+    {
+      "z": "报告什么时候能写完？",
+      "p": "bào gào shén me shí hou néng xiě wán？",
+      "v": "Khi nào bạn viết xong báo cáo?"
+    },
+    {
+      "z": "我打算明天下午交给你。",
+      "p": "wǒ dǎ suàn míng tiān xià wǔ jiāo gěi nǐ。",
+      "v": "Tôi định chiều mai nộp cho bạn."
+    }
+  ],
+  "Sức khỏe và dịch vụ": [
+    {
+      "z": "请问，在哪儿挂号？",
+      "p": "qǐng wèn， zài nǎr guà hào？",
+      "v": "Xin hỏi tôi đăng ký khám ở đâu?"
+    },
+    {
+      "z": "请到一楼的服务台。",
+      "p": "qǐng dào yī lóu de fú wù tái。",
+      "v": "Vui lòng đến quầy dịch vụ ở tầng một."
+    }
+  ],
+  "Học tập và áp lực": [
+    {
+      "z": "考试前你怎么减轻压力？",
+      "p": "kǎo shì qián nǐ zěn me jiǎn qīng yā lì？",
+      "v": "Bạn giảm áp lực trước kỳ thi thế nào?"
+    },
+    {
+      "z": "我把复习任务分成几个小目标。",
+      "p": "wǒ bǎ fù xí rèn wù fēn chéng jǐ gè xiǎo mù biāo。",
+      "v": "Tôi chia việc ôn tập thành vài mục tiêu nhỏ."
+    }
+  ],
+  "Ý kiến và lập luận": [
+    {
+      "z": "你为什么支持这个建议？",
+      "p": "nǐ wèi shén me zhī chí zhè ge jiàn yì？",
+      "v": "Vì sao bạn ủng hộ đề xuất này?"
+    },
+    {
+      "z": "因为它能解决最实际的问题。",
+      "p": "yīn wèi tā néng jiě jué zuì shí jì de wèn tí。",
+      "v": "Vì nó có thể giải quyết vấn đề thiết thực nhất."
+    }
+  ],
+  "Môi trường và xã hội": [
+    {
+      "z": "我们怎样才能减少垃圾？",
+      "p": "wǒ men zěn yàng cái néng jiǎn shǎo lā jī？",
+      "v": "Làm cách nào để giảm rác thải?"
+    },
+    {
+      "z": "从少用塑料袋开始吧。",
+      "p": "cóng shǎo yòng sù liào dài kāi shǐ ba。",
+      "v": "Hãy bắt đầu bằng cách dùng ít túi ni lông hơn."
+    }
+  ],
+  "Nghiên cứu và giải pháp": [
+    {
+      "z": "这些数据能支持你的结论吗？",
+      "p": "zhè xiē shù jù néng zhī chí nǐ de jié lùn ma？",
+      "v": "Dữ liệu này có củng cố kết luận của bạn không?"
+    },
+    {
+      "z": "还需要扩大样本范围。",
+      "p": "hái xū yào kuò dà yàng běn fàn wéi。",
+      "v": "Vẫn cần mở rộng phạm vi mẫu nghiên cứu."
+    }
+  ],
+  "Văn hóa và truyền thống": [
+    {
+      "z": "年轻人怎样传承传统文化？",
+      "p": "nián qīng rén zěn yàng chuán chéng chuán tǒng wén huà？",
+      "v": "Người trẻ tiếp nối văn hóa truyền thống thế nào?"
+    },
+    {
+      "z": "他们通过短视频介绍家乡的习俗。",
+      "p": "tā men tōng guò duǎn shì pín jiè shào jiā xiāng de xí sú。",
+      "v": "Họ giới thiệu phong tục quê mình qua các video ngắn."
+    }
+  ],
+  "Công việc và hiệu quả": [
+    {
+      "z": "如何提高团队的工作效率？",
+      "p": "rú hé tí gāo tuán duì de gōng zuò xiào lǜ？",
+      "v": "Làm thế nào để nâng cao hiệu suất của nhóm?"
+    },
+    {
+      "z": "明确分工可以避免重复劳动。",
+      "p": "míng què fēn gōng kě yǐ bì miǎn chóng fù láo dòng。",
+      "v": "Phân công rõ ràng có thể tránh làm việc trùng lặp."
+    }
+  ],
+  "Xung đột và thương lượng": [
+    {
+      "z": "双方能否在期限上各退一步？",
+      "p": "shuāng fāng néng fǒu zài qī xiàn shàng gè tuì yí bù？",
+      "v": "Hai bên có thể cùng nhượng bộ về thời hạn không?"
+    },
+    {
+      "z": "只要质量有保障，我们愿意协商。",
+      "p": "zhǐ yào zhì liàng yǒu bǎo zhàng， wǒ men yuàn yì xié shāng。",
+      "v": "Miễn là chất lượng được bảo đảm, chúng tôi sẵn sàng thương lượng."
+    }
+  ],
+  "Tư duy độc lập": [
+    {
+      "z": "面对不同观点，如何保持独立判断？",
+      "p": "miàn duì bù tóng guān diǎn， rú hé bǎo chí dú lì pàn duàn？",
+      "v": "Làm sao giữ được phán đoán độc lập trước các quan điểm khác nhau?"
+    },
+    {
+      "z": "先核实证据，再形成自己的看法。",
+      "p": "xiān hé shí zhèng jù， zài xíng chéng zì jǐ de kàn fǎ。",
+      "v": "Hãy xác minh bằng chứng trước rồi mới hình thành quan điểm riêng."
+    }
+  ],
+  "Chiến lược và xã hội": [
+    {
+      "z": "这项政策会产生哪些长期影响？",
+      "p": "zhè xiàng zhèng cè huì chǎn shēng nǎ xiē cháng qī yǐng xiǎng？",
+      "v": "Chính sách này sẽ tạo ra tác động lâu dài nào?"
+    },
+    {
+      "z": "这取决于资源能否得到合理分配。",
+      "p": "zhè qǔ jué yú zī yuán néng fǒu dé dào hé lǐ fēn pèi。",
+      "v": "Điều đó tùy thuộc vào việc nguồn lực có được phân bổ hợp lý hay không."
+    }
+  ]
+}

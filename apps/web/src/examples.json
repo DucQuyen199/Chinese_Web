@@ -1,0 +1,1802 @@
+[
+  [
+    {
+      "z": "你爱喝什么？",
+      "p": "nǐ ài hē shén me？",
+      "v": "Bạn thích uống gì?"
+    },
+    {
+      "z": "我爱喝茶。",
+      "p": "wǒ ài hē chá。",
+      "v": "Tôi thích uống trà."
+    }
+  ],
+  [
+    {
+      "z": "你想看电影吗？",
+      "p": "nǐ xiǎng kàn diàn yǐng ma？",
+      "v": "Bạn muốn xem phim không?"
+    },
+    {
+      "z": "我想在家看。",
+      "p": "wǒ xiǎng zài jiā kàn。",
+      "v": "Tôi muốn xem ở nhà."
+    }
+  ],
+  [
+    {
+      "z": "你有几个杯子？",
+      "p": "nǐ yǒu jǐ ge bēi zi？",
+      "v": "Bạn có mấy cái cốc?"
+    },
+    {
+      "z": "我有八个杯子。",
+      "p": "wǒ yǒu bā ge bēi zi。",
+      "v": "Tôi có tám cái cốc."
+    }
+  ],
+  [
+    {
+      "z": "你叫什么名字？",
+      "p": "nǐ jiào shén me míng zi？",
+      "v": "Bạn tên là gì?"
+    },
+    {
+      "z": "我叫小雨，你呢？",
+      "p": "wǒ jiào xiǎo yǔ， nǐ ne？",
+      "v": "Tôi tên là Tiểu Vũ, còn bạn?"
+    }
+  ],
+  [
+    {
+      "z": "现在几点了？",
+      "p": "xiàn zài jǐ diǎn le？",
+      "v": "Bây giờ là mấy giờ rồi?"
+    },
+    {
+      "z": "快八点了。",
+      "p": "kuài bā diǎn le。",
+      "v": "Sắp tám giờ rồi."
+    }
+  ],
+  [
+    {
+      "z": "你妹妹回家了吗？",
+      "p": "nǐ mèi mei huí jiā le ma？",
+      "v": "Em gái bạn đã về nhà chưa?"
+    },
+    {
+      "z": "她刚回家。",
+      "p": "tā gāng huí jiā。",
+      "v": "Em ấy vừa về nhà."
+    }
+  ],
+  [
+    {
+      "z": "你想买什么？",
+      "p": "nǐ xiǎng mǎi shén me？",
+      "v": "Bạn muốn mua gì?"
+    },
+    {
+      "z": "我想买一些苹果。",
+      "p": "wǒ xiǎng mǎi yì xiē píng guǒ。",
+      "v": "Tôi muốn mua ít táo."
+    }
+  ],
+  [
+    {
+      "z": "他也是你的朋友吗？",
+      "p": "tā yě shì nǐ de péng you ma？",
+      "v": "Anh ấy cũng là bạn của bạn à?"
+    },
+    {
+      "z": "他是我的同学。",
+      "p": "tā shì wǒ de tóng xué。",
+      "v": "Anh ấy là bạn cùng lớp của tôi."
+    }
+  ],
+  [
+    {
+      "z": "请问，学校在哪儿？",
+      "p": "qǐng wèn， xué xiào zài nǎr？",
+      "v": "Xin hỏi trường học ở đâu?"
+    },
+    {
+      "z": "学校在商店后面。",
+      "p": "xué xiào zài shāng diàn hòu miàn。",
+      "v": "Trường ở phía sau cửa hàng."
+    }
+  ],
+  [
+    {
+      "z": "这个杯子是谁的？",
+      "p": "zhè ge bēi zi shì shéi de？",
+      "v": "Cái cốc này là của ai?"
+    },
+    {
+      "z": "是我妈妈的。",
+      "p": "shì wǒ mā ma de。",
+      "v": "Là của mẹ tôi."
+    }
+  ],
+  [
+    {
+      "z": "你每天几点起床？",
+      "p": "nǐ měi tiān jǐ diǎn qǐ chuáng？",
+      "v": "Hằng ngày bạn dậy lúc mấy giờ?"
+    },
+    {
+      "z": "我每天六点起床。",
+      "p": "wǒ měi tiān liù diǎn qǐ chuáng。",
+      "v": "Ngày nào tôi cũng dậy lúc sáu giờ."
+    }
+  ],
+  [
+    {
+      "z": "明天天气怎么样？",
+      "p": "míng tiān tiān qì zěn me yàng？",
+      "v": "Ngày mai thời tiết thế nào?"
+    },
+    {
+      "z": "明天很冷，多穿点儿。",
+      "p": "míng tiān hěn lěng， duō chuān diǎnr。",
+      "v": "Mai lạnh lắm, mặc ấm vào nhé."
+    }
+  ],
+  [
+    {
+      "z": "你在哪儿学汉语？",
+      "p": "nǐ zài nǎr xué hàn yǔ？",
+      "v": "Bạn học tiếng Trung ở đâu?"
+    },
+    {
+      "z": "我在北京学汉语。",
+      "p": "wǒ zài běi jīng xué hàn yǔ。",
+      "v": "Tôi học tiếng Trung ở Bắc Kinh."
+    }
+  ],
+  [
+    {
+      "z": "学校里有什么？",
+      "p": "xué xiào lǐ yǒu shén me？",
+      "v": "Trong trường có gì?"
+    },
+    {
+      "z": "有一个大图书馆。",
+      "p": "yǒu yí gè dà tú shū guǎn。",
+      "v": "Có một thư viện lớn."
+    }
+  ],
+  [
+    {
+      "z": "你昨天去哪儿了？",
+      "p": "nǐ zuó tiān qù nǎr le？",
+      "v": "Hôm qua bạn đi đâu thế?"
+    },
+    {
+      "z": "我去朋友家了。",
+      "p": "wǒ qù péng you jiā le。",
+      "v": "Tôi đến nhà bạn."
+    }
+  ],
+  [
+    {
+      "z": "今天比昨天冷吗？",
+      "p": "jīn tiān bǐ zuó tiān lěng ma？",
+      "v": "Hôm nay lạnh hơn hôm qua không?"
+    },
+    {
+      "z": "今天比昨天暖和。",
+      "p": "jīn tiān bǐ zuó tiān nuǎn huo。",
+      "v": "Hôm nay ấm hơn hôm qua."
+    }
+  ],
+  [
+    {
+      "z": "她汉语说得怎么样？",
+      "p": "tā hàn yǔ shuō de zěn me yàng？",
+      "v": "Cô ấy nói tiếng Trung thế nào?"
+    },
+    {
+      "z": "她说得很清楚。",
+      "p": "tā shuō de hěn qīng chǔ。",
+      "v": "Cô ấy nói rất rõ."
+    }
+  ],
+  [
+    {
+      "z": "你今晚能来吗？",
+      "p": "nǐ jīn wǎn néng lái ma？",
+      "v": "Tối nay bạn đến được không?"
+    },
+    {
+      "z": "我得在家写作业。",
+      "p": "wǒ děi zài jiā xiě zuò yè。",
+      "v": "Tôi phải làm bài tập ở nhà."
+    }
+  ],
+  [
+    {
+      "z": "他还在睡觉吗？",
+      "p": "tā hái zài shuì jiào ma？",
+      "v": "Anh ấy vẫn đang ngủ à?"
+    },
+    {
+      "z": "他已经起床了。",
+      "p": "tā yǐ jīng qǐ chuáng le。",
+      "v": "Anh ấy đã dậy rồi."
+    }
+  ],
+  [
+    {
+      "z": "你去图书馆做什么？",
+      "p": "nǐ qù tú shū guǎn zuò shén me？",
+      "v": "Bạn đến thư viện làm gì?"
+    },
+    {
+      "z": "我去借两本书。",
+      "p": "wǒ qù jiè liǎng běn shū。",
+      "v": "Tôi đến mượn hai cuốn sách."
+    }
+  ],
+  [
+    {
+      "z": "你觉得这件衣服怎么样？",
+      "p": "nǐ jué de zhè jiàn yī fu zěn me yàng？",
+      "v": "Bạn thấy bộ đồ này thế nào?"
+    },
+    {
+      "z": "我觉得有点儿大。",
+      "p": "wǒ jué de yǒu diǎnr dà。",
+      "v": "Tôi thấy hơi rộng."
+    }
+  ],
+  [
+    {
+      "z": "车站离这儿远吗？",
+      "p": "chē zhàn lí zhèr yuǎn ma？",
+      "v": "Bến xe có xa đây không?"
+    },
+    {
+      "z": "不远，走路五分钟就到。",
+      "p": "bù yuǎn， zǒu lù wǔ fēn zhōng jiù dào。",
+      "v": "Không xa, đi bộ năm phút là tới."
+    }
+  ],
+  [
+    {
+      "z": "你常常去游泳吗？",
+      "p": "nǐ cháng cháng qù yóu yǒng ma？",
+      "v": "Bạn có hay đi bơi không?"
+    },
+    {
+      "z": "我每个周末都去。",
+      "p": "wǒ měi gè zhōu mò dōu qù。",
+      "v": "Cuối tuần nào tôi cũng đi."
+    }
+  ],
+  [
+    {
+      "z": "今天我能请假吗？",
+      "p": "jīn tiān wǒ néng qǐng jià ma？",
+      "v": "Hôm nay tôi xin nghỉ được không?"
+    },
+    {
+      "z": "可以，你好好休息吧。",
+      "p": "kě yǐ， nǐ hǎo hǎo xiū xi ba。",
+      "v": "Được, bạn cứ nghỉ ngơi cho khỏe."
+    }
+  ],
+  [
+    {
+      "z": "你送了他什么礼物？",
+      "p": "nǐ sòng le tā shén me lǐ wù？",
+      "v": "Bạn đã tặng anh ấy quà gì?"
+    },
+    {
+      "z": "我送了他一本书。",
+      "p": "wǒ sòng le tā yì běn shū。",
+      "v": "Tôi tặng anh ấy một cuốn sách."
+    }
+  ],
+  [
+    {
+      "z": "你以后想做什么？",
+      "p": "nǐ yǐ hòu xiǎng zuò shén me？",
+      "v": "Sau này bạn muốn làm gì?"
+    },
+    {
+      "z": "我希望当老师。",
+      "p": "wǒ xī wàng dāng lǎo shī。",
+      "v": "Tôi hy vọng trở thành giáo viên."
+    }
+  ],
+  [
+    {
+      "z": "我们坐下来喝杯茶吧。",
+      "p": "wǒ men zuò xià lái hē bēi chá ba。",
+      "v": "Mình ngồi xuống uống trà nhé."
+    },
+    {
+      "z": "好，我也有点儿累了。",
+      "p": "hǎo， wǒ yě yǒu diǎnr lèi le。",
+      "v": "Được, tôi cũng hơi mệt rồi."
+    }
+  ],
+  [
+    {
+      "z": "你为什么没来？",
+      "p": "nǐ wèi shén me méi lái？",
+      "v": "Vì sao bạn không đến?"
+    },
+    {
+      "z": "因为我昨天生病了。",
+      "p": "yīn wèi wǒ zuó tiān shēng bìng le。",
+      "v": "Vì hôm qua tôi bị ốm."
+    }
+  ],
+  [
+    {
+      "z": "这棵树长高了吗？",
+      "p": "zhè kē shù zhǎng gāo le ma？",
+      "v": "Cây này đã cao lên chưa?"
+    },
+    {
+      "z": "比去年高多了。",
+      "p": "bǐ qù nián gāo duō le。",
+      "v": "Cao hơn năm ngoái nhiều rồi."
+    }
+  ],
+  [
+    {
+      "z": "你正在做什么？",
+      "p": "nǐ zhèng zài zuò shén me？",
+      "v": "Bạn đang làm gì thế?"
+    },
+    {
+      "z": "我正在给姐姐打电话。",
+      "p": "wǒ zhèng zài gěi jiě jie dǎ diàn huà。",
+      "v": "Tôi đang gọi điện cho chị gái."
+    }
+  ],
+  [
+    {
+      "z": "你把钥匙放在哪儿了？",
+      "p": "nǐ bǎ yào shi fàng zài nǎr le？",
+      "v": "Bạn để chìa khóa ở đâu rồi?"
+    },
+    {
+      "z": "我把它放在包里了。",
+      "p": "wǒ bǎ tā fàng zài bāo lǐ le。",
+      "v": "Tôi bỏ nó vào túi rồi."
+    }
+  ],
+  [
+    {
+      "z": "这里可以拍照吗？",
+      "p": "zhè lǐ kě yǐ pāi zhào ma？",
+      "v": "Ở đây có được chụp ảnh không?"
+    },
+    {
+      "z": "不可以，大家必须遵守规定。",
+      "p": "bù kě yǐ， dà jiā bì xū zūn shǒu guī dìng。",
+      "v": "Không được, mọi người phải tuân thủ quy định."
+    }
+  ],
+  [
+    {
+      "z": "你什么时候才有空？",
+      "p": "nǐ shén me shí hou cái yǒu kòng？",
+      "v": "Đến khi nào bạn mới rảnh?"
+    },
+    {
+      "z": "我下班以后才有空。",
+      "p": "wǒ xià bān yǐ hòu cái yǒu kòng。",
+      "v": "Tan làm xong tôi mới rảnh."
+    }
+  ],
+  [
+    {
+      "z": "除了茶，你还喜欢喝什么？",
+      "p": "chú le chá， nǐ hái xǐ huan hē shén me？",
+      "v": "Ngoài trà bạn còn thích uống gì?"
+    },
+    {
+      "z": "我还喜欢喝咖啡。",
+      "p": "wǒ hái xǐ huan hē kā fēi。",
+      "v": "Tôi còn thích uống cà phê."
+    }
+  ],
+  [
+    {
+      "z": "周末你有什么打算？",
+      "p": "zhōu mò nǐ yǒu shén me dǎ suàn？",
+      "v": "Cuối tuần bạn có dự định gì?"
+    },
+    {
+      "z": "我打算去看爷爷。",
+      "p": "wǒ dǎ suàn qù kàn yé ye。",
+      "v": "Tôi định đi thăm ông nội."
+    }
+  ],
+  [
+    {
+      "z": "去机场怎么走最方便？",
+      "p": "qù jī chǎng zěn me zǒu zuì fāng biàn？",
+      "v": "Ra sân bay bằng cách nào tiện nhất?"
+    },
+    {
+      "z": "坐地铁不用换车。",
+      "p": "zuò dì tiě bú yòng huàn chē。",
+      "v": "Đi tàu điện ngầm thì không cần đổi chuyến."
+    }
+  ],
+  [
+    {
+      "z": "这家饭馆怎么样？",
+      "p": "zhè jiā fàn guǎn zěn me yàng？",
+      "v": "Quán ăn này thế nào?"
+    },
+    {
+      "z": "菜很新鲜，而且不贵。",
+      "p": "cài hěn xīn xiān， ér qiě bú guì。",
+      "v": "Món ăn tươi ngon mà lại rẻ."
+    }
+  ],
+  [
+    {
+      "z": "你身体好点儿了吗？",
+      "p": "nǐ shēn tǐ hǎo diǎnr le ma？",
+      "v": "Bạn đã khỏe hơn chút nào chưa?"
+    },
+    {
+      "z": "别担心，我好多了。",
+      "p": "bié dān xīn， wǒ hǎo duō le。",
+      "v": "Đừng lo, tôi khỏe hơn nhiều rồi."
+    }
+  ],
+  [
+    {
+      "z": "我们一起去爬山，好吗？",
+      "p": "wǒ men yì qǐ qù pá shān， hǎo ma？",
+      "v": "Mình cùng đi leo núi nhé?"
+    },
+    {
+      "z": "好啊，明天几点出发？",
+      "p": "hǎo a， míng tiān jǐ diǎn chū fā？",
+      "v": "Được đấy, mai mấy giờ xuất phát?"
+    }
+  ],
+  [
+    {
+      "z": "你坐公交车还是骑车？",
+      "p": "nǐ zuò gōng jiāo chē hái shi qí chē？",
+      "v": "Bạn đi xe buýt hay đi xe đạp?"
+    },
+    {
+      "z": "天气好，我想骑车。",
+      "p": "tiān qì hǎo， wǒ xiǎng qí chē。",
+      "v": "Trời đẹp nên tôi muốn đạp xe."
+    }
+  ],
+  [
+    {
+      "z": "你赶上火车了吗？",
+      "p": "nǐ gǎn shàng huǒ chē le ma？",
+      "v": "Bạn có kịp chuyến tàu không?"
+    },
+    {
+      "z": "差点儿没赶上。",
+      "p": "chà diǎnr méi gǎn shàng。",
+      "v": "Suýt nữa thì lỡ tàu."
+    }
+  ],
+  [
+    {
+      "z": "咱们在哪儿见面？",
+      "p": "zán men zài nǎr jiàn miàn？",
+      "v": "Chúng mình gặp nhau ở đâu?"
+    },
+    {
+      "z": "下午两点在门口见吧。",
+      "p": "xià wǔ liǎng diǎn zài mén kǒu jiàn ba。",
+      "v": "Hai giờ chiều gặp ở cổng nhé."
+    }
+  ],
+  [
+    {
+      "z": "电脑又出问题了吗？",
+      "p": "diàn nǎo yòu chū wèn tí le ma？",
+      "v": "Máy tính lại gặp trục trặc à?"
+    },
+    {
+      "z": "同事已经帮我解决了。",
+      "p": "tóng shì yǐ jīng bāng wǒ jiě jué le。",
+      "v": "Đồng nghiệp đã giúp tôi xử lý rồi."
+    }
+  ],
+  [
+    {
+      "z": "客人什么时候到？",
+      "p": "kè rén shén me shí hou dào？",
+      "v": "Khi nào khách đến?"
+    },
+    {
+      "z": "我下午去车站接他们。",
+      "p": "wǒ xià wǔ qù chē zhàn jiē tā men。",
+      "v": "Chiều tôi ra ga đón họ."
+    }
+  ],
+  [
+    {
+      "z": "你会用筷子吗？",
+      "p": "nǐ huì yòng kuài zi ma？",
+      "v": "Bạn biết dùng đũa không?"
+    },
+    {
+      "z": "我刚学会，还不太熟练。",
+      "p": "wǒ gāng xué huì， hái bú tài shú liàn。",
+      "v": "Tôi mới học được, vẫn chưa thạo."
+    }
+  ],
+  [
+    {
+      "z": "你对新工作满意吗？",
+      "p": "nǐ duì xīn gōng zuò mǎn yì ma？",
+      "v": "Bạn hài lòng với công việc mới không?"
+    },
+    {
+      "z": "挺满意的，同事都很热情。",
+      "p": "tǐng mǎn yì de， tóng shì dōu hěn rè qíng。",
+      "v": "Khá hài lòng, đồng nghiệp đều rất nhiệt tình."
+    }
+  ],
+  [
+    {
+      "z": "能帮我拿一下行李吗？",
+      "p": "néng bāng wǒ ná yí xià xíng lǐ ma？",
+      "v": "Bạn cầm giúp tôi hành lý một chút được không?"
+    },
+    {
+      "z": "没问题，交给我吧。",
+      "p": "méi wèn tí， jiāo gěi wǒ ba。",
+      "v": "Không vấn đề gì, để tôi cầm cho."
+    }
+  ],
+  [
+    {
+      "z": "你喜欢一边听歌一边学习吗？",
+      "p": "nǐ xǐ huan yì biān tīng gē yì biān xué xí ma？",
+      "v": "Bạn thích vừa nghe nhạc vừa học à?"
+    },
+    {
+      "z": "我更喜欢安静地看书。",
+      "p": "wǒ gèng xǐ huan ān jìng de kàn shū。",
+      "v": "Tôi thích đọc sách trong yên tĩnh hơn."
+    }
+  ],
+  [
+    {
+      "z": "这道菜怎么做？",
+      "p": "zhè dào cài zěn me zuò？",
+      "v": "Món này làm thế nào?"
+    },
+    {
+      "z": "先洗菜，然后切成小块。",
+      "p": "xiān xǐ cài， rán hòu qiē chéng xiǎo kuài。",
+      "v": "Rửa rau trước, sau đó cắt thành miếng nhỏ."
+    }
+  ],
+  [
+    {
+      "z": "如果明天下雨怎么办？",
+      "p": "rú guǒ míng tiān xià yǔ zěn me bàn？",
+      "v": "Nếu mai trời mưa thì sao?"
+    },
+    {
+      "z": "我们就改天再去。",
+      "p": "wǒ men jiù gǎi tiān zài qù。",
+      "v": "Vậy mình đổi hôm khác đi."
+    }
+  ],
+  [
+    {
+      "z": "今天还去跑步吗？",
+      "p": "jīn tiān hái qù pǎo bù ma？",
+      "v": "Hôm nay vẫn đi chạy chứ?"
+    },
+    {
+      "z": "虽然有点儿冷，但是我想去。",
+      "p": "suī rán yǒu diǎnr lěng， dàn shì wǒ xiǎng qù。",
+      "v": "Dù hơi lạnh nhưng tôi vẫn muốn đi."
+    }
+  ],
+  [
+    {
+      "z": "大家都同意这个计划吗？",
+      "p": "dà jiā dōu tóng yì zhè ge jì huà ma？",
+      "v": "Mọi người đều đồng ý với kế hoạch này chứ?"
+    },
+    {
+      "z": "我们已经商量好了。",
+      "p": "wǒ men yǐ jīng shāng liang hǎo le。",
+      "v": "Chúng tôi đã bàn bạc xong rồi."
+    }
+  ],
+  [
+    {
+      "z": "你为什么每天练习听力？",
+      "p": "nǐ wèi shén me měi tiān liàn xí tīng lì？",
+      "v": "Vì sao ngày nào bạn cũng luyện nghe?"
+    },
+    {
+      "z": "为了听懂中文电影。",
+      "p": "wèi le tīng dǒng zhōng wén diàn yǐng。",
+      "v": "Để nghe hiểu phim tiếng Trung."
+    }
+  ],
+  [
+    {
+      "z": "你习惯这里的生活了吗？",
+      "p": "nǐ xí guàn zhè lǐ de shēng huó le ma？",
+      "v": "Bạn đã quen với cuộc sống ở đây chưa?"
+    },
+    {
+      "z": "我已经习惯了早起。",
+      "p": "wǒ yǐ jīng xí guàn le zǎo qǐ。",
+      "v": "Tôi đã quen dậy sớm rồi."
+    }
+  ],
+  [
+    {
+      "z": "这只猫看起来怎么样？",
+      "p": "zhè zhī māo kàn qǐ lái zěn me yàng？",
+      "v": "Con mèo này trông thế nào?"
+    },
+    {
+      "z": "它看起来有点儿困。",
+      "p": "tā kàn qǐ lái yǒu diǎnr kùn。",
+      "v": "Nó trông hơi buồn ngủ."
+    }
+  ],
+  [
+    {
+      "z": "您需要几双筷子？",
+      "p": "nín xū yào jǐ shuāng kuài zi？",
+      "v": "Quý khách cần mấy đôi đũa?"
+    },
+    {
+      "z": "请给我两双。",
+      "p": "qǐng gěi wǒ liǎng shuāng。",
+      "v": "Cho tôi hai đôi nhé."
+    }
+  ],
+  [
+    {
+      "z": "你怎么还没走？",
+      "p": "nǐ zěn me hái méi zǒu？",
+      "v": "Sao bạn vẫn chưa đi?"
+    },
+    {
+      "z": "我以为你要跟我一起走。",
+      "p": "wǒ yǐ wéi nǐ yào gēn wǒ yì qǐ zǒu。",
+      "v": "Tôi cứ tưởng bạn muốn đi cùng tôi."
+    }
+  ],
+  [
+    {
+      "z": "最近天气有什么变化？",
+      "p": "zuì jìn tiān qì yǒu shén me biàn huà？",
+      "v": "Dạo này thời tiết thay đổi thế nào?"
+    },
+    {
+      "z": "白天越来越长了。",
+      "p": "bái tiān yuè lái yuè cháng le。",
+      "v": "Ngày càng dài hơn rồi."
+    }
+  ],
+  [
+    {
+      "z": "你家有几只小狗？",
+      "p": "nǐ jiā yǒu jǐ zhī xiǎo gǒu？",
+      "v": "Nhà bạn có mấy chú chó?"
+    },
+    {
+      "z": "我家只有一只。",
+      "p": "wǒ jiā zhǐ yǒu yì zhī。",
+      "v": "Nhà tôi chỉ có một con."
+    }
+  ],
+  [
+    {
+      "z": "你能等我一下吗？",
+      "p": "nǐ néng děng wǒ yí xià ma？",
+      "v": "Bạn chờ tôi một chút được không?"
+    },
+    {
+      "z": "当然可以，慢慢来。",
+      "p": "dāng rán kě yǐ， màn màn lái。",
+      "v": "Tất nhiên rồi, cứ từ từ."
+    }
+  ],
+  [
+    {
+      "z": "会议几点开始？",
+      "p": "huì yì jǐ diǎn kāi shǐ？",
+      "v": "Cuộc họp bắt đầu lúc mấy giờ?"
+    },
+    {
+      "z": "请按照通知提前十分钟到场。",
+      "p": "qǐng àn zhào tōng zhī tí qián shí fēn zhōng dào chǎng。",
+      "v": "Hãy đến sớm mười phút theo thông báo."
+    }
+  ],
+  [
+    {
+      "z": "考试前你怎么复习？",
+      "p": "kǎo shì qián nǐ zěn me fù xí？",
+      "v": "Trước kỳ thi bạn ôn tập thế nào?"
+    },
+    {
+      "z": "我会把错题再做一遍。",
+      "p": "wǒ huì bǎ cuò tí zài zuò yí biàn。",
+      "v": "Tôi sẽ làm lại các câu đã sai một lần nữa."
+    }
+  ],
+  [
+    {
+      "z": "她为什么适合这份工作？",
+      "p": "tā wèi shén me shì hé zhè fèn gōng zuò？",
+      "v": "Vì sao cô ấy phù hợp với công việc này?"
+    },
+    {
+      "z": "她不但有经验，而且善于沟通。",
+      "p": "tā bú dàn yǒu jīng yàn， ér qiě shàn yú gōu tōng。",
+      "v": "Cô ấy vừa có kinh nghiệm vừa giỏi giao tiếp."
+    }
+  ],
+  [
+    {
+      "z": "今年的游客多吗？",
+      "p": "jīn nián de yóu kè duō ma？",
+      "v": "Năm nay có đông khách du lịch không?"
+    },
+    {
+      "z": "今年的游客是去年的两倍。",
+      "p": "jīn nián de yóu kè shì qù nián de liǎng bèi。",
+      "v": "Lượng khách năm nay gấp đôi năm ngoái."
+    }
+  ],
+  [
+    {
+      "z": "计划为什么变了？",
+      "p": "jì huà wèi shén me biàn le？",
+      "v": "Sao kế hoạch lại thay đổi?"
+    },
+    {
+      "z": "为了节省时间，我们调整了路线。",
+      "p": "wèi le jié shěng shí jiān， wǒ men tiáo zhěng le lù xiàn。",
+      "v": "Để tiết kiệm thời gian, chúng tôi đã điều chỉnh lộ trình."
+    }
+  ],
+  [
+    {
+      "z": "你经常喝咖啡吗？",
+      "p": "nǐ jīng cháng hē kā fēi ma？",
+      "v": "Bạn thường uống cà phê không?"
+    },
+    {
+      "z": "我从来不喝咖啡。",
+      "p": "wǒ cóng lái bù hē kā fēi。",
+      "v": "Tôi chưa bao giờ uống cà phê."
+    }
+  ],
+  [
+    {
+      "z": "这双鞋现在打几折？",
+      "p": "zhè shuāng xié xiàn zài dǎ jǐ zhé？",
+      "v": "Đôi giày này hiện giảm bao nhiêu?"
+    },
+    {
+      "z": "打八折，只要两百元。",
+      "p": "dǎ bā zhé， zhǐ yào liǎng bǎi yuán。",
+      "v": "Giảm hai mươi phần trăm, chỉ còn hai trăm tệ."
+    }
+  ],
+  [
+    {
+      "z": "你向他道歉了吗？",
+      "p": "nǐ xiàng tā dào qiàn le ma？",
+      "v": "Bạn đã xin lỗi anh ấy chưa?"
+    },
+    {
+      "z": "我已经当面向他道歉了。",
+      "p": "wǒ yǐ jīng dāng miàn xiàng tā dào qiàn le。",
+      "v": "Tôi đã trực tiếp xin lỗi anh ấy rồi."
+    }
+  ],
+  [
+    {
+      "z": "这张表应该怎么填？",
+      "p": "zhè zhāng biǎo yīng gāi zěn me tián？",
+      "v": "Tôi nên điền mẫu này thế nào?"
+    },
+    {
+      "z": "请先填写姓名和电话号码。",
+      "p": "qǐng xiān tián xiě xìng míng hé diàn huà hào mǎ。",
+      "v": "Trước hết hãy điền họ tên và số điện thoại."
+    }
+  ],
+  [
+    {
+      "z": "你对这个结果满意吗？",
+      "p": "nǐ duì zhè ge jié guǒ mǎn yì ma？",
+      "v": "Bạn có hài lòng với kết quả này không?"
+    },
+    {
+      "z": "对，这正是我希望看到的。",
+      "p": "duì， zhè zhèng shì wǒ xī wàng kàn dào de。",
+      "v": "Đúng vậy, đây chính là điều tôi mong đợi."
+    }
+  ],
+  [
+    {
+      "z": "大家对这个建议有什么看法？",
+      "p": "dà jiā duì zhè ge jiàn yì yǒu shén me kàn fǎ？",
+      "v": "Mọi người nghĩ gì về đề nghị này?"
+    },
+    {
+      "z": "有人支持，也有人反对。",
+      "p": "yǒu rén zhī chí， yě yǒu rén fǎn duì。",
+      "v": "Có người ủng hộ, cũng có người phản đối."
+    }
+  ],
+  [
+    {
+      "z": "有多少同学参加了比赛？",
+      "p": "yǒu duō shao tóng xué cān jiā le bǐ sài？",
+      "v": "Có bao nhiêu bạn tham gia cuộc thi?"
+    },
+    {
+      "z": "全班有四分之三的同学参加了。",
+      "p": "quán bān yǒu sì fēn zhī sān de tóng xué cān jiā le。",
+      "v": "Ba phần tư số học sinh trong lớp đã tham gia."
+    }
+  ],
+  [
+    {
+      "z": "为什么要早点儿出门？",
+      "p": "wèi shén me yào zǎo diǎnr chū mén？",
+      "v": "Tại sao phải ra khỏi nhà sớm?"
+    },
+    {
+      "z": "路上可能堵车，否则会迟到。",
+      "p": "lù shàng kě néng dǔ chē， fǒu zé huì chí dào。",
+      "v": "Đường có thể tắc, nếu không đi sớm sẽ muộn."
+    }
+  ],
+  [
+    {
+      "z": "电影里哪一段最让你感动？",
+      "p": "diàn yǐng lǐ nǎ yí duàn zuì ràng nǐ gǎn dòng？",
+      "v": "Đoạn nào trong phim khiến bạn xúc động nhất?"
+    },
+    {
+      "z": "母亲送孩子上学的那一段。",
+      "p": "mǔ qīn sòng hái zi shàng xué de nà yí duàn。",
+      "v": "Đoạn người mẹ đưa con đi học."
+    }
+  ],
+  [
+    {
+      "z": "我担心自己做不好。",
+      "p": "wǒ dān xīn zì jǐ zuò bù hǎo。",
+      "v": "Tôi sợ mình làm chưa tốt."
+    },
+    {
+      "z": "别着急，再试一次吧。",
+      "p": "bié zháo jí， zài shì yí cì ba。",
+      "v": "Đừng vội, thử lại lần nữa nhé."
+    }
+  ],
+  [
+    {
+      "z": "学好汉语的关键是什么？",
+      "p": "xué hǎo hàn yǔ de guān jiàn shì shén me？",
+      "v": "Chìa khóa để học tốt tiếng Trung là gì?"
+    },
+    {
+      "z": "关键是每天坚持练习。",
+      "p": "guān jiàn shì měi tiān jiān chí liàn xí。",
+      "v": "Điều quan trọng là kiên trì luyện tập mỗi ngày."
+    }
+  ],
+  [
+    {
+      "z": "你去过上海吗？",
+      "p": "nǐ qù guo shàng hǎi ma？",
+      "v": "Bạn từng đến Thượng Hải chưa?"
+    },
+    {
+      "z": "去过两次，每次都有新的发现。",
+      "p": "qù guo liǎng cì， měi cì dōu yǒu xīn de fā xiàn。",
+      "v": "Tôi đã đi hai lần, lần nào cũng khám phá được điều mới."
+    }
+  ],
+  [
+    {
+      "z": "你什么时候发现的？",
+      "p": "nǐ shén me shí hou fā xiàn de？",
+      "v": "Bạn phát hiện ra lúc nào?"
+    },
+    {
+      "z": "到家后我才发现忘带钥匙了。",
+      "p": "dào jiā hòu wǒ cái fā xiàn wàng dài yào shi le。",
+      "v": "Về tới nhà tôi mới phát hiện mình quên mang chìa khóa."
+    }
+  ],
+  [
+    {
+      "z": "你们是怎么完成任务的？",
+      "p": "nǐ men shì zěn me wán chéng rèn wù de？",
+      "v": "Các bạn đã hoàn thành nhiệm vụ thế nào?"
+    },
+    {
+      "z": "我们互相帮助，一起解决了难题。",
+      "p": "wǒ men hù xiāng bāng zhù， yì qǐ jiě jué le nán tí。",
+      "v": "Chúng tôi giúp đỡ nhau và cùng giải quyết vấn đề khó."
+    }
+  ],
+  [
+    {
+      "z": "明天你一定会来吗？",
+      "p": "míng tiān nǐ yí dìng huì lái ma？",
+      "v": "Mai bạn chắc chắn sẽ đến chứ?"
+    },
+    {
+      "z": "即使下雨，我也会准时到。",
+      "p": "jí shǐ xià yǔ， wǒ yě huì zhǔn shí dào。",
+      "v": "Dù trời mưa tôi vẫn sẽ đến đúng giờ."
+    }
+  ],
+  [
+    {
+      "z": "我们还需要等吗？",
+      "p": "wǒ men hái xū yào děng ma？",
+      "v": "Chúng ta còn cần đợi không?"
+    },
+    {
+      "z": "既然大家都到了，就开始吧。",
+      "p": "jì rán dà jiā dōu dào le， jiù kāi shǐ ba。",
+      "v": "Mọi người đã đến đủ rồi thì bắt đầu thôi."
+    }
+  ],
+  [
+    {
+      "z": "这里和以前有什么不同？",
+      "p": "zhè lǐ hé yǐ qián yǒu shén me bù tóng？",
+      "v": "Nơi này khác trước ở điểm nào?"
+    },
+    {
+      "z": "地铁开通后，出门方便多了。",
+      "p": "dì tiě kāi tōng hòu， chū mén fāng biàn duō le。",
+      "v": "Từ khi tàu điện ngầm hoạt động, đi lại tiện hơn nhiều."
+    }
+  ],
+  [
+    {
+      "z": "第一次上台，你紧张吗？",
+      "p": "dì yī cì shàng tái， nǐ jǐn zhāng ma？",
+      "v": "Lần đầu lên sân khấu bạn có hồi hộp không?"
+    },
+    {
+      "z": "尽管很紧张，我还是说完了。",
+      "p": "jǐn guǎn hěn jǐn zhāng， wǒ hái shi shuō wán le。",
+      "v": "Dù rất hồi hộp, tôi vẫn nói hết phần của mình."
+    }
+  ],
+  [
+    {
+      "z": "这段经历给你带来了什么？",
+      "p": "zhè duàn jīng lì gěi nǐ dài lái le shén me？",
+      "v": "Trải nghiệm này mang lại cho bạn điều gì?"
+    },
+    {
+      "z": "我积累了不少工作经验。",
+      "p": "wǒ jī lěi le bù shǎo gōng zuò jīng yàn。",
+      "v": "Tôi tích lũy được khá nhiều kinh nghiệm làm việc."
+    }
+  ],
+  [
+    {
+      "z": "你愿意听听我的意见吗？",
+      "p": "nǐ yuàn yì tīng tīng wǒ de yì jiàn ma？",
+      "v": "Bạn có muốn nghe ý kiến của tôi không?"
+    },
+    {
+      "z": "当然，我会认真考虑的。",
+      "p": "dāng rán， wǒ huì rèn zhēn kǎo lǜ de。",
+      "v": "Tất nhiên, tôi sẽ cân nhắc kỹ."
+    }
+  ],
+  [
+    {
+      "z": "今天能修好吗？",
+      "p": "jīn tiān néng xiū hǎo ma？",
+      "v": "Hôm nay có sửa xong được không?"
+    },
+    {
+      "z": "恐怕还需要两天。",
+      "p": "kǒng pà hái xū yào liǎng tiān。",
+      "v": "E là còn cần thêm hai ngày."
+    }
+  ],
+  [
+    {
+      "z": "为什么这么着急？",
+      "p": "wèi shén me zhè me zháo jí？",
+      "v": "Sao vội thế?"
+    },
+    {
+      "z": "再不走就赶不上末班车了。",
+      "p": "zài bù zǒu jiù gǎn bù shàng mò bān chē le。",
+      "v": "Không đi ngay thì sẽ lỡ chuyến xe cuối mất."
+    }
+  ],
+  [
+    {
+      "z": "这道题真的很难吗？",
+      "p": "zhè dào tí zhēn de hěn nán ma？",
+      "v": "Câu này khó đến thế sao?"
+    },
+    {
+      "z": "连老师都想了很久。",
+      "p": "lián lǎo shī dōu xiǎng le hěn jiǔ。",
+      "v": "Đến giáo viên cũng phải suy nghĩ rất lâu."
+    }
+  ],
+  [
+    {
+      "z": "练习了半年，感觉怎么样？",
+      "p": "liàn xí le bàn nián， gǎn jué zěn me yàng？",
+      "v": "Sau nửa năm luyện tập bạn thấy thế nào?"
+    },
+    {
+      "z": "我现在说中文自然多了。",
+      "p": "wǒ xiàn zài shuō zhōng wén zì rán duō le。",
+      "v": "Giờ tôi nói tiếng Trung tự nhiên hơn nhiều rồi."
+    }
+  ],
+  [
+    {
+      "z": "迟到会有什么影响？",
+      "p": "chí dào huì yǒu shén me yǐng xiǎng？",
+      "v": "Đến muộn sẽ ảnh hưởng thế nào?"
+    },
+    {
+      "z": "可能会错过重要的消息。",
+      "p": "kě néng huì cuò guò zhòng yào de xiāo xi。",
+      "v": "Có thể sẽ bỏ lỡ thông tin quan trọng."
+    }
+  ],
+  [
+    {
+      "z": "难道你不想试试吗？",
+      "p": "nán dào nǐ bù xiǎng shì shì ma？",
+      "v": "Lẽ nào bạn không muốn thử sao?"
+    },
+    {
+      "z": "当然想，我只是有点儿担心。",
+      "p": "dāng rán xiǎng， wǒ zhǐ shì yǒu diǎnr dān xīn。",
+      "v": "Tất nhiên là muốn, tôi chỉ hơi lo thôi."
+    }
+  ],
+  [
+    {
+      "z": "意见不同时怎么办？",
+      "p": "yì jiàn bù tóng shí zěn me bàn？",
+      "v": "Khi bất đồng ý kiến thì làm sao?"
+    },
+    {
+      "z": "先冷静下来，再听对方解释。",
+      "p": "xiān lěng jìng xià lái， zài tīng duì fāng jiě shì。",
+      "v": "Bình tĩnh lại trước, rồi nghe đối phương giải thích."
+    }
+  ],
+  [
+    {
+      "z": "演出快开始了吗？",
+      "p": "yǎn chū kuài kāi shǐ le ma？",
+      "v": "Buổi biểu diễn sắp bắt đầu chưa?"
+    },
+    {
+      "z": "马上就要开始了，快进去吧。",
+      "p": "mǎ shàng jiù yào kāi shǐ le， kuài jìn qù ba。",
+      "v": "Sắp bắt đầu rồi, mau vào đi."
+    }
+  ],
+  [
+    {
+      "z": "出门前还要准备什么？",
+      "p": "chū mén qián hái yào zhǔn bèi shén me？",
+      "v": "Trước khi ra ngoài còn cần chuẩn bị gì?"
+    },
+    {
+      "z": "千万别忘了带护照。",
+      "p": "qiān wàn bié wàng le dài hù zhào。",
+      "v": "Nhất định đừng quên mang hộ chiếu."
+    }
+  ],
+  [
+    {
+      "z": "他每天都这么忙吗？",
+      "p": "tā měi tiān dōu zhè me máng ma？",
+      "v": "Ngày nào anh ấy cũng bận thế à?"
+    },
+    {
+      "z": "他虽然很忙，却总有时间陪家人。",
+      "p": "tā suī rán hěn máng， què zǒng yǒu shí jiān péi jiā rén。",
+      "v": "Dù bận, anh ấy vẫn luôn có thời gian bên gia đình."
+    }
+  ],
+  [
+    {
+      "z": "你打算放弃吗？",
+      "p": "nǐ dǎ suàn fàng qì ma？",
+      "v": "Bạn định bỏ cuộc à?"
+    },
+    {
+      "z": "过程很辛苦，然而我仍然想坚持。",
+      "p": "guò chéng hěn xīn kǔ， rán ér wǒ réng rán xiǎng jiān chí。",
+      "v": "Quá trình rất vất vả, tuy vậy tôi vẫn muốn kiên trì."
+    }
+  ],
+  [
+    {
+      "z": "你们商量得怎么样了？",
+      "p": "nǐ men shāng liang de zěn me yàng le？",
+      "v": "Các bạn bàn bạc đến đâu rồi?"
+    },
+    {
+      "z": "我们决定下个月搬家。",
+      "p": "wǒ men jué dìng xià gè yuè bān jiā。",
+      "v": "Chúng tôi quyết định tháng sau chuyển nhà."
+    }
+  ],
+  [
+    {
+      "z": "听到这个结果，你失望吗？",
+      "p": "tīng dào zhè ge jié guǒ， nǐ shī wàng ma？",
+      "v": "Nghe kết quả này bạn có thất vọng không?"
+    },
+    {
+      "z": "有一点儿，但我会继续努力。",
+      "p": "yǒu yì diǎnr， dàn wǒ huì jì xù nǔ lì。",
+      "v": "Hơi thất vọng, nhưng tôi sẽ tiếp tục cố gắng."
+    }
+  ],
+  [
+    {
+      "z": "你是第一次来这里吗？",
+      "p": "nǐ shì dì yī cì lái zhè lǐ ma？",
+      "v": "Đây là lần đầu bạn đến đây à?"
+    },
+    {
+      "z": "实际上，我以前在这里住过。",
+      "p": "shí jì shàng， wǒ yǐ qián zài zhè lǐ zhù guo。",
+      "v": "Thật ra trước đây tôi từng sống ở đây."
+    }
+  ],
+  [
+    {
+      "z": "你适应新环境了吗？",
+      "p": "nǐ shì yìng xīn huán jìng le ma？",
+      "v": "Bạn đã thích nghi với môi trường mới chưa?"
+    },
+    {
+      "z": "刚开始很难，现在好多了。",
+      "p": "gāng kāi shǐ hěn nán， xiàn zài hǎo duō le。",
+      "v": "Lúc đầu rất khó, giờ đỡ hơn nhiều rồi."
+    }
+  ],
+  [
+    {
+      "z": "我应该从哪一步开始？",
+      "p": "wǒ yīng gāi cóng nǎ yí bù kāi shǐ？",
+      "v": "Tôi nên bắt đầu từ bước nào?"
+    },
+    {
+      "z": "请按照顺序完成每一步。",
+      "p": "qǐng àn zhào shùn xù wán chéng měi yí bù。",
+      "v": "Hãy hoàn thành từng bước theo thứ tự."
+    }
+  ],
+  [
+    {
+      "z": "这里的生活发生了什么变化？",
+      "p": "zhè lǐ de shēng huó fā shēng le shén me biàn huà？",
+      "v": "Cuộc sống ở đây đã thay đổi ra sao?"
+    },
+    {
+      "z": "随着交通的发展，游客越来越多。",
+      "p": "suí zhe jiāo tōng de fā zhǎn， yóu kè yuè lái yuè duō。",
+      "v": "Giao thông phát triển kéo theo lượng khách du lịch ngày càng tăng."
+    }
+  ],
+  [
+    {
+      "z": "这个方案有什么优点？",
+      "p": "zhè ge fāng àn yǒu shén me yōu diǎn？",
+      "v": "Phương án này có ưu điểm gì?"
+    },
+    {
+      "z": "它既节省时间，又能减少费用。",
+      "p": "tā jì jié shěng shí jiān， yòu néng jiǎn shǎo fèi yòng。",
+      "v": "Nó vừa tiết kiệm thời gian vừa giảm chi phí."
+    }
+  ],
+  [
+    {
+      "z": "如果时间有变化怎么办？",
+      "p": "rú guǒ shí jiān yǒu biàn huà zěn me bàn？",
+      "v": "Nếu thời gian thay đổi thì sao?"
+    },
+    {
+      "z": "我会提前通知大家。",
+      "p": "wǒ huì tí qián tōng zhī dà jiā。",
+      "v": "Tôi sẽ thông báo trước cho mọi người."
+    }
+  ],
+  [
+    {
+      "z": "比赛为什么推迟了？",
+      "p": "bǐ sài wèi shén me tuī chí le？",
+      "v": "Vì sao trận đấu bị hoãn?"
+    },
+    {
+      "z": "由于大雨，场地暂时不能使用。",
+      "p": "yóu yú dà yǔ， chǎng dì zàn shí bù néng shǐ yòng。",
+      "v": "Do mưa lớn, sân tạm thời không sử dụng được."
+    }
+  ],
+  [
+    {
+      "z": "出差的时候你也看书吗？",
+      "p": "chū chāi de shí hou nǐ yě kàn shū ma？",
+      "v": "Khi đi công tác bạn cũng đọc sách à?"
+    },
+    {
+      "z": "无论去哪儿，我都会带一本书。",
+      "p": "wú lùn qù nǎr， wǒ dōu huì dài yì běn shū。",
+      "v": "Dù đi đâu tôi cũng mang theo một cuốn sách."
+    }
+  ],
+  [
+    {
+      "z": "这台机器怎么用？",
+      "p": "zhè tái jī qì zěn me yòng？",
+      "v": "Máy này sử dụng thế nào?"
+    },
+    {
+      "z": "我来详细说明一下操作方法。",
+      "p": "wǒ lái xiáng xì shuō míng yí xià cāo zuò fāng fǎ。",
+      "v": "Để tôi giải thích chi tiết cách vận hành."
+    }
+  ],
+  [
+    {
+      "z": "谁给了你最大的帮助？",
+      "p": "shéi gěi le nǐ zuì dà de bāng zhù？",
+      "v": "Ai đã giúp đỡ bạn nhiều nhất?"
+    },
+    {
+      "z": "老师的信任让我更有信心。",
+      "p": "lǎo shī de xìn rèn ràng wǒ gèng yǒu xìn xīn。",
+      "v": "Sự tin tưởng của thầy giúp tôi tự tin hơn."
+    }
+  ],
+  [
+    {
+      "z": "你们的性格一样吗？",
+      "p": "nǐ men de xìng gé yí yàng ma？",
+      "v": "Tính cách hai bạn giống nhau không?"
+    },
+    {
+      "z": "他喜欢热闹，我却喜欢安静。",
+      "p": "tā xǐ huan rè nào， wǒ què xǐ huan ān jìng。",
+      "v": "Anh ấy thích náo nhiệt, còn tôi lại thích yên tĩnh."
+    }
+  ],
+  [
+    {
+      "z": "怎样才能养成好习惯？",
+      "p": "zěn yàng cái néng yǎng chéng hǎo xí guàn？",
+      "v": "Làm thế nào mới tạo được thói quen tốt?"
+    },
+    {
+      "z": "每天按计划去做，坚持下去。",
+      "p": "měi tiān àn jì huà qù zuò， jiān chí xià qù。",
+      "v": "Mỗi ngày hãy làm theo kế hoạch và kiên trì thực hiện."
+    }
+  ],
+  [
+    {
+      "z": "他为什么还没到？",
+      "p": "tā wèi shén me hái méi dào？",
+      "v": "Tại sao anh ấy vẫn chưa đến?"
+    },
+    {
+      "z": "也许他还在路上。",
+      "p": "yě xǔ tā hái zài lù shàng。",
+      "v": "Có lẽ anh ấy vẫn đang trên đường."
+    }
+  ],
+  [
+    {
+      "z": "什么给你留下了深刻的印象？",
+      "p": "shén me gěi nǐ liú xià le shēn kè de yìn xiàng？",
+      "v": "Điều gì để lại ấn tượng sâu sắc cho bạn?"
+    },
+    {
+      "z": "当地人的热情让我难忘。",
+      "p": "dāng dì rén de rè qíng ràng wǒ nán wàng。",
+      "v": "Sự nhiệt tình của người dân địa phương khiến tôi khó quên."
+    }
+  ],
+  [
+    {
+      "z": "你们为什么这么合得来？",
+      "p": "nǐ men wèi shén me zhè me hé de lái？",
+      "v": "Vì sao các bạn hợp nhau như vậy?"
+    },
+    {
+      "z": "我们有很多共同的话题。",
+      "p": "wǒ men yǒu hěn duō gòng tóng de huà tí。",
+      "v": "Chúng tôi có nhiều chủ đề chung để trò chuyện."
+    }
+  ],
+  [
+    {
+      "z": "遇到生词时应该怎么办？",
+      "p": "yù dào shēng cí shí yīng gāi zěn me bàn？",
+      "v": "Gặp từ mới thì nên làm gì?"
+    },
+    {
+      "z": "先猜一猜意思，再查词典。",
+      "p": "xiān cāi yi cāi yì si， zài chá cí diǎn。",
+      "v": "Thử đoán nghĩa trước rồi hãy tra từ điển."
+    }
+  ],
+  [
+    {
+      "z": "这里允许停车吗？",
+      "p": "zhè lǐ yǔn xǔ tíng chē ma？",
+      "v": "Ở đây có được phép đỗ xe không?"
+    },
+    {
+      "z": "公司规定门口不能停车。",
+      "p": "gōng sī guī dìng mén kǒu bù néng tíng chē。",
+      "v": "Công ty quy định không được đỗ xe trước cổng."
+    }
+  ],
+  [
+    {
+      "z": "你怎么知道这个办法有效？",
+      "p": "nǐ zěn me zhī dào zhè ge bàn fǎ yǒu xiào？",
+      "v": "Sao bạn biết cách này có hiệu quả?"
+    },
+    {
+      "z": "实验结果证明它确实有效。",
+      "p": "shí yàn jié guǒ zhèng míng tā què shí yǒu xiào。",
+      "v": "Kết quả thí nghiệm chứng minh cách này thực sự hiệu quả."
+    }
+  ],
+  [
+    {
+      "z": "我能提高听力吗？",
+      "p": "wǒ néng tí gāo tīng lì ma？",
+      "v": "Tôi có thể cải thiện khả năng nghe không?"
+    },
+    {
+      "z": "只要坚持练习，就会有进步。",
+      "p": "zhǐ yào jiān chí liàn xí， jiù huì yǒu jìn bù。",
+      "v": "Chỉ cần kiên trì luyện tập, bạn sẽ tiến bộ."
+    }
+  ],
+  [
+    {
+      "z": "顾客最关心什么？",
+      "p": "gù kè zuì guān xīn shén me？",
+      "v": "Khách hàng quan tâm nhất đến điều gì?"
+    },
+    {
+      "z": "他们越来越重视服务质量。",
+      "p": "tā men yuè lái yuè zhòng shì fú wù zhì liàng。",
+      "v": "Họ ngày càng coi trọng chất lượng dịch vụ."
+    }
+  ],
+  [
+    {
+      "z": "你核对过这些数字吗？",
+      "p": "nǐ hé duì guo zhè xiē shù zì ma？",
+      "v": "Bạn đã đối chiếu những con số này chưa?"
+    },
+    {
+      "z": "我已经检查了两遍，数字都对。",
+      "p": "wǒ yǐ jīng jiǎn chá le liǎng biàn， shù zì dōu duì。",
+      "v": "Tôi đã kiểm tra hai lần, các con số đều đúng."
+    }
+  ],
+  [
+    {
+      "z": "这次活动结束后要做什么？",
+      "p": "zhè cì huó dòng jié shù hòu yào zuò shén me？",
+      "v": "Sau khi hoạt động này kết thúc cần làm gì?"
+    },
+    {
+      "z": "我们要总结经验，改进工作。",
+      "p": "wǒ men yào zǒng jié jīng yàn， gǎi jìn gōng zuò。",
+      "v": "Chúng ta cần đúc kết kinh nghiệm để cải thiện công việc."
+    }
+  ],
+  [
+    {
+      "z": "这些资料可靠吗？",
+      "p": "zhè xiē zī liào kě kào ma ？",
+      "v": "Những tài liệu này có đáng tin không?"
+    },
+    {
+      "z": "我们还要核对原始记录。",
+      "p": "wǒ men hái yào hé duì yuán shǐ jì lù 。",
+      "v": "Chúng ta còn phải đối chiếu bản ghi gốc."
+    }
+  ],
+  [
+    {
+      "z": "你想应聘什么岗位？",
+      "p": "nǐ xiǎng yìng pìn shén me gǎng wèi ？",
+      "v": "Bạn muốn ứng tuyển vị trí nào?"
+    },
+    {
+      "z": "我想从事人事工作。",
+      "p": "wǒ xiǎng cóng shì rén shì gōng zuò 。",
+      "v": "Tôi muốn làm công việc nhân sự."
+    }
+  ],
+  [
+    {
+      "z": "你们为什么选择这家企业？",
+      "p": "nǐ men wèi shén me xuǎn zé zhè jiā qǐ yè ？",
+      "v": "Vì sao các bạn chọn doanh nghiệp này?"
+    },
+    {
+      "z": "我们有多年的合作经验。",
+      "p": "wǒ men yǒu duō nián de hé zuò jīng yàn 。",
+      "v": "Chúng tôi có nhiều năm kinh nghiệm hợp tác."
+    }
+  ],
+  [
+    {
+      "z": "这件商品还能打折吗？",
+      "p": "zhè jiàn shāng pǐn hái néng dǎ zhé ma ？",
+      "v": "Mặt hàng này còn được giảm giá không?"
+    },
+    {
+      "z": "这是优惠后的价格。",
+      "p": "zhè shì yōu huì hòu de jià gé 。",
+      "v": "Đây là giá sau ưu đãi."
+    }
+  ],
+  [
+    {
+      "z": "工厂怎样节省能源？",
+      "p": "gōng chǎng zěn yàng jié shěng néng yuán ？",
+      "v": "Nhà máy tiết kiệm năng lượng thế nào?"
+    },
+    {
+      "z": "他们开始使用太阳能了。",
+      "p": "tā men kāi shǐ shǐ yòng tài yáng néng le 。",
+      "v": "Họ bắt đầu dùng năng lượng mặt trời rồi."
+    }
+  ],
+  [
+    {
+      "z": "卡车几点到达？",
+      "p": "kǎ chē jǐ diǎn dào dá ？",
+      "v": "Xe tải đến lúc mấy giờ?"
+    },
+    {
+      "z": "预计下午两点到仓库。",
+      "p": "yù jì xià wǔ liǎng diǎn dào cāng kù 。",
+      "v": "Dự kiến hai giờ chiều đến kho."
+    }
+  ],
+  [
+    {
+      "z": "这些包子是用什么做的？",
+      "p": "zhè xiē bāo zi shì yòng shén me zuò de ？",
+      "v": "Những chiếc bánh bao này làm từ gì?"
+    },
+    {
+      "z": "主要原料是面粉和蔬菜。",
+      "p": "zhǔ yào yuán liào shì miàn fěn hé shū cài 。",
+      "v": "Nguyên liệu chính là bột mì và rau."
+    }
+  ],
+  [
+    {
+      "z": "爷爷最近恢复得怎么样？",
+      "p": "yé yé zuì jìn huī fù dé zěn me yàng ？",
+      "v": "Dạo này ông hồi phục thế nào?"
+    },
+    {
+      "z": "他已经能自己散步了。",
+      "p": "tā yǐ jīng néng zì jǐ sàn bù le 。",
+      "v": "Ông đã có thể tự đi dạo rồi."
+    }
+  ],
+  [
+    {
+      "z": "你对哪些传统风俗感兴趣？",
+      "p": "nǐ duì nǎ xiē chuán tǒng fēng sú gǎn xìng qù ？",
+      "v": "Bạn hứng thú với phong tục truyền thống nào?"
+    },
+    {
+      "z": "我想了解春节的传说。",
+      "p": "wǒ xiǎng liǎo jiě chūn jié de chuán shuō 。",
+      "v": "Tôi muốn tìm hiểu truyền thuyết về Tết."
+    }
+  ],
+  [
+    {
+      "z": "你们想去湖上划船吗？",
+      "p": "nǐ men xiǎng qù hú shàng huá chuán ma ？",
+      "v": "Các bạn muốn đi chèo thuyền trên hồ không?"
+    },
+    {
+      "z": "想，我们还想一起合影。",
+      "p": "xiǎng ， wǒ men hái xiǎng yì qǐ hé yǐng 。",
+      "v": "Có, chúng tôi còn muốn chụp ảnh chung."
+    }
+  ],
+  [
+    {
+      "z": "化学考试及格了吗？",
+      "p": "huà xué kǎo shì jí gé le ma ？",
+      "v": "Bạn thi hóa có đạt không?"
+    },
+    {
+      "z": "及格了，多亏你帮我复习。",
+      "p": "jí gé le ， duō kuī nǐ bāng wǒ fù xí 。",
+      "v": "Đạt rồi, may nhờ bạn giúp tôi ôn tập."
+    }
+  ],
+  [
+    {
+      "z": "新版本增加了什么功能？",
+      "p": "xīn bǎn běn zēng jiā le shén me gōng néng ？",
+      "v": "Phiên bản mới bổ sung chức năng gì?"
+    },
+    {
+      "z": "现在可以直接复制图片了。",
+      "p": "xiàn zài kě yǐ zhí jiē fù zhì tú piàn le 。",
+      "v": "Giờ có thể sao chép ảnh trực tiếp."
+    }
+  ],
+  [
+    {
+      "z": "你为什么这么佩服她？",
+      "p": "nǐ wèi shén me zhè me pèi fú tā ？",
+      "v": "Vì sao bạn khâm phục cô ấy như vậy?"
+    },
+    {
+      "z": "她总能控制自己的情绪。",
+      "p": "tā zǒng néng kòng zhì zì jǐ de qíng xù 。",
+      "v": "Cô ấy luôn biết kiểm soát cảm xúc của mình."
+    }
+  ],
+  [
+    {
+      "z": "最新的人口数据公布了吗？",
+      "p": "zuì xīn de rén kǒu shù jù gōng bù le ma ？",
+      "v": "Số liệu dân số mới nhất đã công bố chưa?"
+    },
+    {
+      "z": "下个月才会公布。",
+      "p": "xià gè yuè cái huì gōng bù 。",
+      "v": "Tháng sau mới công bố."
+    }
+  ],
+  [
+    {
+      "z": "面对新的挑战，你有信心吗？",
+      "p": "miàn duì xīn de tiǎo zhàn ， nǐ yǒu xìn xīn ma ？",
+      "v": "Trước thử thách mới bạn có tự tin không?"
+    },
+    {
+      "z": "有，我有决心克服困难。",
+      "p": "yǒu ， wǒ yǒu jué xīn kè fú kùn nán 。",
+      "v": "Có, tôi quyết tâm vượt qua khó khăn."
+    }
+  ],
+  [
+    {
+      "z": "这次测量为什么有偏差？",
+      "p": "zhè cì cè liáng wèi shén me yǒu piān chā ？",
+      "v": "Vì sao lần đo này có sai lệch?"
+    },
+    {
+      "z": "我们需要重新检查仪器。",
+      "p": "wǒ men xū yào chóng xīn jiǎn chá yí qì 。",
+      "v": "Chúng ta cần kiểm tra lại dụng cụ đo."
+    }
+  ],
+  [
+    {
+      "z": "双方的分歧主要在哪里？",
+      "p": "shuāng fāng de fēn qí zhǔ yào zài nǎ lǐ ？",
+      "v": "Bất đồng chính giữa hai bên nằm ở đâu?"
+    },
+    {
+      "z": "他们对交货日期有争议。",
+      "p": "tā men duì jiāo huò rì qī yǒu zhēng yì 。",
+      "v": "Họ tranh cãi về ngày giao hàng."
+    }
+  ],
+  [
+    {
+      "z": "这项技术申请专利了吗？",
+      "p": "zhè xiàng jì shù shēn qǐng zhuān lì le ma ？",
+      "v": "Công nghệ này đã được nộp đơn xin cấp bằng sáng chế chưa?"
+    },
+    {
+      "z": "申请已经提交了。",
+      "p": "shēn qǐng yǐ jīng tí jiāo le 。",
+      "v": "Đơn đã được nộp rồi."
+    }
+  ],
+  [
+    {
+      "z": "上游的水质为什么改善了？",
+      "p": "shàng yóu de shuǐ zhì wèi shén me gǎi shàn le ？",
+      "v": "Vì sao chất lượng nước thượng nguồn tốt lên?"
+    },
+    {
+      "z": "当地正在治理人为污染。",
+      "p": "dāng dì zhèng zài zhì lǐ rén wéi wū rǎn 。",
+      "v": "Địa phương đang xử lý ô nhiễm do con người gây ra."
+    }
+  ],
+  [
+    {
+      "z": "这个季度公司亏损了吗？",
+      "p": "zhè ge jì dù gōng sī kuī sǔn le ma ？",
+      "v": "Quý này công ty có bị lỗ không?"
+    },
+    {
+      "z": "没有，销售收入也增加了。",
+      "p": "méi yǒu ， xiāo shòu shōu rù yě zēng jiā le 。",
+      "v": "Không, doanh thu bán hàng cũng tăng."
+    }
+  ],
+  [
+    {
+      "z": "谁来负责日常事务？",
+      "p": "shuí lái fù zé rì cháng shì wù ？",
+      "v": "Ai sẽ phụ trách công việc thường ngày?"
+    },
+    {
+      "z": "主管已经把任务交代清楚了。",
+      "p": "zhǔ guǎn yǐ jīng bǎ rèn wù jiāo dài qīng chǔ le 。",
+      "v": "Người phụ trách đã giao nhiệm vụ rõ ràng rồi."
+    }
+  ],
+  [
+    {
+      "z": "旧证件还有效吗？",
+      "p": "jiù zhèng jiàn hái yǒu xiào ma ？",
+      "v": "Giấy tờ cũ còn hiệu lực không?"
+    },
+    {
+      "z": "从下月起，旧证件全部作废。",
+      "p": "cóng xià yuè qǐ ， jiù zhèng jiàn quán bù zuò fèi 。",
+      "v": "Từ tháng sau, toàn bộ giấy tờ cũ hết hiệu lực."
+    }
+  ],
+  [
+    {
+      "z": "这项倡议得到了支持吗？",
+      "p": "zhè xiàng chàng yì dé dào le zhī chí ma ？",
+      "v": "Lời kêu gọi này có nhận được sự ủng hộ không?"
+    },
+    {
+      "z": "很多居民都愿意参与。",
+      "p": "hěn duō jū mín dōu yuàn yì cān yù 。",
+      "v": "Rất nhiều cư dân sẵn lòng tham gia."
+    }
+  ],
+  [
+    {
+      "z": "这种仪式有什么文化内涵？",
+      "p": "zhè zhǒng yí shì yǒu shén me wén huà nèi hán ？",
+      "v": "Nghi thức này có ý nghĩa văn hóa gì?"
+    },
+    {
+      "z": "它表达了人们对团圆的期盼。",
+      "p": "tā biǎo dá le rén men duì tuán yuán de qī pàn 。",
+      "v": "Nó thể hiện mong ước đoàn viên của mọi người."
+    }
+  ],
+  [
+    {
+      "z": "哪段情节引起了你的共鸣？",
+      "p": "nǎ duàn qíng jié yǐn qǐ le nǐ de gòng míng ？",
+      "v": "Tình tiết nào khiến bạn đồng cảm?"
+    },
+    {
+      "z": "主人公离开家乡的那一段。",
+      "p": "zhǔ rén gōng lí kāi jiā xiāng de nà yī duàn 。",
+      "v": "Đoạn nhân vật chính rời quê hương."
+    }
+  ],
+  [
+    {
+      "z": "主办方如何回应舆论？",
+      "p": "zhǔ bàn fāng rú hé huí yìng yú lùn ？",
+      "v": "Ban tổ chức phản hồi dư luận ra sao?"
+    },
+    {
+      "z": "他们公布了事件的调查结果。",
+      "p": "tā men gōng bù liǎo shì jiàn de diào chá jié guǒ 。",
+      "v": "Họ đã công bố kết quả điều tra vụ việc."
+    }
+  ],
+  [
+    {
+      "z": "怎样才能赢得同事的信赖？",
+      "p": "zěn yàng cái néng yíng dé tóng shì de xìn lài ？",
+      "v": "Làm sao để giành được sự tin cậy của đồng nghiệp?"
+    },
+    {
+      "z": "首先要学会体谅别人。",
+      "p": "shǒu xiān yào xué huì tǐ liàng bié rén 。",
+      "v": "Trước hết phải học cách cảm thông với người khác."
+    }
+  ],
+  [
+    {
+      "z": "这份兼职对你有什么帮助？",
+      "p": "zhè fèn jiān zhí duì nǐ yǒu shén me bāng zhù ？",
+      "v": "Công việc làm thêm này giúp ích gì cho bạn?"
+    },
+    {
+      "z": "它让我有机会发挥自己的专长。",
+      "p": "tā ràng wǒ yǒu jī huì fā huī zì jǐ de zhuān cháng 。",
+      "v": "Nó cho tôi cơ hội phát huy sở trường."
+    }
+  ],
+  [
+    {
+      "z": "这次会议的东道主是谁？",
+      "p": "zhè cì huì yì de dōng dào zhǔ shì shuí ？",
+      "v": "Ai là chủ nhà của hội nghị lần này?"
+    },
+    {
+      "z": "会议由当地大学主办。",
+      "p": "huì yì yóu dāng dì dà xué zhǔ bàn 。",
+      "v": "Hội nghị do trường đại học địa phương tổ chức."
+    }
+  ],
+  [
+    {
+      "z": "你的推理依据是什么？",
+      "p": "nǐ de tuī lǐ yī jù shì shén me ？",
+      "v": "Cơ sở cho suy luận của bạn là gì?"
+    },
+    {
+      "z": "我参考了三个不同来源的数据。",
+      "p": "wǒ cān kǎo le sān gè bù tóng lái yuán de shù jù 。",
+      "v": "Tôi tham khảo dữ liệu từ ba nguồn khác nhau."
+    }
+  ]
+]

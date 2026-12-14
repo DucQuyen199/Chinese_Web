@@ -5,9 +5,10 @@ ENV VITE_API_URL=$VITE_API_URL
 COPY package.json ./
 RUN npm install
 COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts eslint.config.js index.html ./
+COPY materials.mjs ./
 COPY src ./src
 COPY public ./public
-RUN npm run build
+RUN npm test && npm run build
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

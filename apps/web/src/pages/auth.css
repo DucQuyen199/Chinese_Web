@@ -1,0 +1,397 @@
+.passport {
+  --text: #193b3b;
+  --faded: #546766;
+  --red: #b53726;
+  --line: #d5dfdb;
+  background: #f8faf7;
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 0 24px;
+}
+.passport > header,
+.passport > footer,
+.passport > main {
+  width: min(100%, 1020px);
+}
+.passport > header,
+.passport > footer,
+.passport > header > a:last-child,
+.passport > footer a,
+.pass-label,
+.pass-field,
+.pass-check,
+.pass-submit,
+.pass-summary,
+.pass-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.passport > header,
+.passport > footer,
+.pass-label {
+  justify-content: space-between;
+}
+.passport > header,
+.passport > footer {
+  padding: 24px 2px;
+  color: var(--faded);
+  font-size: 14px;
+}
+.passport > header > a:last-child,
+.passport > footer a {
+  font-weight: 650;
+  color: var(--text);
+}
+.passport > main {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: #fff;
+  border: 1px solid #dfe7e1;
+  border-radius: 28px;
+  box-shadow: 0 12px 55px #183d320b;
+  overflow: hidden;
+}
+.passport aside {
+  background: #fff1dc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 42px 0 32px;
+  position: relative;
+}
+.pass-greeting {
+  text-align: center;
+}
+.pass-greeting span {
+  font-size: clamp(40px, 4.4vw, 58px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  display: block;
+  text-indent: 0.75em;
+}
+.pass-greeting div {
+  font-size: 21px;
+  font-weight: 650;
+  color: #ac3826;
+  margin: 4px 0;
+}
+.pass-greeting p {
+  font-size: 16px;
+  color: #6a5345;
+}
+.passport aside img {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(transparent, black 17%, black 85%, transparent);
+}
+.pass-summary {
+  font-size: 14px;
+  color: #6a4937;
+  font-weight: 600;
+  gap: 15px;
+}
+.pass-summary i {
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #ca775e;
+}
+.passport section {
+  padding: 42px clamp(36px, 5vw, 72px);
+  align-self: center;
+  min-width: 0;
+}
+.passport section nav {
+  background: #f0f4f2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  border-radius: 15px;
+}
+.passport section nav a {
+  padding: 10px;
+  text-align: center;
+  border-radius: 11px;
+  color: #566864;
+  font-weight: 650;
+}
+.passport section nav a[aria-current] {
+  background: white;
+  color: var(--red);
+  box-shadow: 0 2px 6px #193b3b15;
+}
+.passport section h1 {
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 26px 0 6px;
+}
+.passport section > p,
+.pass-switch,
+.pass-check,
+.passport details p {
+  color: var(--faded);
+}
+.passport form {
+  display: grid;
+  gap: 17px;
+  margin-top: 23px;
+}
+.passport label {
+  font-size: 14px;
+  font-weight: 650;
+}
+.pass-field {
+  margin-top: 6px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  height: 50px;
+  padding: 0 0 0 14px;
+  gap: 11px;
+  color: #647876;
+  background: #fcfdfc;
+}
+.pass-field > svg,
+.pass-field button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.pass-field input {
+  background: none;
+  outline: 0;
+  box-shadow: none;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  padding: 0 10px 0 0;
+  border-radius: 12px;
+}
+.pass-field input::placeholder {
+  color: #73817f;
+}
+.pass-field:focus-within {
+  border-color: #238576;
+  box-shadow: 0 0 0 3px #23857618;
+  background: white;
+}
+.pass-field:has([aria-invalid='true']) {
+  border-color: #bf3928;
+}
+.pass-field button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  height: 46px;
+  width: 46px;
+  color: #526865;
+}
+.pass-field button:hover {
+  color: var(--red);
+}
+.passport .pass-check {
+  align-items: flex-start;
+  font-weight: 450;
+  cursor: pointer;
+}
+.pass-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--red);
+  margin-top: 2px;
+  flex: none;
+  cursor: pointer;
+}
+.pass-switch,
+.pass-label a,
+.passport details {
+  font-size: 14px;
+}
+.pass-switch a,
+.pass-label a,
+.passport summary {
+  color: var(--red);
+  font-weight: 650;
+  cursor: pointer;
+}
+.pass-switch a:hover,
+.pass-label a:hover,
+.passport > footer a:hover,
+.passport > header > a:last-child:hover {
+  text-decoration: underline;
+}
+.passport summary {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.passport details p {
+  background: #f4f7f5;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+}
+.pass-error,
+.pass-alert {
+  color: #a12c1d;
+  font-size: 14px;
+}
+.pass-error {
+  margin-top: 5px;
+}
+.pass-alert {
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff2ee;
+}
+.pass-alert svg {
+  flex-shrink: 0;
+}
+.passport .pass-submit {
+  background: #be3927;
+  color: white;
+  cursor: pointer;
+  height: 50px;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 13px;
+  transition: background 0.16s;
+}
+.passport .pass-submit:hover {
+  background: #a93222;
+}
+.passport .pass-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.passport section > a.pass-submit {
+  margin-top: 22px;
+}
+.pass-switch {
+  text-align: center;
+  margin-top: 20px;
+}
+.passport :is(button, a, summary):focus-visible {
+  outline: 3px solid #238576;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .passport {
+    padding: 0 16px;
+    justify-content: flex-start;
+  }
+  .passport > header,
+  .passport > footer,
+  .passport > main {
+    max-width: 500px;
+  }
+  .passport > main {
+    display: block;
+    border-radius: 21px;
+  }
+  .passport aside {
+    height: 105px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 20px;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .passport aside img {
+    position: absolute;
+    right: 0;
+    width: 46%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 25%);
+  }
+  .pass-summary {
+    display: none;
+  }
+  .pass-greeting {
+    text-align: left;
+  }
+  .pass-greeting span {
+    font-size: 27px;
+    text-indent: 0;
+  }
+  .pass-greeting div,
+  .pass-greeting p {
+    font-size: 13px;
+    margin: 0;
+  }
+  .passport section {
+    padding: 20px 22px 24px;
+  }
+  .passport section h1 {
+    margin-top: 19px;
+  }
+  .passport > header,
+  .passport > footer {
+    padding: 17px 1px;
+  }
+  .passport form {
+    gap: 15px;
+    margin-top: 19px;
+  }
+  .passport > footer {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .passport {
+    padding: 0 11px;
+  }
+  .passport > header {
+    padding: 13px 4px;
+  }
+  .passport section {
+    padding: 16px;
+  }
+  .passport aside {
+    padding: 0 14px;
+    height: 92px;
+  }
+  .passport > footer {
+    justify-content: center;
+    flex-direction: column-reverse;
+  }
+  .passport section nav a,
+  .pass-label a,
+  .passport .pass-check,
+  .pass-switch {
+    font-size: 13px;
+  }
+  .pass-greeting p {
+    font-size: 12px;
+  }
+  .pass-greeting span {
+    font-size: 24px;
+  }
+  .passport section > p {
+    font-size: 14px;
+  }
+  .pass-field {
+    height: 47px;
+  }
+}

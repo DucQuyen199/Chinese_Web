@@ -29,6 +29,10 @@ pub async fn run(db: &PgPool) -> anyhow::Result<()> {
     let first_lessons = seed_courses(db, &levels, &categories, &vocabulary).await?;
     seed_content_blocks(db).await?;
     seed_achievements(db).await?;
+    if std::env::var("APP_ENV").as_deref() == Ok("production") {
+        println!("HanLearn reference data loaded.");
+        return Ok(());
+    }
     seed_demo_users(db, &roles, &first_lessons, &vocabulary).await?;
     println!("HanLearn seed completed. Demo password: {DEMO_PASSWORD}");
     Ok(())

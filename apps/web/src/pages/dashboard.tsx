@@ -1,18 +1,229 @@
+import { CourseArt } from '../components/courseArt';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, BookOpenCheck, CalendarDays, ChevronRight, Clock3, Flame, Headphones, MoreHorizontal, Play, Sparkles, Target, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronRight, Settings } from 'lucide-react';
 import { apiGet } from '../api/client';
-import { PageHeader } from '../components/layout';
+import { Pic, icons, labels } from '../components/study';
 import { ErrorState, PageSkeleton } from '../components/states';
-import { Button, Card, ProgressBar, SectionHeading } from '../components/ui';
+import { ProgressBar } from '../components/ui';
 import type { DashboardData } from '../types';
+import { useAuthStore } from '../stores/auth.store';
 
-export function DashboardPage() {
-  const query = useQuery({ queryKey: ['dashboard'], queryFn: () => apiGet<DashboardData>('/dashboard') });
-  if (query.isLoading) return <PageSkeleton />;
-  if (query.isError || !query.data) return <ErrorState message="Dashboard chưa thể kết nối với dữ liệu học tập." retry={() => void query.refetch()} />;
-  const data = query.data; const goalPct = data.dailyGoal.target ? (data.dailyGoal.completed / data.dailyGoal.target) * 100 : 0;
-  return <div className="page-stack dashboard-page"><PageHeader eyebrow="THỨ TƯ · 12 THÁNG 6" title={<>Chào {data.user?.name ?? 'bạn'} <span className="wave">👋</span></>} description="Một chút tiến bộ hôm nay sẽ tạo nên khác biệt lớn ngày mai." action={<Button variant="secondary" onClick={() => document.getElementById('daily-goal')?.scrollIntoView({ behavior: 'smooth' })}><CalendarDays size={16} /> Mục tiêu hôm nay</Button>} /><section className="stats-grid dashboard-stats"><StatCard icon={<Flame size={20} />} iconClass="stat-red" label="Chuỗi học" value={`${data.streak.currentStreak} ngày`} helper="Kỷ lục: " helperValue={`${data.streak.longestStreak} ngày`} /><StatCard icon={<Sparkles size={20} />} iconClass="stat-orange" label="Tổng XP" value={`${data.stats.xp.toLocaleString('vi-VN')} XP`} helper={`Lv.${data.stats.level.number} ${data.stats.level.label}`} /><StatCard icon={<BookOpenCheck size={20} />} iconClass="stat-purple" label="Từ đã học" value={`${data.stats.learnedCount}`} helper={`${data.stats.vocabularyCount} từ đang theo dõi`} /><StatCard icon={<Clock3 size={20} />} iconClass="stat-green" label="Thời gian học" value={`${data.stats.totalMinutes} phút`} helper="Tổng thời gian" /></section><section className="dashboard-main-grid"><div className="dashboard-primary"><Card className="continue-card"><div className="continue-art" style={{ background: data.continueLearning?.course.coverColor ?? '#E53935' }}><span className="continue-kanji">{data.continueLearning?.course.level.name.replace('HSK ', '') ?? '中'}</span><span className="continue-art-label">{data.continueLearning?.course.level.name ?? 'HSK 1'}</span><span className="continue-art-shape shape-a" /><span className="continue-art-shape shape-b" /></div><div className="continue-body"><div className="card-overline">TIẾP TỤC HỌC</div><h2>{data.continueLearning?.course.title ?? 'Chọn khóa học đầu tiên'}</h2><p>{data.continueLearning?.nextLesson?.title ?? 'Khám phá lộ trình phù hợp với mục tiêu của bạn.'}</p>{data.continueLearning ? <><div className="continue-progress-row"><span>Đã hoàn thành {data.continueLearning.progress}%</span><strong>{data.continueLearning.progress}%</strong></div><ProgressBar value={data.continueLearning.progress} color={data.continueLearning.course.coverColor} /><Link className="button button-primary button-md continue-button" to={data.continueLearning.nextLesson ? `/lessons/${data.continueLearning.nextLesson.id}` : `/courses/${data.continueLearning.course.slug}`}><Play size={16} fill="currentColor" /> Tiếp tục bài học</Link></> : <Link className="button button-primary button-md continue-button" to="/courses">Xem khóa học <ArrowRight size={16} /></Link>}</div></Card><Card className="goal-card" id="daily-goal"><div className="goal-heading"><div><div className="card-overline">MỤC TIÊU HÔM NAY</div><h2>Giữ nhịp học của bạn</h2></div><div className="goal-ring" style={{ '--goal-progress': `${Math.min(100, goalPct)}%` } as React.CSSProperties}><span>{Math.round(goalPct)}%</span></div></div><div className="goal-progress"><div className="goal-progress-label"><span><Target size={15} /> {data.dailyGoal.completed} / {data.dailyGoal.target} phút</span><span>{goalPct >= 100 ? 'Hoàn thành!' : `Còn ${Math.max(0, data.dailyGoal.target - data.dailyGoal.completed)} phút`}</span></div><ProgressBar value={goalPct} color="var(--primary)" /></div><div className="goal-footer"><span><Flame size={16} /> Chuỗi {data.streak.currentStreak} ngày đang được giữ vững</span><Link to="/review">Ôn ngay <ArrowRight size={14} /></Link></div></Card><section><SectionHeading eyebrow="HỌC GẦN ĐÂY" title="Quay lại nơi bạn dừng lại" action={<Link className="text-link" to="/courses">Xem tất cả <ArrowRight size={14} /></Link>} /><div className="recent-list">{data.recentLessons.length ? data.recentLessons.map((item) => <Link className="recent-item" to={`/lessons/${item.lesson.id}`} key={item.lesson.id}><span className="recent-icon" style={{ background: item.lesson.module.course.coverColor }}>{item.lesson.title.slice(0, 1)}</span><span className="recent-info"><strong>{item.lesson.title}</strong><small>{item.lesson.module.course.title} · {item.lesson.durationMinutes} phút</small></span><span className="recent-progress"><ProgressBar value={item.progressPct} /><small>{item.progressPct}%</small></span><ChevronRight size={17} /></Link>) : <Card><p className="muted-copy">Bạn chưa bắt đầu bài học nào. Hãy chọn một khóa học để bắt đầu.</p></Card>}</div></section></div><aside className="dashboard-aside"><Card className="weekly-card"><div className="aside-card-heading"><div><div className="card-overline">TỔNG QUAN TUẦN</div><h3>Đang duy trì tốt!</h3></div><button className="icon-button" aria-label="Xem thêm"><MoreHorizontal size={18} /></button></div><div className="weekly-bars">{['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((day, index) => <div className="weekly-bar" key={day}><span className="bar-value" style={{ height: `${[48, 70, 92, 56, 76, 34, 18][index]}%` }} /><small>{day}</small></div>)}</div><div className="weekly-legend"><span><i className="legend-dot" /> Phút học</span><strong>82 phút</strong></div></Card><Card className="review-card"><div className="review-icon"><Headphones size={19} /></div><div><div className="card-overline">ÔN TẬP ĐỀ XUẤT</div><h3>{data.stats.dueReviews} từ đang chờ bạn</h3><p>Ôn nhanh 5 phút để nhớ lâu hơn.</p><Link className="text-link" to="/review">Bắt đầu ôn <ArrowRight size={14} /></Link></div></Card><Card className="achievement-card"><div className="aside-card-heading"><div><div className="card-overline">THÀNH TÍCH GẦN ĐÂY</div><h3>Huy hiệu của bạn</h3></div><Trophy size={20} color="var(--primary)" /></div>{data.achievements.length ? data.achievements.map(({ achievement }) => <div className="achievement-row" key={achievement.title}><span>{achievement.icon}</span><div><strong>{achievement.title}</strong><small>{achievement.description}</small></div><ChevronRight size={15} /></div>) : <p className="muted-copy">Hoàn thành bài học để mở khóa huy hiệu đầu tiên.</p>}</Card></aside></section></div>;
+export function useMyDashboard() {
+  const id = useAuthStore((s) => s.user?.id);
+  return useQuery({ queryKey: ['dashboard', id], queryFn: () => apiGet<DashboardData>('/dashboard') });
 }
-
-function StatCard({ icon, iconClass, label, value, helper, helperValue }: { icon: React.ReactNode; iconClass: string; label: string; value: string; helper: string; helperValue?: string }) { return <Card className="stat-card"><span className={`stat-icon ${iconClass}`}>{icon}</span><div><span className="stat-label">{label}</span><strong className="stat-value">{value}</strong><small className="stat-helper">{helper}<b>{helperValue}</b></small></div></Card>; }
+export function DashboardPage() {
+  const user = useAuthStore((s) => s.user);
+  const query = useMyDashboard();
+  if (query.isLoading) return <PageSkeleton />;
+  if (!query.data) return <ErrorState retry={() => void query.refetch()} />;
+  const { stats, streak, dailyGoal, continueLearning: course, recentLessons, achievements } = query.data;
+  const pct = dailyGoal.target
+    ? Math.min(100, Math.round((dailyGoal.completed * 100) / dailyGoal.target))
+    : 0;
+  const key = 'hanlearn-hsk-v1-' + user?.id;
+  let last = '',
+    saved: Record<string, boolean> = {};
+  try {
+    last = localStorage.getItem(key + '-last') || '';
+    saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+  } catch {
+    /* no local progress */
+  }
+  const resume = last.startsWith('/hoc?') && new URLSearchParams(last.split('?')[1]).get('lesson') !== '0';
+  const q = new URLSearchParams(last.split('?')[1]);
+  const next = course?.nextLesson
+    ? '/lessons/' + course.nextLesson.id
+    : course
+      ? '/courses/' + course.course.slug
+      : '/hoc?level=1&lesson=1';
+  const title = resume
+    ? 'HSK ' + q.get('level') + ' · Bài ' + q.get('lesson')
+    : course?.nextLesson?.title || course?.course.title || 'HSK 1 · Bài 1';
+  const metrics = [
+    [
+      'Chuỗi học',
+      streak.currentStreak + ' ngày',
+      'Kỷ lục ' + streak.longestStreak + ' ngày',
+      '1f525',
+      '/statistics',
+    ],
+    [
+      'Điểm tích lũy',
+      stats.xp.toLocaleString('vi-VN') + ' XP',
+      'Cấp ' + stats.level.number,
+      '1f31f',
+      '/leaderboard',
+    ],
+    ['Từ đã học', String(stats.learnedCount), stats.vocabularyCount + ' từ theo dõi', '1f4da', '/vocabulary'],
+    ['Thời gian', stats.totalMinutes + ' phút', 'Tổng thời gian học', '23f0', '/statistics'],
+  ];
+  const activity = Object.keys(saved).filter((k) => saved[k] && /^\d+-[1-4]-\d+$/.test(k));
+  return (
+    <div className="hn-board">
+      <div className="hn-greet">
+        <div>
+          <small>
+            {new Date().toLocaleDateString('vi-VN', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })}
+          </small>
+          <h1>Chào {user?.name || 'bạn'}!</h1>
+        </div>
+        <Link to="/settings">
+          <Settings size={17} /> Cài đặt
+        </Link>
+      </div>
+      <div className="hn-split">
+        <section className="hn-hero">
+          <div>
+            <small>{resume || course ? 'HỌC TIẾP' : 'BẮT ĐẦU HỌC'}</small>
+            <h2>{title}</h2>
+            <p>
+              {resume
+                ? 'Tiếp tục từ lần học trên trình duyệt này.'
+                : course
+                  ? course.course.title
+                  : 'Làm quen với 10 từ đầu tiên và luyện 4 kỹ năng.'}
+            </p>
+            <Link className="hn-cta" to={resume ? last : next}>
+              {resume || course ? 'Tiếp tục học' : 'Vào bài đầu tiên'} <ArrowRight size={17} />
+            </Link>
+          </div>
+          {!resume && course ? (
+            <CourseArt course={course.course} />
+          ) : (
+            <img
+              alt=""
+              width="800"
+              height="400"
+              src={
+                '/course-media/level-' +
+                ([1, 2, 3, 4].find((n) => n === Number(q.get('level'))) || 1) +
+                '.webp'
+              }
+            />
+          )}
+        </section>
+        <section className="hn-panel hn-goal">
+          <small>MỤC TIÊU HÔM NAY</small>
+          <h2>
+            {dailyGoal.completed} / {dailyGoal.target} phút
+          </h2>
+          <ProgressBar value={pct} />
+          <p>
+            {pct >= 100
+              ? 'Bạn đã đạt mục tiêu!'
+              : 'Còn ' + Math.max(0, dailyGoal.target - dailyGoal.completed) + ' phút để đạt mục tiêu.'}
+          </p>
+          <Link to="/review">
+            Ôn flashcard · {stats.dueReviews} từ đến hạn <ChevronRight size={17} />
+          </Link>
+        </section>
+      </div>
+      <div className="hn-metrics">
+        {metrics.map(([label, value, desc, pic, url]) => (
+          <Link to={url} key={label}>
+            <Pic id={pic} size={34} />
+            <span>{label}</span>
+            <strong>{value}</strong>
+            <p>{desc}</p>
+          </Link>
+        ))}
+      </div>
+      <div className="hn-split">
+        <div className="hn-stack">
+          <section className="hn-panel">
+            <h2>
+              Luyện tập{' '}
+              <Link to="/hoc">
+                Học HSK <ArrowRight size={16} />
+              </Link>
+            </h2>
+            <div className="hn-shortcuts">
+              {labels.map((s, i) => (
+                <Link key={s} to={['/vocabulary', '/listening', '/speaking', '/reading', '/writing'][i]}>
+                  <Pic id={icons[i]} size={36} />
+                  {s}
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="hn-panel">
+            <h2>
+              Khóa học của bạn{' '}
+              <Link to="/courses">
+                Thư viện <ArrowRight size={16} />
+              </Link>
+            </h2>
+            {course && (
+              <Link className="hn-line" to={next}>
+                <CourseArt className="ex-thumb" course={course.course} />
+                <div>
+                  <strong>{course.course.title}</strong>
+                  <p>{course.nextLesson?.title || 'Xem khóa học'}</p>
+                </div>
+                <b>{course.progress}%</b>
+              </Link>
+            )}
+            {recentLessons.map(({ lesson, progressPct }) => (
+              <Link className="hn-line" key={lesson.id} to={'/lessons/' + lesson.id}>
+                <Pic id="1f4d6" />
+                <div>
+                  <strong>{lesson.title}</strong>
+                  <p>
+                    {lesson.module.course.title} · {lesson.durationMinutes} phút
+                  </p>
+                </div>
+                <b>{progressPct}%</b>
+              </Link>
+            ))}
+            {!course && !recentLessons.length && (
+              <Link className="hn-line" to="/courses">
+                <Pic id="1f331" />
+                Chọn khóa học đầu tiên <ChevronRight />
+              </Link>
+            )}
+          </section>
+        </div>
+        <div className="hn-stack">
+          <section className="hn-panel">
+            <h2>Hoạt động HSK</h2>
+            <p>Số mục đã luyện trên trình duyệt này</p>
+            {labels.slice(1).map((name, i) => (
+              <Link
+                key={name}
+                className="hn-line"
+                to={'/hoc?mode=' + ['listening', 'speaking', 'reading', 'writing'][i]}
+              >
+                <Pic id={icons[i + 1]} size={23} />
+                {name}
+                <b>{activity.filter((k) => k.split('-')[1] === String(i + 1)).length}</b>
+              </Link>
+            ))}
+          </section>
+          <section className="hn-panel">
+            <h2>Huy hiệu</h2>
+            {achievements.length ? (
+              achievements.map(({ achievement: a }) => (
+                <div key={a.title} className="hn-line">
+                  <Pic id="1f3c6" />
+                  <div>
+                    <strong>{a.title}</strong>
+                    <p>{a.description}</p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p>Hoàn thành bài học để mở khóa huy hiệu đầu tiên.</p>
+            )}
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}

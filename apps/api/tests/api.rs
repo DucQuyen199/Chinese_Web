@@ -91,6 +91,10 @@ async fn unknown_routes_return_json_404() {
 #[tokio::test]
 async fn protected_routes_require_a_token() {
     let app = offline_app();
+    for path in ["/api/v1/courses", "/api/v1/courses/lessons/1", "/api/v1/vocabularies", "/api/v1/skills/listening"] {
+        let (status, _) = send(&app, "GET", path, None, None).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED, "{path}");
+    }
     let (status, body) = send(&app, "GET", "/api/v1/dashboard", None, None).await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
     assert_eq!(body["message"], "Vui lòng đăng nhập để tiếp tục.");
@@ -102,20 +106,10 @@ async fn protected_routes_require_a_token() {
 #[tokio::test]
 async fn invalid_input_returns_field_errors() {
     let app = offline_app();
-    let (status, body) = send(&app, "GET", "/api/v1/courses?limit=abc&page=0", None, None).await;
-    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
-    assert_eq!(body["message"], "Dữ liệu chưa hợp lệ.");
-    assert_eq!(body["errors"]["fieldErrors"]["limit"], json!(["Expected number, received nan"]));
-    assert_eq!(body["errors"]["fieldErrors"]["page"], json!(["Number must be greater than 0"]));
-
     let (status, body) = send(&app, "POST", "/api/v1/auth/register", None, Some(json!({ "email": "x", "password": "1" }))).await;
     assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
     assert_eq!(body["errors"]["fieldErrors"]["email"], json!(["Invalid email"]));
     assert_eq!(body["errors"]["fieldErrors"]["name"], json!(["Required"]));
-
-    let (status, body) = send(&app, "GET", "/api/v1/skills/cooking", None, None).await;
-    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
-    assert_eq!(body["errors"]["formErrors"].as_array().map(Vec::len), Some(1));
 }
 
 #[tokio::test]
@@ -139,6 +133,16 @@ async fn seeded_database_flow() {
     let token = body["data"]["accessToken"].as_str().unwrap().to_owned();
     assert_eq!(body["data"]["user"]["roles"], json!(["student"]));
 
+    let (status, body) = send(&app, "GET", "/api/v1/courses?limit=abc&page=0", Some(&token), None).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(body["message"], "Dữ liệu chưa hợp lệ.");
+    assert_eq!(body["errors"]["fieldErrors"]["limit"], json!(["Expected number, received nan"]));
+    assert_eq!(body["errors"]["fieldErrors"]["page"], json!(["Number must be greater than 0"]));
+
+    let (status, body) = send(&app, "GET", "/api/v1/skills/cooking", Some(&token), None).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(body["errors"]["formErrors"].as_array().map(Vec::len), Some(1));
+
     let (status, body) = send(&app, "GET", "/api/v1/auth/me", Some(&token), None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(body["data"]["email"], "student@hanlearn.local");
@@ -148,7 +152,7 @@ async fn seeded_database_flow() {
     assert_eq!(status, StatusCode::OK);
     assert!(body["data"]["stats"]["xp"].as_i64().unwrap() >= 2430);
 
-    let (status, body) = send(&app, "GET", "/api/v1/courses?limit=3", None, None).await;
+    let (status, body) = send(&app, "GET", "/api/v1/courses?limit=3", Some(&token), None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(body["data"]["items"].as_array().unwrap().len(), 3);
     assert_eq!(body["data"]["pagination"]["limit"], 3);
@@ -157,7 +161,7 @@ async fn seeded_database_flow() {
     assert_eq!(status, StatusCode::OK);
     let lesson_id = body["data"]["modules"][0]["lessons"][0]["id"].as_str().unwrap().to_owned();
 
-    let (status, body) = send(&app, "GET", &format!("/api/v1/courses/lessons/{lesson_id}"), None, None).await;
+    let (status, body) = send(&app, "GET", &format!("/api/v1/courses/lessons/{lesson_id}"), Some(&token), None).await;
     assert_eq!(status, StatusCode::OK);
     assert!(!body["data"]["lessonWords"].as_array().unwrap().is_empty());
 

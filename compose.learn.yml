@@ -1,0 +1,43 @@
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+  api:
+    environment:
+      DATABASE_URL: postgresql://hanlearn:${DB_PASSWORD:?required}@postgres:5432/hanlearn?schema=public
+  tunnel:
+    profiles: [public]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      proxy:
+        condition: service_healthy
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./../learn-tunnel:/etc/cloudflared:ro
+  dictionary:
+    build: ./apps/dictionary
+    restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.75
+    environment:
+      PGPASSWORD: ${DICT_PASSWORD:?required}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  dictionary-import:
+    profiles: [import]
+    build: ./apps/dictionary
+    cpus: 1
+    mem_limit: 768m
+    environment:
+      ADMIN_PASSWORD: ${DB_PASSWORD:?required}
+      PGPASSWORD: ${DICT_PASSWORD:?required}
+    volumes:
+      - ./apps/web/public/cvdict.json:/data/cvdict.json:ro
+    command: python ingest.py

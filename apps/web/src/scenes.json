@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Hẹn bạn đi ăn",
+    "talk": "你中午去哪儿？我和妈妈去饭馆。你呢？我回家吃饭。",
+    "meaning": "Trưa nay bạn đi đâu? Mình đi nhà hàng với mẹ. Còn bạn? Mình về nhà ăn cơm.",
+    "listen": "Người đi nhà hàng đi cùng ai?",
+    "opts": [
+      "Mẹ",
+      "Bố",
+      "Bạn học",
+      "Đi một mình"
+    ],
+    "text": "今天是星期三。小明上午在学校学习汉语，下午三点去商店买苹果。晚上他和爸爸在家看电影。",
+    "read": "Tiểu Minh làm gì lúc ba giờ chiều?",
+    "answers": [
+      "Mua táo",
+      "Học tiếng Trung",
+      "Đi xem phim",
+      "Ăn cơm"
+    ],
+    "vi": "Hôm nay là thứ Tư. Buổi sáng Tiểu Minh học tiếng Trung ở trường. Ba giờ chiều cậu ấy đi cửa hàng mua táo. Buổi tối cậu ấy và bố xem phim ở nhà.",
+    "say": "你今天下午去哪儿？",
+    "prompt": "Nói bạn đi đâu vào chiều nay và viết một câu kể hoạt động buổi tối.",
+    "sample": "我今天下午去学校。晚上我在家看书。",
+    "min": 5
+  },
+  {
+    "title": "Đổi kế hoạch cuối tuần",
+    "talk": "明天早上我们去跑步吧。明天有雨，下午去游泳怎么样？好，下午两点在学校门口见。",
+    "meaning": "Sáng mai đi chạy nhé. Mai có mưa, chiều đi bơi thì sao? Được, hai giờ chiều gặp ở cổng trường.",
+    "listen": "Cuối cùng hai người hẹn gặp nhau ở đâu?",
+    "opts": [
+      "Cổng trường",
+      "Bể bơi",
+      "Công viên",
+      "Trạm xe"
+    ],
+    "text": "姐姐每天骑自行车上班，从家到公司要二十分钟。今天她起床晚了，所以坐出租车去公司，只用了十分钟。",
+    "read": "Vì sao hôm nay chị gái đi taxi?",
+    "answers": [
+      "Dậy muộn",
+      "Trời mưa",
+      "Xe đạp hỏng",
+      "Phải đón em"
+    ],
+    "vi": "Mỗi ngày chị đạp xe đi làm, từ nhà đến công ty mất hai mươi phút. Hôm nay chị dậy muộn nên đi taxi, chỉ mất mười phút.",
+    "say": "下雨的时候，你喜欢做什么？",
+    "prompt": "Nói về việc bạn thích làm khi mưa. Viết lý do theo mẫu 因为…所以…",
+    "sample": "下雨的时候，我喜欢看电影。因为外面很冷，所以我想在家休息。",
+    "min": 8
+  },
+  {
+    "title": "Một buổi học nhóm",
+    "talk": "你复习完了吗？还没有，数学题太难了。要不要一起去图书馆？好啊，我先吃午饭，然后在地铁站等你。",
+    "meaning": "Bạn ôn xong chưa? Chưa, toán khó quá. Cùng đến thư viện nhé? Được, mình ăn trưa trước rồi đợi bạn ở ga tàu điện.",
+    "listen": "Trước khi đến chỗ hẹn, người thứ hai làm gì?",
+    "opts": [
+      "Ăn trưa",
+      "Mua vé",
+      "Đi thư viện",
+      "Làm xong bài toán"
+    ],
+    "text": "小林以前觉得汉字很难记。后来老师让他每天选三个字，先听发音，再用它们写句子。一个月以后，他不但记住了很多字，而且对写作越来越有兴趣。",
+    "read": "Thay đổi nào xuất hiện sau một tháng?",
+    "answers": [
+      "Hứng thú viết tăng lên",
+      "Đổi giáo viên",
+      "Ngừng học chữ",
+      "Chỉ còn học phát âm"
+    ],
+    "vi": "Trước đây Tiểu Lâm thấy chữ Hán khó nhớ. Giáo viên bảo cậu chọn ba chữ mỗi ngày, nghe phát âm rồi dùng chúng đặt câu. Một tháng sau cậu nhớ được nhiều chữ và ngày càng thích viết.",
+    "say": "你平时怎么复习汉语？",
+    "prompt": "Trình bày cách ôn tiếng Trung. Viết hai bước theo mẫu 先…再…",
+    "sample": "我每天晚上复习汉语。我先读课文，再用新词写三个句子。",
+    "min": 12
+  },
+  {
+    "title": "Tổ chức hoạt động cộng đồng",
+    "talk": "周六的活动准备得怎么样了？本来打算在公园举行，可是天气预报说会下大雨。那就改在学校的会议室吧。好，我马上通知大家，时间不变。",
+    "meaning": "Hoạt động thứ Bảy chuẩn bị thế nào rồi? Vốn định tổ chức ở công viên nhưng dự báo có mưa lớn. Chuyển sang phòng họp ở trường nhé. Được, tôi báo ngay, giờ vẫn như cũ.",
+    "listen": "Hai người thống nhất thay đổi điều gì?",
+    "opts": [
+      "Địa điểm",
+      "Ngày tổ chức",
+      "Giờ bắt đầu",
+      "Số người tham dự"
+    ],
+    "text": "为了减少塑料袋的使用，附近的超市开始提供可以重复使用的购物袋。刚开始，一些顾客觉得不方便。后来，超市决定给自带购物袋的顾客打折。两个月后，使用塑料袋的人明显减少了。",
+    "read": "Biện pháp nào khuyến khích khách thay đổi thói quen?",
+    "answers": [
+      "Giảm giá khi tự mang túi",
+      "Tăng giá thực phẩm",
+      "Cấm vào siêu thị",
+      "Phát thêm túi nhựa"
+    ],
+    "vi": "Để giảm dùng túi nhựa, siêu thị gần nhà cung cấp túi dùng lại được. Ban đầu một số khách thấy bất tiện. Sau đó siêu thị quyết định giảm giá cho khách tự mang túi. Hai tháng sau số người dùng túi nhựa giảm rõ rệt.",
+    "say": "你认为怎样才能减少浪费？",
+    "prompt": "Nêu quan điểm về giảm lãng phí. Viết đề xuất và giải thích tác động bằng ví dụ cụ thể.",
+    "sample": "我认为应该鼓励大家自带购物袋。例如，超市可以提供折扣，这样既能省钱，又能保护环境。",
+    "min": 20
+  },
+  {
+    "title": "Báo cáo khảo sát",
+    "talk": "调查结果出来了吗？数据已经整理好了，不过还有两份记录需要核对。那我们明天再提交报告吧。",
+    "meaning": "Đã có kết quả khảo sát chưa? Dữ liệu đã sắp xếp xong, nhưng còn hai bản ghi cần đối chiếu. Vậy ngày mai chúng ta hãy nộp báo cáo.",
+    "listen": "Vì sao họ hoãn nộp báo cáo?",
+    "opts": [
+      "Cần đối chiếu hai bản ghi",
+      "Chưa bắt đầu khảo sát",
+      "Thiếu nhân viên",
+      "Đã mất dữ liệu"
+    ],
+    "text": "为了了解读者的需求，图书馆在网上进行了一次调查。大部分读者希望周末能多看一会儿书。于是，图书馆决定从下个月起，每周六和周日推迟两个小时关门，工作日的开放时间保持不变。",
+    "read": "Thư viện sẽ thay đổi thế nào từ tháng sau?",
+    "answers": [
+      "Cuối tuần đóng cửa muộn hơn hai giờ",
+      "Mở sớm hơn trong tuần",
+      "Đóng cửa vào Chủ nhật",
+      "Chỉ mở cửa vào cuối tuần"
+    ],
+    "vi": "Thư viện khảo sát trực tuyến để tìm hiểu nhu cầu bạn đọc. Đa số muốn có thêm thời gian đọc vào cuối tuần. Từ tháng sau thư viện sẽ đóng cửa muộn hơn hai giờ vào thứ Bảy và Chủ nhật, các ngày làm việc giữ nguyên giờ.",
+    "say": "你会怎样利用调查结果改善服务？",
+    "prompt": "Mô tả một khảo sát và đề xuất cách cải thiện dịch vụ dựa trên kết quả.",
+    "sample": "根据调查结果，许多上班族只有周末才有时间读书。因此，我建议延长周末的开放时间，并增加阅览室的座位。",
+    "min": 30
+  },
+  {
+    "title": "Thương lượng hợp tác",
+    "talk": "对方接受我们的方案了吗？他们赞同分阶段实施，但希望先明确双方的职责。那就把分工写进协议里吧。",
+    "meaning": "Đối tác chấp thuận phương án chưa? Họ đồng ý thực hiện theo giai đoạn nhưng muốn làm rõ trách nhiệm hai bên trước. Vậy đưa phần phân công vào thỏa thuận đi.",
+    "listen": "Họ dự định bổ sung điều gì vào thỏa thuận?",
+    "opts": [
+      "Phân công trách nhiệm",
+      "Ngày ký kết",
+      "Mức phạt",
+      "Địa điểm họp"
+    ],
+    "text": "两家企业原本打算一次性投入全部资金。然而，市场需求尚不明朗，贸然扩大生产规模可能造成资源浪费。经过反复协商，双方决定先在三个城市试销，再根据实际反馈调整后续的投资计划。",
+    "read": "Động cơ chính của việc bán thử là gì?",
+    "answers": [
+      "Giảm rủi ro khi nhu cầu chưa rõ",
+      "Đáp ứng đơn hàng tăng mạnh",
+      "Chấm dứt hợp tác",
+      "Thu hồi toàn bộ vốn ngay"
+    ],
+    "vi": "Hai công ty định đầu tư toàn bộ vốn một lần. Tuy nhiên nhu cầu thị trường chưa rõ, vội mở rộng sản xuất có thể gây lãng phí. Sau nhiều lần thương lượng, hai bên quyết định bán thử ở ba thành phố rồi điều chỉnh kế hoạch đầu tư theo phản hồi thực tế.",
+    "say": "你认为企业应该如何在创新与风险之间取得平衡？",
+    "prompt": "Trình bày quan điểm về cân bằng giữa đổi mới và rủi ro. Đưa ví dụ và kết luận.",
+    "sample": "我认为企业应当鼓励创新，同时设立明确的评估标准。例如，新产品可以先在小范围内试销，待市场反馈趋于稳定后再扩大生产规模，从而降低投资风险。",
+    "min": 40
+  }
+]

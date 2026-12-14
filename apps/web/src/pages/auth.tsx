@@ -1,36 +1,327 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LoaderCircle,
+  LockKeyhole,
+  Mail,
+  UserRound,
+  CircleAlert,
+} from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 import { apiPost } from '../api/client';
 import { Brand } from '../components/brand';
-import { Button } from '../components/ui';
 import { useAuthStore } from '../stores/auth.store';
 import type { User } from '../types';
+import './auth.css';
 
-const loginSchema = z.object({ email: z.string().email('Nhập email hợp lệ.'), password: z.string().min(1, 'Nhập mật khẩu của bạn.') });
-const registerSchema = z.object({ name: z.string().min(2, 'Tên cần có ít nhất 2 ký tự.'), email: z.string().email('Nhập email hợp lệ.'), password: z.string().min(8, 'Mật khẩu cần ít nhất 8 ký tự.'), agree: z.literal(true, { errorMap: () => ({ message: 'Bạn cần đồng ý với điều khoản.' }) }) });
-type LoginForm = z.infer<typeof loginSchema>;
-type RegisterForm = z.infer<typeof registerSchema>;
+type Mode = 'login' | 'register' | 'forgot';
+type Fields = { name: string; email: string; password: string; agree: boolean; remember: boolean };
+const emailKey = 'hanlearn-remembered-email';
+const titles = { login: 'Đăng nhập', register: 'Tạo tài khoản', forgot: 'Quên mật khẩu?' };
 
-export function AuthLayout({ children, mode: _mode }: { children: React.ReactNode; mode: 'login' | 'register' | 'forgot' }) { return <div className="auth-page"><div className="auth-aside"><Brand /><div className="auth-aside-content"><span className="eyebrow eyebrow-light">HỌC THEO CÁCH CỦA BẠN</span><h1>Thêm một ngôn ngữ.<br /><em>Mở thêm một thế giới.</em></h1><p>Những bài học nhỏ, lộ trình rõ ràng và cảm giác tiến bộ mỗi ngày.</p><div className="auth-quote"><span className="quote-mark">“</span><p>Học tiếng Trung không khó. Khó là tìm được cách học phù hợp với bạn.</p><small>— HanLearn</small></div></div><div className="auth-aside-footer"><span>◎</span> Được thiết kế cho người Việt học tiếng Trung</div></div><main className="auth-main"><div className="auth-mobile-brand"><Brand /></div><div className="auth-box">{children}</div><span className="auth-copyright">© 2025 HanLearn · <Link to="/">Trang chủ</Link></span></main></div>; }
+function destination(search: string) {
+  const next = new URLSearchParams(search).get('next');
+  if (next?.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) {
+    try {
+      const url = new URL(next, window.location.origin);
+      if (
+        url.origin === window.location.origin &&
+        !['/login', '/register', '/forgot-password'].includes(url.pathname)
+      )
+        return url.pathname + url.search + url.hash;
+    } catch {
+      /* fall back to dashboard */
+    }
+  }
+  return '/dashboard';
+}
+function AccountFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
+  const signup = mode === 'register';
+  useEffect(() => {
+    const old = document.title;
+    document.title = titles[mode] + ' · HanLearn';
+    return () => {
+      document.title = old;
+    };
+  }, [mode]);
+  return (
+    <div className="passport">
+      <header>
+        <Brand />
+        <Link to="/">
+          <ArrowLeft size={16} />
+          Trang chủ
+        </Link>
+      </header>
+      <main>
+        <aside>
+          <div className="pass-greeting">
+            <span lang="zh-CN">{signup ? '你好！' : '欢迎回来！'}</span>
+            <div>{signup ? 'Nǐ hǎo!' : 'Huānyíng huílái!'}</div>
+            <p>{signup ? 'Xin chào!' : 'Chào mừng bạn trở lại!'}</p>
+          </div>
+          <img src="/panda.webp" width="840" height="560" alt="Gấu trúc HanLearn đang luyện nghe và đọc sách" />
+          <div className="pass-summary">
+            <span>HSK 1–4</span>
+            <i />
+            120 bài học
+            <i />4 kỹ năng
+          </div>
+        </aside>
+        <section>{children}</section>
+      </main>
+      <footer>
+        <span>© {new Date().getFullYear()} HanLearn</span>
+        <Link to="/hoc">
+          <BookOpen size={16} />
+          Học thử 3 bài đầu HSK 1 <ArrowRight size={15} />
+        </Link>
+      </footer>
+    </div>
+  );
+}
 
+function AccountForm({ signup }: { signup: boolean }) {
+  const mode = signup ? 'register' : 'login';
+  const { search } = useLocation();
+  const next = destination(search);
+  const query = next === '/dashboard' ? '' : '?next=' + encodeURIComponent(next);
+  const navigate = useNavigate();
+  const session = useAuthStore((s) => s.setSession);
+  const cache = useQueryClient();
+  const [visible, setVisible] = useState(false);
+  const [server, setServer] = useState('');
+  const [email] = useState(() => {
+    try {
+      return signup ? '' : localStorage.getItem(emailKey) || '';
+    } catch {
+      return '';
+    }
+  });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<Fields>({ defaultValues: { email, remember: !!email, agree: false }, mode: 'onTouched' });
+  async function submit(values: Fields) {
+    setServer('');
+    const credentials = { email: values.email.trim(), password: values.password };
+    try {
+      const res = await apiPost<{ accessToken: string; user: User }>(
+        '/auth/' + mode,
+        signup ? { ...credentials, name: values.name.trim() } : credentials,
+      );
+      if (!signup) {
+        try {
+          if (values.remember) localStorage.setItem(emailKey, credentials.email);
+          else localStorage.removeItem(emailKey);
+        } catch {
+          /* storage is optional */
+        }
+      }
+      cache.clear();
+      session(res.accessToken, res.user);
+      navigate(next, { replace: true });
+    } catch (error) {
+      setServer(
+        isAxiosError(error)
+          ? error.response?.data?.message || 'Không thể kết nối máy chủ. Vui lòng thử lại.'
+          : 'Không thể hoàn tất yêu cầu. Vui lòng thử lại.',
+      );
+    }
+  }
+  const feedback = (id: keyof Fields) =>
+    errors[id] && (
+      <p role="alert" className="pass-error" id={id + '-error'}>
+        {errors[id]?.message}
+      </p>
+    );
+  return (
+    <AccountFrame mode={mode}>
+      <nav aria-label="Tài khoản">
+        <Link to={'/login' + query} aria-current={!signup ? 'page' : undefined}>
+          Đăng nhập
+        </Link>
+        <Link to={'/register' + query} aria-current={signup ? 'page' : undefined}>
+          Đăng ký
+        </Link>
+      </nav>
+      <h1>{titles[mode]}</h1>
+      <p>
+        {signup
+          ? 'Đăng ký miễn phí để lưu từ vựng và theo dõi tiến độ khóa học.'
+          : next.startsWith('/hoc')?'Đăng nhập để mở đủ 120 bài và tiếp tục bài bạn vừa chọn.':'Mở góc học tập và tiếp tục bài học của bạn.'}
+      </p>
+      <form noValidate onSubmit={handleSubmit(submit)} onChange={() => setServer('')}>
+        {signup && (
+          <div>
+            <label htmlFor="name">Họ và tên</label>
+            <div className="pass-field">
+              <UserRound />
+              <input
+                id="name"
+                autoComplete="name"
+                placeholder="Nguyễn Minh Anh"
+                maxLength={80}
+                required
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                {...register('name', {
+                  validate: (v) => v.trim().length >= 2 || 'Họ và tên cần ít nhất 2 ký tự.',
+                })}
+              />
+            </div>
+            {feedback('name')}
+          </div>
+        )}
+        <div>
+          <label htmlFor="email">Email</label>
+          <div className="pass-field">
+            <Mail />
+            <input
+              id="email"
+              type="email"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              autoComplete={signup ? 'email' : 'username'}
+              placeholder="ban@example.com"
+              required
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? 'email-error' : undefined}
+              {...register('email', {
+                required: 'Nhập địa chỉ email của bạn.',
+                validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Kiểm tra lại địa chỉ email.',
+              })}
+            />
+          </div>
+          {feedback('email')}
+        </div>
+        <div>
+          <div className="pass-label">
+            <label htmlFor="password">Mật khẩu</label>
+            {!signup && <Link to={'/forgot-password' + query}>Quên mật khẩu?</Link>}
+          </div>
+          <div className="pass-field">
+            <LockKeyhole />
+            <input
+              id="password"
+              type={visible ? 'text' : 'password'}
+              required
+              autoComplete={signup ? 'new-password' : 'current-password'}
+              placeholder={signup ? 'Ít nhất 8 ký tự' : 'Nhập mật khẩu'}
+              aria-invalid={!!errors.password}
+              aria-describedby={errors.password ? 'password-error' : undefined}
+              {...register('password', {
+                required: 'Nhập mật khẩu của bạn.',
+                validate: (v) => !signup || Array.from(v).length >= 8 || 'Mật khẩu cần ít nhất 8 ký tự.',
+              })}
+            />
+            <button
+              type="button"
+              aria-label={visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              aria-pressed={visible}
+              onClick={() => setVisible((v) => !v)}
+            >
+              {visible ? <EyeOff /> : <Eye />}
+            </button>
+          </div>
+          {feedback('password')}
+        </div>
+        {signup ? (
+          <div>
+            <label className="pass-check">
+              <input
+                type="checkbox"
+                required
+                aria-invalid={!!errors.agree}
+                aria-describedby={errors.agree ? 'agree-error' : undefined}
+                {...register('agree', { required: 'Vui lòng xác nhận trước khi tạo tài khoản.' })}
+              />
+              <span>Tôi đồng ý với điều kiện sử dụng và cách lưu dữ liệu bên dưới.</span>
+            </label>
+            {feedback('agree')}
+            <details>
+              <summary>Điều kiện sử dụng và dữ liệu cá nhân</summary>
+              <p>
+                Hãy dùng email của bạn và giữ kín mật khẩu. HanLearn lưu tên, email và tiến độ khóa học trên máy
+                chủ. Từ yêu thích, ghi chú và tiến độ luyện HSK được lưu riêng trên trình duyệt này.
+              </p>
+            </details>
+          </div>
+        ) : (
+          <label className="pass-check">
+            <input
+              type="checkbox"
+              {...register('remember', {
+                onChange: (e) => {
+                  if (!e.target.checked)
+                    try {
+                      localStorage.removeItem(emailKey);
+                    } catch {
+                      /* storage is optional */
+                    }
+                },
+              })}
+            />
+            Nhớ email trên thiết bị này
+          </label>
+        )}
+        {server && (
+          <div role="alert" className="pass-alert">
+            <CircleAlert size={18} />
+            {server}
+          </div>
+        )}
+        <button className="pass-submit" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <LoaderCircle className="spin" size={18} />
+              Đang xử lý…
+            </>
+          ) : (
+            <>
+              {titles[mode]}
+              <ArrowRight size={18} />
+            </>
+          )}
+        </button>
+      </form>
+      <div className="pass-switch">
+        {signup ? 'Đã có tài khoản?' : 'Chưa có tài khoản?'}{' '}
+        <Link to={(signup ? '/login' : '/register') + query}>{signup ? 'Đăng nhập' : 'Đăng ký miễn phí'}</Link>
+      </div>
+    </AccountFrame>
+  );
+}
 export function LoginPage() {
-  const navigate = useNavigate(); const location = useLocation(); const setSession = useAuthStore((state) => state.setSession); const [showPassword, setShowPassword] = useState(false); const [serverError, setServerError] = useState('');
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginForm>({ resolver: zodResolver(loginSchema) });
-  async function onSubmit(values: LoginForm) { setServerError(''); try { const response = await apiPost<{ accessToken: string; user: User }>('/auth/login', values); setSession(response.accessToken, response.user); const next = new URLSearchParams(location.search).get('next') ?? '/dashboard'; navigate(next); } catch (error) { setServerError(getApiError(error)); } }
-  return <AuthLayout mode="login"><div className="auth-heading"><span className="eyebrow">CHÀO MỪNG TRỞ LẠI</span><h1>Đăng nhập để tiếp tục</h1><p>Tiếp tục hành trình chinh phục tiếng Trung của bạn.</p></div><form className="auth-form" onSubmit={handleSubmit(onSubmit)}>{serverError && <div className="form-error-banner">{serverError}</div>}<label>Email<input {...register('email')} type="email" placeholder="you@example.com" autoComplete="email" />{errors.email && <small>{errors.email.message}</small>}</label><label>Mật khẩu<div className="password-field"><input {...register('password')} type={showPassword ? 'text' : 'password'} placeholder="Nhập mật khẩu" autoComplete="current-password" /><button type="button" aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>{errors.password && <small>{errors.password.message}</small>}</label><div className="form-row"><label className="checkbox-label"><input type="checkbox" /> <span>Ghi nhớ đăng nhập</span></label><Link to="/forgot-password">Quên mật khẩu?</Link></div><Button type="submit" className="full-width" size="lg" loading={isSubmitting}>Đăng nhập <ArrowRight size={17} /></Button></form><div className="auth-divider"><span>hoặc</span></div><button className="social-button" type="button"><span className="google-mark">G</span> Tiếp tục với Google</button><p className="auth-switch">Chưa có tài khoản? <Link to="/register">Đăng ký miễn phí</Link></p></AuthLayout>;
+  return <AccountForm signup={false} />;
 }
-
 export function RegisterPage() {
-  const navigate = useNavigate(); const setSession = useAuthStore((state) => state.setSession); const [showPassword, setShowPassword] = useState(false); const [serverError, setServerError] = useState('');
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RegisterForm>({ resolver: zodResolver(registerSchema), defaultValues: { agree: true } });
-  async function onSubmit(values: RegisterForm) { setServerError(''); try { const response = await apiPost<{ accessToken: string; user: User }>('/auth/register', values); setSession(response.accessToken, response.user); navigate('/dashboard'); } catch (error) { setServerError(getApiError(error)); } }
-  return <AuthLayout mode="register"><Link to="/" className="back-link"><ArrowLeft size={15} /> Trang chủ</Link><div className="auth-heading"><span className="eyebrow">BẮT ĐẦU HÀNH TRÌNH</span><h1>Tạo tài khoản HanLearn</h1><p>Học miễn phí, lưu tiến độ và xây dựng thói quen học đều.</p></div><form className="auth-form" onSubmit={handleSubmit(onSubmit)}>{serverError && <div className="form-error-banner">{serverError}</div>}<label>Họ và tên<div className="input-with-icon"><UserRound size={17} /><input {...register('name')} placeholder="Nguyễn Văn A" autoComplete="name" /></div>{errors.name && <small>{errors.name.message}</small>}</label><label>Email<div className="input-with-icon"><Mail size={17} /><input {...register('email')} type="email" placeholder="you@example.com" autoComplete="email" /></div>{errors.email && <small>{errors.email.message}</small>}</label><label>Mật khẩu<div className="password-field"><LockKeyhole size={17} className="password-icon" /><input {...register('password')} type={showPassword ? 'text' : 'password'} placeholder="Ít nhất 8 ký tự" autoComplete="new-password" /><button type="button" aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>{errors.password && <small>{errors.password.message}</small>}</label><label className="checkbox-label"><input {...register('agree')} type="checkbox" /><span>Tôi đồng ý với <a href="#terms">Điều khoản sử dụng</a> và <a href="#privacy">Chính sách riêng tư</a>.</span></label>{errors.agree && <small className="standalone-error">{errors.agree.message}</small>}<Button type="submit" className="full-width" size="lg" loading={isSubmitting}>Tạo tài khoản <ArrowRight size={17} /></Button></form><p className="auth-switch">Đã có tài khoản? <Link to="/login">Đăng nhập</Link></p></AuthLayout>;
+  return <AccountForm signup />;
 }
-
-export function ForgotPasswordPage() { const [sent, setSent] = useState(false); const { register, handleSubmit, formState: { isSubmitting } } = useForm<{ email: string }>({ resolver: zodResolver(z.object({ email: z.string().email('Nhập email hợp lệ.') })) }); return <AuthLayout mode="forgot"><Link to="/login" className="back-link"><ArrowLeft size={15} /> Quay lại đăng nhập</Link>{sent ? <div className="success-panel"><span className="success-icon"><Check size={24} /></span><h1>Kiểm tra email của bạn</h1><p>Nếu tài khoản tồn tại, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.</p><Link className="button button-primary button-md" to="/login">Quay lại đăng nhập</Link></div> : <><div className="auth-heading"><span className="eyebrow">KHÔI PHỤC TÀI KHOẢN</span><h1>Quên mật khẩu?</h1><p>Nhập email bạn đã đăng ký, chúng tôi sẽ gửi đường dẫn khôi phục.</p></div><form className="auth-form" onSubmit={handleSubmit(async () => { await new Promise((resolve) => setTimeout(resolve, 500)); setSent(true); })}><label>Email đăng ký<input {...register('email')} type="email" placeholder="you@example.com" /></label><Button type="submit" className="full-width" size="lg" loading={isSubmitting}>Gửi hướng dẫn <ArrowRight size={17} /></Button></form></>}</AuthLayout>; }
-
-function getApiError(error: unknown) { if (typeof error === 'object' && error && 'response' in error) { const response = (error as { response?: { data?: { message?: string } } }).response; return response?.data?.message ?? 'Không thể hoàn tất yêu cầu.'; } return 'Không thể kết nối tới máy chủ. Hãy thử lại.'; }
+export function ForgotPasswordPage() {
+  const { search } = useLocation();
+  return (
+    <AccountFrame mode="forgot">
+      <KeyRound size={34} />
+      <h1>Quên mật khẩu?</h1>
+      <p>
+        HanLearn chưa hỗ trợ đặt lại mật khẩu qua email. Bạn có thể kiểm tra mật khẩu đã lưu trong trình duyệt hoặc
+        liên hệ người quản trị trang để được hỗ trợ.
+      </p>
+      <Link className="pass-submit" to={'/login' + search}>
+        <ArrowLeft size={16} />
+        Quay lại đăng nhập
+      </Link>
+    </AccountFrame>
+  );
+}

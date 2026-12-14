@@ -29,7 +29,13 @@ apiClient.interceptors.response.use(
     const original = error.config as (InternalAxiosRequestConfig & { _retry?: boolean; skipRefresh?: boolean }) | undefined;
     if (error.response?.status !== 401 || !original || original._retry || original.skipRefresh || original.url?.includes('/auth/refresh')) throw error;
     original._retry = true;
-    refreshRequest ??= apiClient.post<ApiResponse<{ accessToken: string; user: User }>>('/auth/refresh', undefined, { skipRefresh: true }).then(({ data }) => { setAccessToken(data.data.accessToken); return data.data.accessToken; }).catch(() => { setAccessToken(null); return null; }).finally(() => { refreshRequest = null; });
+    refreshRequest ??= apiClient.post<ApiResponse<{ accessToken: string; user: User }>>('/auth/refresh', undefined, { skipRefresh: true }).then(({ data }) => { setAccessToken(data.data.accessToken); return data.data.accessToken; }).catch((err: AxiosError) => {
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        setAccessToken(null);
+        window.dispatchEvent(new Event('hanlearn:session-expired'));
+      }
+      return null;
+    }).finally(() => { refreshRequest = null; });
     const token = await refreshRequest;
     if (!token) throw error;
     original.headers.Authorization = `Bearer ${token}`;

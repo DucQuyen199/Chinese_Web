@@ -78,6 +78,12 @@ impl FromRequestParts<AppState> for MaybeUser {
     }
 }
 
+pub async fn require_student(State(state): State<AppState>, mut req: Request, next: Next) -> AppResult<Response> {
+    let user = authenticate(&state, req.headers()).await?;
+    req.extensions_mut().insert(user);
+    Ok(next.run(req).await)
+}
+
 pub async fn require_admin(State(state): State<AppState>, mut req: Request, next: Next) -> AppResult<Response> {
     let user = authenticate(&state, req.headers()).await?;
     if !user.has_role(RoleCode::Admin) {

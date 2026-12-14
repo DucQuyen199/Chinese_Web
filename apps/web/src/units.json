@@ -1,0 +1,902 @@
+[
+  {
+    "z": "爸爸爱喝茶。",
+    "v": "Bố thích uống trà.",
+    "t": "Sở thích",
+    "p": "bà ba ài hē chá 。"
+  },
+  {
+    "z": "我在家看电影。",
+    "v": "Tôi xem phim ở nhà.",
+    "t": "Giải trí",
+    "p": "wǒ zài jiā kàn diàn yǐng 。"
+  },
+  {
+    "z": "你有多少本书？",
+    "v": "Bạn có bao nhiêu quyển sách?",
+    "t": "Hỏi số lượng",
+    "p": "nǐ yǒu duō shǎo běn shū ？"
+  },
+  {
+    "z": "我很高兴认识你。",
+    "v": "Tôi rất vui được biết bạn.",
+    "t": "Làm quen",
+    "p": "wǒ hěn gāo xìng rèn shi nǐ 。"
+  },
+  {
+    "z": "你今天几点回家？",
+    "v": "Hôm nay bạn về nhà lúc mấy giờ?",
+    "t": "Giờ giấc",
+    "p": "nǐ jīn tiān jǐ diǎn huí jiā ？"
+  },
+  {
+    "z": "老师来了。",
+    "v": "Giáo viên đến rồi.",
+    "t": "Thay đổi trạng thái",
+    "p": "lǎo shī lái le 。"
+  },
+  {
+    "z": "妈妈买了米饭。",
+    "v": "Mẹ đã mua cơm.",
+    "t": "Mua đồ ăn",
+    "p": "mā ma mǎi le mǐ fàn 。"
+  },
+  {
+    "z": "她是我的朋友。",
+    "v": "Cô ấy là bạn của tôi.",
+    "t": "Giới thiệu bạn bè",
+    "p": "tā shì wǒ de péng you 。"
+  },
+  {
+    "z": "请去前面的商店。",
+    "v": "Mời đến cửa hàng phía trước.",
+    "t": "Chỉ đường",
+    "p": "qǐng qù qián miàn de shāng diàn 。"
+  },
+  {
+    "z": "这是谁的书？",
+    "v": "Đây là sách của ai?",
+    "t": "Hỏi chủ sở hữu",
+    "p": "zhè shì shéi de shū ？"
+  },
+  {
+    "z": "他每天睡八个小时。",
+    "v": "Anh ấy ngủ tám tiếng mỗi ngày.",
+    "t": "Sinh hoạt",
+    "p": "tā měi tiān shuì bā gè xiǎo shí 。"
+  },
+  {
+    "z": "今天下午下雨吗？",
+    "v": "Chiều nay trời có mưa không?",
+    "t": "Thời tiết",
+    "p": "jīn tiān xià wǔ xià yǔ ma ？"
+  },
+  {
+    "z": "我喜欢学习汉语。",
+    "v": "Tôi thích học tiếng Trung.",
+    "t": "Học tập",
+    "p": "wǒ xǐ huan xué xí hàn yǔ 。"
+  },
+  {
+    "z": "医院有一个医生。",
+    "v": "Bệnh viện có một bác sĩ.",
+    "t": "Miêu tả nơi chốn",
+    "p": "yī yuàn yǒu yí gè yī shēng 。"
+  },
+  {
+    "z": "你昨天做了什么？",
+    "v": "Hôm qua bạn đã làm gì?",
+    "t": "Kể chuyện hôm qua",
+    "p": "nǐ zuó tiān zuò le shén me ？"
+  },
+  {
+    "z": "这件白衣服比那件大。",
+    "v": "Bộ đồ trắng này lớn hơn bộ kia.",
+    "t": "So sánh",
+    "p": "zhè jiàn bái yī fu bǐ nà jiàn dà 。"
+  },
+  {
+    "z": "他篮球打得很好。",
+    "v": "Anh ấy chơi bóng rổ rất giỏi.",
+    "t": "Bổ ngữ mức độ",
+    "p": "tā lán qiú dǎ de hěn hǎo 。"
+  },
+  {
+    "z": "弟弟明天得上学。",
+    "v": "Ngày mai em trai phải đi học.",
+    "t": "Nghĩa vụ",
+    "p": "dì di míng tiān děi shàng xué 。"
+  },
+  {
+    "z": "孩子还在公司。",
+    "v": "Đứa trẻ vẫn ở công ty.",
+    "t": "Trạng thái tiếp diễn",
+    "p": "hái zi hái zài gōng sī 。"
+  },
+  {
+    "z": "姐姐去学校还书。",
+    "v": "Chị gái đến trường trả sách.",
+    "t": "Mục đích di chuyển",
+    "p": "jiě jie qù xué xiào huán shū 。"
+  },
+  {
+    "z": "你觉得考试难吗？",
+    "v": "Bạn thấy bài thi khó không?",
+    "t": "Hỏi ý kiến",
+    "p": "nǐ jué de kǎo shì nán ma ？"
+  },
+  {
+    "z": "我家离学校很远。",
+    "v": "Nhà tôi cách trường rất xa.",
+    "t": "Khoảng cách",
+    "p": "wǒ jiā lí xué xiào hěn yuǎn 。"
+  },
+  {
+    "z": "妹妹每天早上跑步。",
+    "v": "Em gái chạy bộ mỗi sáng.",
+    "t": "Thói quen",
+    "p": "mèi mei měi tiān zǎo shàng pǎo bù 。"
+  },
+  {
+    "z": "妻子生病了，今天不上班。",
+    "v": "Vợ tôi bị ốm nên hôm nay không đi làm.",
+    "t": "Xin nghỉ",
+    "p": "qī zi shēng bìng le ， jīn tiān bú shàng bān 。"
+  },
+  {
+    "z": "他送我一块手表。",
+    "v": "Anh ấy tặng tôi một chiếc đồng hồ.",
+    "t": "Quà tặng",
+    "p": "tā sòng wǒ yí kuài shǒu biǎo 。"
+  },
+  {
+    "z": "我希望晚上去跳舞。",
+    "v": "Tôi hy vọng tối nay được đi nhảy.",
+    "t": "Mong muốn",
+    "p": "wǒ xī wàng wǎn shàng qù tiào wǔ 。"
+  },
+  {
+    "z": "我们休息一个小时吧。",
+    "v": "Chúng ta nghỉ một tiếng nhé.",
+    "t": "Đề nghị",
+    "p": "wǒ men xiū xī yí gè xiǎo shí ba 。"
+  },
+  {
+    "z": "因为下雨，所以我们没去游泳。",
+    "v": "Vì trời mưa nên chúng tôi đã không đi bơi.",
+    "t": "Nguyên nhân",
+    "p": "yīn wèi xià yǔ ， suǒ yǐ wǒ men méi qù yóu yǒng 。"
+  },
+  {
+    "z": "孩子长高了。",
+    "v": "Đứa trẻ đã cao lên.",
+    "t": "Sự phát triển",
+    "p": "hái zi zhǎng gāo le 。"
+  },
+  {
+    "z": "我正在找自行车。",
+    "v": "Tôi đang tìm xe đạp.",
+    "t": "Hành động đang diễn ra",
+    "p": "wǒ zhèng zài zhǎo zì xíng chē 。"
+  },
+  {
+    "z": "请把包放在桌子上。",
+    "v": "Hãy đặt túi lên bàn.",
+    "t": "Câu chữ 把",
+    "p": "qǐng bǎ bāo fàng zài zhuō zi shàng 。"
+  },
+  {
+    "z": "办公室必须保持安静。",
+    "v": "Văn phòng phải giữ yên tĩnh.",
+    "t": "Quy tắc",
+    "p": "bàn gōng shì bì xū bǎo chí ān jìng 。"
+  },
+  {
+    "z": "他吃完饭才去参加比赛。",
+    "v": "Ăn xong anh ấy mới đi thi đấu.",
+    "t": "Trình tự với 才",
+    "p": "tā chī wán fàn cái qù cān jiā bǐ sài 。"
+  },
+  {
+    "z": "除了超市，附近还有一个饭馆。",
+    "v": "Ngoài siêu thị, gần đây còn có một nhà hàng.",
+    "t": "Liệt kê",
+    "p": "chú le chāo shì ， fù jìn hái yǒu yí gè fàn guǎn 。"
+  },
+  {
+    "z": "她打算周末打扫厨房。",
+    "v": "Cô ấy định dọn bếp cuối tuần.",
+    "t": "Lập kế hoạch",
+    "p": "tā dǎ suàn zhōu mò dǎ sǎo chú fáng 。"
+  },
+  {
+    "z": "坐地铁去动物园很方便。",
+    "v": "Đi tàu điện ngầm đến sở thú rất tiện.",
+    "t": "Giao thông",
+    "p": "zuò dì tiě qù dòng wù yuán hěn fāng biàn 。"
+  },
+  {
+    "z": "他每天锻炼，而且吃得很健康。",
+    "v": "Anh ấy tập mỗi ngày và còn ăn uống lành mạnh.",
+    "t": "Bổ sung thông tin",
+    "p": "tā měi tiān duàn liàn ， ér qiě chī de hěn jiàn kāng 。"
+  },
+  {
+    "z": "别担心，我只是感冒了。",
+    "v": "Đừng lo, tôi chỉ bị cảm thôi.",
+    "t": "Trấn an",
+    "p": "bié dān xīn ， wǒ zhǐ shì gǎn mào le 。"
+  },
+  {
+    "z": "我想跟你去公园散步。",
+    "v": "Tôi muốn cùng bạn đi dạo ở công viên.",
+    "t": "Rủ bạn đi chơi",
+    "p": "wǒ xiǎng gēn nǐ qù gōng yuán sàn bù 。"
+  },
+  {
+    "z": "你想喝茶还是果汁？",
+    "v": "Bạn muốn uống trà hay nước ép?",
+    "t": "Lựa chọn",
+    "p": "nǐ xiǎng hē chá hái shì guǒ zhī ？"
+  },
+  {
+    "z": "我几乎忘了今天的会议。",
+    "v": "Tôi suýt quên cuộc họp hôm nay.",
+    "t": "Suýt nữa",
+    "p": "wǒ jī hū wàng le jīn tiān de huì yì 。"
+  },
+  {
+    "z": "我们见面以后再检查。",
+    "v": "Gặp nhau xong chúng ta sẽ kiểm tra.",
+    "t": "Hẹn gặp",
+    "p": "wǒ men jiàn miàn yǐ hòu zài jiǎn chá 。"
+  },
+  {
+    "z": "经理经常帮我解决问题。",
+    "v": "Quản lý thường giúp tôi giải quyết vấn đề.",
+    "t": "Xử lý vấn đề",
+    "p": "jīng lǐ jīng cháng bāng wǒ jiě jué wèn tí 。"
+  },
+  {
+    "z": "客人决定住一个星期。",
+    "v": "Khách quyết định ở một tuần.",
+    "t": "Đón khách",
+    "p": "kè rén jué dìng zhù yí gè xīng qī 。"
+  },
+  {
+    "z": "请用筷子吃面条。",
+    "v": "Hãy dùng đũa ăn mì.",
+    "t": "Dụng cụ",
+    "p": "qǐng yòng kuài zi chī miàn tiáo 。"
+  },
+  {
+    "z": "邻居对新房子很满意。",
+    "v": "Hàng xóm rất hài lòng với nhà mới.",
+    "t": "Đánh giá",
+    "p": "lín jū duì xīn fáng zi hěn mǎn yì 。"
+  },
+  {
+    "z": "奶奶让我拿两个面包。",
+    "v": "Bà bảo tôi lấy hai chiếc bánh mì.",
+    "t": "Nhờ vả",
+    "p": "nǎi nǎi ràng wǒ ná liǎng gè miàn bāo 。"
+  },
+  {
+    "z": "我们一边爬山一边说话。",
+    "v": "Chúng tôi vừa leo núi vừa trò chuyện.",
+    "t": "Hai việc cùng lúc",
+    "p": "wǒ men yī biān pá shān yī biān shuō huà 。"
+  },
+  {
+    "z": "先用铅笔写，然后再读。",
+    "v": "Viết bằng bút chì trước, sau đó đọc.",
+    "t": "Hướng dẫn",
+    "p": "xiān yòng qiān bǐ xiě ， rán hòu zài dú 。"
+  },
+  {
+    "z": "如果下雨，就带一把伞。",
+    "v": "Nếu trời mưa thì mang theo ô.",
+    "t": "Điều kiện",
+    "p": "rú guǒ xià yǔ ， jiù dài yī bǎ sǎn 。"
+  },
+  {
+    "z": "虽然太阳很大，但是风很舒服。",
+    "v": "Dù trời nắng gắt nhưng gió rất dễ chịu.",
+    "t": "Nhượng bộ",
+    "p": "suī rán tài yáng hěn dà ， dàn shì fēng hěn shū fú 。"
+  },
+  {
+    "z": "同事同意了我的办法。",
+    "v": "Đồng nghiệp đã đồng ý với cách của tôi.",
+    "t": "Thống nhất",
+    "p": "tóng shì tóng yì le wǒ de bàn fǎ 。"
+  },
+  {
+    "z": "为了完成作业，我去了图书馆。",
+    "v": "Để hoàn thành bài tập, tôi đã đến thư viện.",
+    "t": "Mục tiêu",
+    "p": "wèi le wán chéng zuò yè ， wǒ qù le tú shū guǎn 。"
+  },
+  {
+    "z": "我已经习惯早上洗澡了。",
+    "v": "Tôi đã quen tắm buổi sáng.",
+    "t": "Thích nghi",
+    "p": "wǒ yǐ jīng xí guàn zǎo shàng xǐ zǎo le 。"
+  },
+  {
+    "z": "熊猫看起来很可爱。",
+    "v": "Gấu trúc trông rất đáng yêu.",
+    "t": "Ấn tượng",
+    "p": "xióng māo kàn qǐ lái hěn kě ài 。"
+  },
+  {
+    "z": "爷爷需要一副新眼镜。",
+    "v": "Ông cần một cặp kính mới.",
+    "t": "Lượng từ",
+    "p": "yé yé xū yào yī fù xīn yǎn jìng 。"
+  },
+  {
+    "z": "我以前以为银行周末不开门。",
+    "v": "Trước đây tôi tưởng ngân hàng không mở cuối tuần.",
+    "t": "Điều từng nghĩ",
+    "p": "wǒ yǐ qián yǐ wéi yín háng zhōu mò bù kāi mén 。"
+  },
+  {
+    "z": "月亮越来越亮了。",
+    "v": "Trăng ngày càng sáng.",
+    "t": "Thay đổi dần",
+    "p": "yuè liang yuè lái yuè liàng le 。"
+  },
+  {
+    "z": "照片里只有一只猫。",
+    "v": "Trong ảnh chỉ có một con mèo.",
+    "t": "Hai cách đọc của 只",
+    "p": "zhào piān lǐ zhǐ yǒu yì zhī māo 。"
+  },
+  {
+    "z": "请等一下，我在查字典。",
+    "v": "Xin đợi một chút, tôi đang tra từ điển.",
+    "t": "Đề nghị chờ",
+    "p": "qǐng děng yí xià ， wǒ zài chá zì diǎn 。"
+  },
+  {
+    "z": "请按照安排按时到达。",
+    "v": "Hãy đến đúng giờ theo lịch trình.",
+    "t": "Tuân thủ lịch",
+    "p": "qǐng àn zhào ān pái àn shí dào dá 。"
+  },
+  {
+    "z": "毕业之前，他又看了一遍笔记。",
+    "v": "Trước khi tốt nghiệp, anh ấy xem lại ghi chú một lượt.",
+    "t": "Ôn thi",
+    "p": "bì yè zhī qián ， tā yòu kàn le yí biàn bǐ jì 。"
+  },
+  {
+    "z": "她不但会翻译，而且善于表达。",
+    "v": "Cô ấy không chỉ biết dịch mà còn giỏi diễn đạt.",
+    "t": "Năng lực",
+    "p": "tā bù dàn huì fān yì ， ér qiě shàn yú biǎo dá 。"
+  },
+  {
+    "z": "参观长城的人比昨天多了一倍。",
+    "v": "Số người tham quan Vạn Lý Trường Thành gấp đôi hôm qua.",
+    "t": "So sánh số liệu",
+    "p": "cān guān cháng chéng de rén bǐ zuó tiān duō le yí bèi 。"
+  },
+  {
+    "z": "为了成功，我们重新做了计划。",
+    "v": "Để thành công, chúng tôi đã lập lại kế hoạch.",
+    "t": "Điều chỉnh",
+    "p": "wèi le chéng gōng ， wǒ men chóng xīn zuò le jì huà 。"
+  },
+  {
+    "z": "他从来不在办公室抽烟。",
+    "v": "Anh ấy không bao giờ hút thuốc ở văn phòng.",
+    "t": "Tần suất phủ định",
+    "p": "tā cóng lái bù zài bàn gōng shì chōu yān 。"
+  },
+  {
+    "z": "这家店的衣服正在打折。",
+    "v": "Quần áo ở cửa hàng này đang giảm giá.",
+    "t": "Khuyến mại",
+    "p": "zhè jiā diàn de yī fu zhèng zài dǎ zhé 。"
+  },
+  {
+    "z": "导游向当地人道歉了。",
+    "v": "Hướng dẫn viên đã xin lỗi người dân địa phương.",
+    "t": "Ứng xử",
+    "p": "dǎo yóu xiàng dāng dì rén dào qiàn le 。"
+  },
+  {
+    "z": "请写下姓名、地址等信息。",
+    "v": "Hãy ghi họ tên, địa chỉ và các thông tin khác.",
+    "t": "Điền thông tin",
+    "p": "qǐng xiě xià xìng míng 、 dì zhǐ děng xìn xī 。"
+  },
+  {
+    "z": "他对这段对话的理解是对的。",
+    "v": "Cách anh ấy hiểu đoạn hội thoại này là đúng.",
+    "t": "Phân biệt 对",
+    "p": "tā duì zhè duàn duì huà de lǐ jiě shì duì de 。"
+  },
+  {
+    "z": "大家都反对他的决定。",
+    "v": "Mọi người đều phản đối quyết định của anh ấy.",
+    "t": "Bày tỏ thái độ",
+    "p": "dà jiā dōu fǎn duì tā de jué dìng 。"
+  },
+  {
+    "z": "三分之一的学生参加了活动。",
+    "v": "Một phần ba học sinh tham gia hoạt động.",
+    "t": "Phân số",
+    "p": "sān fēn zhī yī de xué shēng cān jiā le huó dòng 。"
+  },
+  {
+    "z": "请仔细检查，否则可能会出错。",
+    "v": "Hãy kiểm tra kỹ, nếu không có thể mắc lỗi.",
+    "t": "Cảnh báo",
+    "p": "qǐng zǐ xì jiǎn chá ， fǒu zé kě néng huì chū cuò 。"
+  },
+  {
+    "z": "父亲的话让我非常感动。",
+    "v": "Lời của bố khiến tôi rất cảm động.",
+    "t": "Cảm xúc",
+    "p": "fù qīn de huà ràng wǒ fēi cháng gǎn dòng 。"
+  },
+  {
+    "z": "在大家的鼓励下，我终于成功了。",
+    "v": "Nhờ sự động viên của mọi người, cuối cùng tôi đã thành công.",
+    "t": "Động viên",
+    "p": "zài dà jiā de gǔ lì xià ， wǒ zhōng yú chéng gōng le 。"
+  },
+  {
+    "z": "解决问题的关键是沟通。",
+    "v": "Chìa khóa giải quyết vấn đề là giao tiếp.",
+    "t": "Yếu tố then chốt",
+    "p": "jiě jué wèn tí de guān jiàn shì gōu tōng 。"
+  },
+  {
+    "z": "我坐过这趟航班。",
+    "v": "Tôi từng đi chuyến bay này.",
+    "t": "Trải nghiệm",
+    "p": "wǒ zuò guo zhè tàng háng bān 。"
+  },
+  {
+    "z": "后来我才发现号码写错了。",
+    "v": "Mãi sau tôi mới phát hiện đã viết sai số.",
+    "t": "Phát hiện muộn",
+    "p": "hòu lái wǒ cái fā xiàn hào mǎ xiě cuò le 。"
+  },
+  {
+    "z": "护士们互相帮助，工作很顺利。",
+    "v": "Các y tá giúp đỡ nhau nên công việc thuận lợi.",
+    "t": "Hợp tác",
+    "p": "hù shì men hù xiāng bāng zhù ， gōng zuò hěn shùn lì 。"
+  },
+  {
+    "z": "即使很忙，他也会及时回复。",
+    "v": "Dù bận, anh ấy vẫn sẽ trả lời kịp thời.",
+    "t": "Cam kết",
+    "p": "jí shǐ hěn máng ， tā yě huì jí shí huí fù 。"
+  },
+  {
+    "z": "既然决定了，就应该坚持。",
+    "v": "Đã quyết định rồi thì nên kiên trì.",
+    "t": "Lập luận",
+    "p": "jì rán jué dìng le ， jiù yīng gāi jiān chí 。"
+  },
+  {
+    "z": "交通方便了，交流也更容易了。",
+    "v": "Giao thông thuận tiện hơn, việc giao lưu cũng dễ hơn.",
+    "t": "Phát triển",
+    "p": "jiāo tōng fāng biàn le ， jiāo liú yě gèng róng yì le 。"
+  },
+  {
+    "z": "尽管很紧张，她还是接受了采访。",
+    "v": "Dù căng thẳng, cô ấy vẫn nhận lời phỏng vấn.",
+    "t": "Vượt trở ngại",
+    "p": "jǐn guǎn hěn jǐn zhāng ， tā hái shì jiē shòu le cǎi fǎng 。"
+  },
+  {
+    "z": "这次经历让我积累了经验。",
+    "v": "Trải nghiệm này giúp tôi tích lũy kinh nghiệm.",
+    "t": "经历 và 经验",
+    "p": "zhè cì jīng lì ràng wǒ jī lěi le jīng yàn 。"
+  },
+  {
+    "z": "请考虑一下我的看法。",
+    "v": "Xin hãy cân nhắc quan điểm của tôi.",
+    "t": "Đưa ý kiến",
+    "p": "qǐng kǎo lǜ yí xià wǒ de kàn fǎ 。"
+  },
+  {
+    "z": "恐怕我们还会遇到困难。",
+    "v": "E rằng chúng ta sẽ còn gặp khó khăn.",
+    "t": "Dự đoán",
+    "p": "kǒng pà wǒ men hái huì yù dào kùn nán 。"
+  },
+  {
+    "z": "再不出发就来不及了。",
+    "v": "Nếu còn chưa xuất phát thì sẽ không kịp.",
+    "t": "Thúc giục",
+    "p": "zài bù chū fā jiù lái bù jí le 。"
+  },
+  {
+    "z": "连他俩都无法理解这个决定。",
+    "v": "Ngay cả hai người họ cũng không thể hiểu quyết định này.",
+    "t": "Nhấn mạnh",
+    "p": "lián tā liǎ dōu wú fǎ lǐ jiě zhè ge jué dìng 。"
+  },
+  {
+    "z": "留学以后，她的汉语流利多了。",
+    "v": "Sau khi du học, tiếng Trung của cô ấy lưu loát hơn hẳn.",
+    "t": "Mức độ tiến bộ",
+    "p": "liú xué yǐ hòu ， tā de hàn yǔ liú lì duō le 。"
+  },
+  {
+    "z": "忘记密码会带来很多麻烦。",
+    "v": "Quên mật khẩu sẽ gây ra nhiều phiền phức.",
+    "t": "Hệ quả",
+    "p": "wàng jì mì mǎ huì dài lái hěn duō má fán 。"
+  },
+  {
+    "z": "难道年龄比能力更重要吗？",
+    "v": "Chẳng lẽ tuổi tác quan trọng hơn năng lực sao?",
+    "t": "Câu hỏi tu từ",
+    "p": "nán dào nián líng bǐ néng lì gèng zhòng yào ma ？"
+  },
+  {
+    "z": "受到批评时，别急着发脾气。",
+    "v": "Khi bị phê bình, đừng vội nổi nóng.",
+    "t": "Kiểm soát cảm xúc",
+    "p": "shòu dào pī píng shí ， bié jí zhe fā pí qì 。"
+  },
+  {
+    "z": "飞机马上就要起飞了。",
+    "v": "Máy bay sắp cất cánh.",
+    "t": "Sắp xảy ra",
+    "p": "fēi jī mǎ shàng jiù yào qǐ fēi le 。"
+  },
+  {
+    "z": "千万别忘了申请签证。",
+    "v": "Nhất định đừng quên xin thị thực.",
+    "t": "Nhắc nhở",
+    "p": "qiān wàn bié wàng le shēn qǐng qiān zhèng 。"
+  },
+  {
+    "z": "他虽然很穷，却经常请客。",
+    "v": "Dù nghèo, anh ấy lại thường mời khách.",
+    "t": "Tương phản",
+    "p": "tā suī rán hěn qióng ， què jīng cháng qǐng kè 。"
+  },
+  {
+    "z": "任务很难，然而大家仍然没有放弃。",
+    "v": "Nhiệm vụ rất khó, tuy nhiên mọi người vẫn không từ bỏ.",
+    "t": "Kiên định",
+    "p": "rèn wù hěn nán ， rán ér dà jiā réng rán méi yǒu fàng qì 。"
+  },
+  {
+    "z": "我们商量了一下，决定去散步。",
+    "v": "Chúng tôi bàn bạc một chút rồi quyết định đi dạo.",
+    "t": "Thảo luận",
+    "p": "wǒ men shāng liang le yí xià ， jué dìng qù sàn bù 。"
+  },
+  {
+    "z": "申请失败了，他感到很失望。",
+    "v": "Đăng ký không thành công, anh ấy rất thất vọng.",
+    "t": "Thất vọng",
+    "p": "shēn qǐng shī bài le ， tā gǎn dào hěn shī wàng 。"
+  },
+  {
+    "z": "实际上，这种食品并不适合儿童。",
+    "v": "Thực tế, loại thực phẩm này không phù hợp với trẻ em.",
+    "t": "Đính chính",
+    "p": "shí jì shàng ， zhè zhǒng shí pǐn bìng bú shì hé ér tóng 。"
+  },
+  {
+    "z": "到了首都，我很快就适应了新生活。",
+    "v": "Đến thủ đô, tôi nhanh chóng thích nghi với cuộc sống mới.",
+    "t": "Cuộc sống mới",
+    "p": "dào le shǒu dū ， wǒ hěn kuài jiù shì yìng le xīn shēng huó 。"
+  },
+  {
+    "z": "请按顺序说明每个数字的意思。",
+    "v": "Hãy lần lượt giải thích ý nghĩa từng con số.",
+    "t": "Trình bày",
+    "p": "qǐng àn shùn xù shuō míng měi gè shù zì de yì si 。"
+  },
+  {
+    "z": "随着速度提高，时间也缩短了。",
+    "v": "Khi tốc độ tăng, thời gian cũng rút ngắn.",
+    "t": "Xu hướng",
+    "p": "suí zhe sù dù tí gāo ， shí jiān yě suō duǎn le 。"
+  },
+  {
+    "z": "我们讨论了这个方案的特点。",
+    "v": "Chúng tôi thảo luận về đặc điểm của phương án này.",
+    "t": "Phân tích",
+    "p": "wǒ men tǎo lùn le zhè ge fāng àn de tè diǎn 。"
+  },
+  {
+    "z": "如果条件有变化，请提前通知我。",
+    "v": "Nếu điều kiện thay đổi, hãy báo trước cho tôi.",
+    "t": "Thông báo",
+    "p": "rú guǒ tiáo jiàn yǒu biàn huà ， qǐng tí qián tōng zhī wǒ 。"
+  },
+  {
+    "z": "由于天气不好，网球比赛推迟了。",
+    "v": "Do thời tiết xấu, trận quần vợt bị hoãn.",
+    "t": "Hoãn sự kiện",
+    "p": "yóu yú tiān qì bù hǎo ， wǎng qiú bǐ sài tuī chí le 。"
+  },
+  {
+    "z": "无论多忙，他每天都写文章。",
+    "v": "Dù bận đến đâu, anh ấy vẫn viết bài mỗi ngày.",
+    "t": "Bất kể hoàn cảnh",
+    "p": "wú lùn duō máng ， tā měi tiān dōu xiě wén zhāng 。"
+  },
+  {
+    "z": "请详细说明使用洗衣机的方法。",
+    "v": "Hãy giải thích chi tiết cách dùng máy giặt.",
+    "t": "Giải thích quy trình",
+    "p": "qǐng xiáng xì shuō míng shǐ yòng xǐ yī jī de fāng fǎ 。"
+  },
+  {
+    "z": "朋友的信任给了我信心。",
+    "v": "Sự tin tưởng của bạn bè đã cho tôi tự tin.",
+    "t": "Niềm tin",
+    "p": "péng you de xìn rèn gěi le wǒ xìn xīn 。"
+  },
+  {
+    "z": "性格不同的人面对压力时表现也不同。",
+    "v": "Người có tính cách khác nhau cũng phản ứng khác nhau khi gặp áp lực.",
+    "t": "Tính cách",
+    "p": "xìng gé bù tóng de rén miàn duì yā lì shí biǎo xiàn yě bù tóng 。"
+  },
+  {
+    "z": "严格要求自己才能养成好习惯。",
+    "v": "Nghiêm khắc với bản thân mới có thể hình thành thói quen tốt.",
+    "t": "Kỷ luật",
+    "p": "yán gé yāo qiú zì jǐ cái néng yǎng chéng hǎo xí guàn 。"
+  },
+  {
+    "z": "也许他的意见对你有帮助。",
+    "v": "Có lẽ ý kiến của anh ấy có ích cho bạn.",
+    "t": "Khả năng",
+    "p": "yě xǔ tā de yì jiàn duì nǐ yǒu bāng zhù 。"
+  },
+  {
+    "z": "她的勇敢给我留下了深刻的印象。",
+    "v": "Sự dũng cảm của cô ấy để lại ấn tượng sâu sắc trong tôi.",
+    "t": "Ấn tượng sâu sắc",
+    "p": "tā de yǒng gǎn gěi wǒ liú xià le shēn kè de yìn xiàng 。"
+  },
+  {
+    "z": "由于他很幽默，大家都喜欢与他聊天。",
+    "v": "Vì anh ấy hài hước nên ai cũng thích trò chuyện với anh ấy.",
+    "t": "Giao tiếp",
+    "p": "yóu yú tā hěn yōu mò ， dà jiā dōu xǐ huan yǔ tā liáo tiān 。"
+  },
+  {
+    "z": "阅读之前，最好先预习一下语法。",
+    "v": "Trước khi đọc, tốt nhất nên xem trước ngữ pháp.",
+    "t": "Chiến lược học",
+    "p": "yuè dú zhī qián ， zuì hǎo xiān yù xí yí xià yǔ fǎ 。"
+  },
+  {
+    "z": "公司暂时不允许增加人数。",
+    "v": "Công ty tạm thời không cho phép tăng nhân sự.",
+    "t": "Quy định công ty",
+    "p": "gōng sī zàn shí bù yǔn xǔ zēng jiā rén shù 。"
+  },
+  {
+    "z": "事实证明他的判断是正确的。",
+    "v": "Sự thật chứng minh phán đoán của anh ấy là chính xác.",
+    "t": "Chứng minh",
+    "p": "shì shí zhèng míng tā de pàn duàn shì zhèng què de 。"
+  },
+  {
+    "z": "只要坚持学习，就能增加知识。",
+    "v": "Chỉ cần kiên trì học thì có thể mở mang kiến thức.",
+    "t": "Điều kiện đủ",
+    "p": "zhǐ yào jiān chí xué xí ， jiù néng zēng jiā zhī shí 。"
+  },
+  {
+    "z": "大家逐渐开始重视产品质量。",
+    "v": "Mọi người dần bắt đầu coi trọng chất lượng sản phẩm.",
+    "t": "Chất lượng",
+    "p": "dà jiā zhú jiàn kāi shǐ zhòng shì chǎn pǐn zhì liàng 。"
+  },
+  {
+    "z": "请仔细检查，保证数字准确。",
+    "v": "Hãy kiểm tra kỹ để bảo đảm số liệu chính xác.",
+    "t": "Kiểm chứng",
+    "p": "qǐng zǐ xì jiǎn chá ， bǎo zhèng shù zì zhǔn què 。"
+  },
+  {
+    "z": "最后，作者总结了做生意的经验。",
+    "v": "Cuối cùng, tác giả tổng kết kinh nghiệm kinh doanh.",
+    "t": "Tổng kết",
+    "p": "zuì hòu ， zuò zhě zǒng jié le zuò shēng yi de jīng yàn 。"
+  },
+  {
+    "z": "请先分析数据，再下结论。",
+    "v": "Hãy phân tích dữ liệu trước rồi mới kết luận.",
+    "t": "Phân tích dữ liệu",
+    "p": "qǐng xiān fēn xī shù jù ， zài xià jié lùn 。"
+  },
+  {
+    "z": "她凭借出色的简历获得了面试机会。",
+    "v": "Nhờ hồ sơ nổi bật, cô ấy có cơ hội phỏng vấn.",
+    "t": "Ứng tuyển",
+    "p": "tā píng jiè chū sè de jiǎn lì huò dé le miàn shì jī huì 。"
+  },
+  {
+    "z": "双方经过谈判，终于签了合同。",
+    "v": "Sau khi đàm phán, hai bên cuối cùng đã ký hợp đồng.",
+    "t": "Hợp tác kinh doanh",
+    "p": "shuāng fāng jīng guò tán pàn ， zhōng yú qiān le hé tong 。"
+  },
+  {
+    "z": "使用手机付款可以享受优惠。",
+    "v": "Thanh toán bằng điện thoại được hưởng ưu đãi.",
+    "t": "Thanh toán",
+    "p": "shǐ yòng shǒu jī fù kuǎn kě yǐ xiǎng shòu yōu huì 。"
+  },
+  {
+    "z": "合理利用资源有助于减少浪费。",
+    "v": "Sử dụng hợp lý tài nguyên giúp giảm lãng phí.",
+    "t": "Tài nguyên",
+    "p": "hé lǐ lì yòng zī yuán yǒu zhù yú jiǎn shǎo làng fèi 。"
+  },
+  {
+    "z": "他去年拿到了驾驶执照。",
+    "v": "Năm ngoái anh ấy đã lấy được bằng lái xe.",
+    "t": "Lái xe",
+    "p": "tā qù nián ná dào le jià shǐ zhí zhào 。"
+  },
+  {
+    "z": "这家店的包子很合我的口味。",
+    "v": "Bánh bao ở quán này rất hợp khẩu vị của tôi.",
+    "t": "Ẩm thực địa phương",
+    "p": "zhè jiā diàn de bāo zi hěn hé wǒ de kǒu wèi 。"
+  },
+  {
+    "z": "手术以后，他的身体逐渐恢复了。",
+    "v": "Sau phẫu thuật, sức khỏe của anh ấy dần hồi phục.",
+    "t": "Thăm người thân",
+    "p": "shǒu shù yǐ hòu ， tā de shēn tǐ zhú jiàn huī fù le 。"
+  },
+  {
+    "z": "我们在博物馆欣赏了古代的作品。",
+    "v": "Chúng tôi thưởng thức các tác phẩm cổ đại ở bảo tàng.",
+    "t": "Di sản văn hóa",
+    "p": "wǒ men zài bó wù guǎn xīn shǎng le gǔ dài de zuò pǐn 。"
+  },
+  {
+    "z": "湖边景色优美，很适合拍照。",
+    "v": "Phong cảnh ven hồ rất đẹp, rất hợp để chụp ảnh.",
+    "t": "Trải nghiệm du lịch",
+    "p": "hú biān jǐng sè yōu měi ， hěn shì hé pāi zhào 。"
+  },
+  {
+    "z": "这学期我选了两门课程。",
+    "v": "Học kỳ này tôi chọn hai môn học.",
+    "t": "Khóa học mới",
+    "p": "zhè xué qī wǒ xuǎn le liǎng mén kè chéng 。"
+  },
+  {
+    "z": "下载软件之前，请检查设备是否兼容。",
+    "v": "Trước khi tải phần mềm, hãy kiểm tra thiết bị có tương thích không.",
+    "t": "Phần mềm",
+    "p": "xià zǎi ruǎn jiàn zhī qián ， qǐng jiǎn chá shè bèi shì fǒu jiān róng 。"
+  },
+  {
+    "z": "遇到困难时，她依然保持乐观。",
+    "v": "Khi gặp khó khăn cô ấy vẫn giữ tinh thần lạc quan.",
+    "t": "Quản lý cảm xúc",
+    "p": "yù dào kùn nán shí ， tā yī rán bǎo chí lè guān 。"
+  },
+  {
+    "z": "这个地区的人口分布并不均匀。",
+    "v": "Dân cư vùng này phân bố không đều.",
+    "t": "Dân số và khu vực",
+    "p": "zhè ge dì qū de rén kǒu fēn bù bìng bù jūn yún 。"
+  },
+  {
+    "z": "为了实现目标，我们制定了详细的计划。",
+    "v": "Để đạt mục tiêu, chúng tôi đã lập kế hoạch chi tiết.",
+    "t": "Vượt thử thách",
+    "p": "wèi le shí xiàn mù biāo ， wǒ men zhì dìng le xiáng xì de jì huà 。"
+  },
+  {
+    "z": "在提出假设之前，她查阅了大量文献。",
+    "v": "Trước khi đưa ra giả thuyết, cô ấy đã tra cứu rất nhiều tài liệu nghiên cứu.",
+    "t": "Cơ sở nghiên cứu",
+    "p": "zài tí chū jiǎ shè zhī qián ， tā chá yuè le dà liàng wén xiàn 。"
+  },
+  {
+    "z": "经过多轮协商，双方终于达成了协议。",
+    "v": "Sau nhiều vòng thương lượng, hai bên cuối cùng đã đạt thỏa thuận.",
+    "t": "Giải quyết bất đồng",
+    "p": "jīng guò duō lún xié shāng ， shuāng fāng zhōng yú dá chéng le xié yì 。"
+  },
+  {
+    "z": "技术创新使这一产业取得了突破。",
+    "v": "Đổi mới công nghệ đã giúp ngành này đạt bước đột phá.",
+    "t": "Đổi mới công nghệ",
+    "p": "jì shù chuàng xīn shǐ zhè yī chǎn yè qǔ dé le tū pò 。"
+  },
+  {
+    "z": "为了修复生态，工厂减少了废水排放。",
+    "v": "Để phục hồi hệ sinh thái, nhà máy đã giảm xả nước thải.",
+    "t": "Phục hồi sinh thái",
+    "p": "wèi le xiū fù shēng tài ， gōng chǎng jiǎn shǎo le fèi shuǐ pái fàng 。"
+  },
+  {
+    "z": "由于成本上升，项目超出了预算。",
+    "v": "Do chi phí tăng, dự án đã vượt ngân sách.",
+    "t": "Lập ngân sách",
+    "p": "yóu yú chéng běn shàng shēng ， xiàng mù chāo chū le yù suàn 。"
+  },
+  {
+    "z": "新任主管上任后，立即调整了分工。",
+    "v": "Sau khi nhậm chức, người phụ trách mới đã lập tức điều chỉnh phân công.",
+    "t": "Bổ nhiệm nhân sự",
+    "p": "xīn rèn zhǔ guǎn shàng rèn hòu ， lì jí tiáo zhěng le fēn gōng 。"
+  },
+  {
+    "z": "公告明确指出，严禁伪造证明材料。",
+    "v": "Thông báo nêu rõ nghiêm cấm làm giả tài liệu chứng nhận.",
+    "t": "Quy định và thông báo",
+    "p": "gōng gào míng què zhǐ chū ， yán jìn wěi zào zhèng míng cái liào 。"
+  },
+  {
+    "z": "社区优先为老人提供便利的服务。",
+    "v": "Khu dân cư ưu tiên cung cấp dịch vụ tiện lợi cho người cao tuổi.",
+    "t": "Dịch vụ cộng đồng",
+    "p": "shè qū yōu xiān wèi lǎo rén tí gōng biàn lì de fú wù 。"
+  },
+  {
+    "z": "元宵节赏灯是当地世代相传的习俗。",
+    "v": "Ngắm đèn dịp Tết Nguyên tiêu là tập tục truyền qua nhiều thế hệ ở địa phương.",
+    "t": "Nét đẹp truyền thống",
+    "p": "yuán xiāo jié shǎng dēng shì dāng dì shì dài xiāng chuán de xí sú 。"
+  },
+  {
+    "z": "真实的生活经历给了作家创作灵感。",
+    "v": "Trải nghiệm đời thực đem lại cảm hứng sáng tác cho nhà văn.",
+    "t": "Sáng tác văn học",
+    "p": "zhēn shí de shēng huó jīng lì gěi le zuò jiā chuàng zuò líng gǎn 。"
+  },
+  {
+    "z": "这起事件引起了媒体的广泛关注。",
+    "v": "Sự kiện này thu hút sự chú ý rộng rãi của truyền thông.",
+    "t": "Truyền thông và dư luận",
+    "p": "zhè qǐ shì jiàn yǐn qǐ le méi tǐ de guǎng fàn guān zhù 。"
+  },
+  {
+    "z": "认真倾听有助于消除彼此的偏见。",
+    "v": "Lắng nghe kỹ giúp xóa bỏ thành kiến giữa đôi bên.",
+    "t": "Lắng nghe và thấu hiểu",
+    "p": "rèn zhēn qīng tīng yǒu zhù yú xiāo chú bǐ cǐ de piān jiàn 。"
+  },
+  {
+    "z": "老师不仅传授知识，还重视学生的综合素质。",
+    "v": "Giáo viên không chỉ truyền thụ kiến thức mà còn coi trọng tố chất toàn diện của học sinh.",
+    "t": "Phát triển năng lực",
+    "p": "lǎo shī bù jǐn chuán shòu zhī shí ， hái zhòng shì xué shēng de zōng hé sù zhì 。"
+  },
+  {
+    "z": "两国元首举行了为期两天的会晤。",
+    "v": "Nguyên thủ hai nước đã có cuộc hội đàm kéo dài hai ngày.",
+    "t": "Hội nghị quốc tế",
+    "p": "liǎng guó yuán shǒu jǔ xíng le wéi qī liǎng tiān de huì wù 。"
+  },
+  {
+    "z": "借助图表，复杂的关系变得一目了然。",
+    "v": "Nhờ biểu đồ, những mối quan hệ phức tạp trở nên dễ hiểu ngay khi nhìn vào.",
+    "t": "Tư duy và suy luận",
+    "p": "jiè zhù tú biǎo ， fù zá de guān xì biàn de yī mù liǎo rán 。"
+  }
+]
