@@ -22,12 +22,12 @@ fn valid(lang:&str,k:&str,v:&Value)->bool {
         return v==true && matches!(&parts[..],[a,b,c] if (*a=="scene" && below(b,7) && below(c,4)) || (below(a,150)&&below(b,5)&&below(c,11)));
     }
     if k=="last" {
-        return v.as_str().is_some_and(|s|matches!(s.split(':').collect::<Vec<_>>().as_slice(),[a,b,mode] if below(a,48)&&below(b,6)&&matches!(*mode,"hoc"|"noi"|"viet"|"thi")));
+        return v.as_str().is_some_and(|s|matches!(s.split(':').collect::<Vec<_>>().as_slice(),[a,b,mode] if below(a,48)&&below(b,6)&&matches!(*mode,"hoc"|"nghe"|"noi"|"doc"|"viet"|"thi")));
     }
     if let Some(id)=k.strip_prefix("score-"){return below(id,48)&&v.as_u64().is_some_and(|i|i<=6)}
     if let Some(id)=k.strip_prefix("save-"){return below(id,708)&&v.is_boolean()}
     if let Some(rest)=k.strip_prefix("drill-"){return matches!(rest.split('-').collect::<Vec<_>>().as_slice(),[id,kind] if below(id,48)&&matches!(*kind,"quiz"|"match"|"order"|"read"|"listening"|"reading"))&&v.as_u64().is_some_and(|i|i<=100)}
-    matches!(k.split('-').collect::<Vec<_>>().as_slice(),[mode,id] if matches!(*mode,"noi"|"viet"|"hoc") && below(id,708) && v==true)
+    matches!(k.split('-').collect::<Vec<_>>().as_slice(),[mode,id] if matches!(*mode,"nghe"|"noi"|"doc"|"viet"|"hoc") && below(id,708) && v==true)
 }
 pub async fn save(State(app): State<AppState>,user:CurrentUser,JsonBody(body):JsonBody)->AppResult<ApiResponse<Value>>{
     if body["account"].as_str()!=Some(user.id.as_str()){return Err(AppError::forbidden("Tài khoản đã thay đổi."))}

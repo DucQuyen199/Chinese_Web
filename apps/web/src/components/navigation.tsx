@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { WordPanel } from './wordPanel';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   X,
   type LucideIcon,
   GraduationCap,
@@ -27,7 +30,7 @@ import {
   ListChecks,
   Library,
 } from 'lucide-react';
-import { codes, courses, key, read, worldLessons } from '../worldProgress';
+import { codes, courses } from '../worldProgress';
 import { CourseMenu } from './courseMenu';
 import { Brand } from './brand';
 import { useAuthStore } from '../stores/auth.store';
@@ -79,74 +82,112 @@ function GuestLanguages() {
   );
 }
 
+// Page components mount separate headers. Preserve the menu, not the page scroll.
+const sidebarState = { owner: '', top: 0, expanded: [] as string[] };
+
 export function SiteHeader() {
   const { pathname, hash, search } = useLocation();
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
-  const studyMenu = useRef<HTMLDetailsElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
   const current = pathname.startsWith('/lessons/') ? '/courses' : pathname;
   const situation = pathname.startsWith('/chuyen-de/') && codes.find(code => code === pathname.split('/')[2]);
   const base = situation ? courses[situation][2] : '/' + pathname.split('/')[1];
   const school = codes.find(code => code !== 'zh' && courses[code][2] === base);
-  const localTabs = [
+  const languageTabs = (base: string) => [
     ['Khóa giao tiếp', base + '#chuyen-de', MessagesSquare],
     ['Lộ trình', base + '?lo-trinh=1', GraduationCap],
     ['Tổng quan', base + '/tong-quan', LayoutDashboard],
     ['Bảng chữ', base + '/bang-chu', PencilLine],
     ['Kỹ năng', base + '/ky-nang', Headphones],
+    ['Từ vựng', base + '/hoc-tu', Library],
+    ['Luyện nghe', base + '/luyen-nghe', Headphones],
+    ['Luyện nói', base + '/luyen-noi', Mic],
+    ['Luyện đọc', base + '/luyen-doc', BookOpen],
+    ['Luyện viết', base + '/luyen-viet', PencilLine],
+    ['Kiểm tra', base + '/kiem-tra', ListChecks],
     ['Chủ đề', base + '/chu-de', Library],
     ['Tra từ', base + '/tu-dien', Search],
     ['Hội thoại', base + '/hoi-thoai', MessagesSquare],
     ['Sổ từ', base + '/so-tu', Bookmark],
     ['Ôn tập', base + '/on-tap', RotateCcw],
   ] as const;
+  const localTabs = languageTabs(base);
   const active = situation ? base + '#chuyen-de' : school
     ? localTabs.slice(2).find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || localTabs[1][1]
     : base;
   const drawer = useRef<HTMLDialogElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
   const [isOpen, setOpen] = useState(false);
+  const [compact, setCompact] = useState(() => {
+    try { return localStorage.getItem('hanlearn.sidebar.compact') === '1'; }
+    catch { return false; }
+  });
+  function resizeSidebar(value: boolean) {
+    setCompact(value);
+    try { localStorage.setItem('hanlearn.sidebar.compact', value ? '1' : '0'); }
+    catch { /* Keep the in-memory setting when storage is unavailable. */ }
+  }
+  const toggleLabel = compact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên';
+  useLayoutEffect(() => {
+    const nav = sidebar.current?.querySelector('nav');
+    if (!nav || !user || compact) return;
+    const owner = user.id;
+    if (sidebarState.owner === owner) {
+      nav.querySelectorAll('details').forEach(item => {
+        if (sidebarState.expanded.includes(item.dataset.lang!)) item.open = true;
+      });
+      nav.scrollTop = sidebarState.top;
+    }
+    return () => {
+      if (!nav.clientHeight) return;
+      sidebarState.owner = owner;
+      sidebarState.top = nav.scrollTop;
+      sidebarState.expanded = Array.from(nav.querySelectorAll('details[open]'), el => el.getAttribute('data-lang')!);
+    };
+  }, [user?.id, compact]);
   const next = '?next=' + encodeURIComponent(pathname === '/' ? '/dashboard' : pathname + search);
-  const links = (items: readonly (readonly [string, string, LucideIcon])[]) =>
+  const links = (items: readonly (readonly [string, string, LucideIcon])[], selected = active) =>
     items.map(([label, to, Icon]) => (
-      <Link key={to} to={to} aria-current={active === to ? 'page' : undefined}>
-        <Icon size={18} />{label}
+      <Link key={to} to={to} title={label} aria-label={label} aria-current={selected === to ? 'page' : undefined}>
+        <Icon size={18} /><span>{label}</span>
       </Link>
     ));
-  function progress(code: (typeof codes)[number]) {
-    if (code === 'zh') return 'HSK';
-    const track = read(key(user?.id || 'guest', code));
-    const done = Object.values(track.scores).filter(score => score === 6).length;
-    return done + '/' + worldLessons;
-  }
-  const sections = user && (
-    <>
-      <h2>Góc học tập</h2>
-      {links([['Tổng quan', '/dashboard', LayoutDashboard]])}
-      {school && <>
-        <h2>{courses[school][0]}</h2>
-        {links(localTabs)}
-      </>}
+  const selectedPath = pathname === base && !search ? base + hash : pathname.startsWith('/lessons/') ? current : active;
+  const studyNavigation = user && (
+    <nav aria-label="Điều hướng học tập">
+      {links([['Góc học tập', '/dashboard', LayoutDashboard]])}
       <h2>Ngôn ngữ</h2>
       {codes.map(code => {
-        const [label, , to] = courses[code];
-        if (school && to === courses[school][2]) return null;
+        const [name, , url] = courses[code];
+        const selected = base === url || (code === 'zh' &&
+          [...chinese, ...study].some(([, path]) => path === selectedPath));
         return (
-          <Link key={to} to={to} aria-current={active === to ? 'page' : undefined}>
-            <BookOpen size={18} />{label}
-            <span className="hn-count">{progress(code)}</span>
-          </Link>
+          <details key={url} className="language-tree" data-lang={code} open={selected}>
+            <summary title={name} aria-label={name} onClick={event => {
+              if (!compact || !event.currentTarget.closest('.study-sidebar')) return;
+              event.preventDefault();
+              event.currentTarget.parentElement!.setAttribute('open', '');
+              resizeSidebar(false);
+            }}>
+              <b lang={code}>{symbols[code]}</b>
+              <strong>{name}</strong>
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <div>
+              {links([['Giới thiệu', url, BookOpen]], selectedPath)}
+              {code === 'zh' ? <>
+                {links([['Khóa giao tiếp', url + '#chuyen-de', MessagesSquare]], selectedPath)}
+                {links(chinese, selectedPath)}
+                {links(study, selectedPath)}
+              </> : links(languageTabs(url), selectedPath)}
+            </div>
+          </details>
         );
       })}
-      {!school && pathname !== '/' && <>
-        <h2>Tiếng Trung</h2>
-        {links([['Khóa giao tiếp', '/tieng-trung#chuyen-de', MessagesSquare]])}
-        {links(chinese)}
-        {links(study)}
-      </>}
       <h2>Cá nhân</h2>
       {links(personal)}
-    </>
+    </nav>
   );
 
   function openDrawer() {
@@ -161,24 +202,21 @@ export function SiteHeader() {
   }
 
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 767px)');
+    const mobile = window.matchMedia(user ? '(max-width: 1023px)' : '(max-width: 767px)');
     const resize = () => {
       if (!mobile.matches) drawer.current?.close();
-      if (mobile.matches && studyMenu.current) studyMenu.current.open = false;
     };
     mobile.addEventListener('change', resize);
     return () => mobile.removeEventListener('change', resize);
-  }, []);
+  }, [user]);
   useEffect(() => {
     if (menu.current) menu.current.open = false;
     drawer.current?.close();
-    if (studyMenu.current) studyMenu.current.open = false;
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [pathname, hash, search]);
   useEffect(() => {
     const close = (e: Event) => {
       if (menu.current && !menu.current.contains(e.target as Node)) menu.current.open = false;
-      if (studyMenu.current && !studyMenu.current.contains(e.target as Node)) studyMenu.current.open = false;
     };
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
@@ -199,27 +237,8 @@ export function SiteHeader() {
         </button>
         <div className="hn-brand-group">
           <Brand />
-          {user && (
-            <details ref={studyMenu} className="hn-study-menu"
-              onKeyDown={event => {
-                if (event.key === 'Escape') {
-                  event.currentTarget.open = false;
-                  event.currentTarget.querySelector('summary')?.focus();
-                }
-              }}
-              onBlur={event => {
-                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-              }}>
-              <summary aria-label="Góc học tập" title="Góc học tập">
-                <GraduationCap size={19} /><b>Góc học tập</b>
-              </summary>
-              <nav aria-label="Không gian học" onClick={event => {
-                if ((event.target as Element).closest('a') && studyMenu.current) studyMenu.current.open = false;
-              }}>{sections}</nav>
-            </details>
-          )}
         </div>
-        <CourseMenu />
+        {!user && <CourseMenu />}
         <div className="hn-actions">
           <ThemeToggle />
           {user && (
@@ -267,6 +286,7 @@ export function SiteHeader() {
                   </button>
                 </div>
               </details>
+              <WordPanel key={user.id} initial={situation || school || 'zh'} />
             </>
           ) : (
             <>
@@ -280,6 +300,18 @@ export function SiteHeader() {
           )}
         </div>
       </div>
+      {user && (
+        <aside ref={sidebar} className="hn-drawer study-sidebar" data-compact={compact}>
+          <div className="sidebar-brand">
+            {!compact && <Brand />}
+            <button type="button" className="sidebar-toggle" aria-label={toggleLabel} title={toggleLabel}
+              aria-expanded={!compact} onClick={() => resizeSidebar(!compact)}>
+              {compact ? <PanelLeftOpen size={21} /> : <PanelLeftClose size={21} />}
+            </button>
+          </div>
+          {studyNavigation}
+        </aside>
+      )}
       <dialog
         ref={drawer}
         id="mobile-navigation"
@@ -299,7 +331,7 @@ export function SiteHeader() {
               <X size={22} />
             </button>
           </div>
-          {user ? <nav aria-label="Điều hướng di động">{sections}</nav> : <GuestLanguages />}
+          {user ? studyNavigation : <GuestLanguages />}
         </div>
       </dialog>
     </div>

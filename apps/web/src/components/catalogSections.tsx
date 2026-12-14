@@ -117,9 +117,9 @@ export function CatalogSections({ lang, titles, icons, dialogues }: Props) {
     ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'reading'],
     ['Luyện viết', 'Tập viết theo nét', '270d', 'writing'],
   ] : [
-    ['Luyện nghe', 'Nghe và chọn nghĩa', '1f3a7', 'listen'],
+    ['Luyện nghe', 'Nghe và chọn nghĩa', '1f3a7', 'luyen-nghe'],
     ['Luyện nói', 'Ghi âm và so sánh', '1f399', 'luyen-noi'],
-    ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'read'],
+    ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'luyen-doc'],
     ['Luyện viết', 'Viết từ và câu', '270d', 'luyen-viet'],
   ];
   return (
@@ -167,7 +167,7 @@ export function CatalogSections({ lang, titles, icons, dialogues }: Props) {
         <h2>Luyện kỹ năng <Link to={base + '/ky-nang'}>Chọn bài luyện <ArrowRight size={16} /></Link></h2>
         <div className="study-tiles">
           {skills.map(([name, text, icon, mode]) => (
-            <Link key={mode} to={chinese ? hskPath(0) + '&mode=' + mode : mode === 'listen' || mode === 'read' ? base + '/ky-nang?unit=1&exercise=' + mode : base + '/' + mode + '/1'}>
+            <Link key={mode} to={chinese ? hskPath(0) + '&mode=' + mode : base + '/' + mode + '/1'}>
               <Pic id={icon} size={32} />
               <div><strong>{name}</strong><span>{text}</span></div>
             </Link>

@@ -24,6 +24,20 @@ async function recording(text: string, pinyin?: string) {
   }
 }
 
+// Replay and slow playback reuse the same server narration. Keep this cache in memory only.
+const clips = new Map<string, Blob>();
+async function narration(text: string, lang: Lang, signal: AbortSignal) {
+  const key = lang + ':' + text;
+  const clip = clips.get(key);
+  if (clip) return clip;
+  const blob = await (await request('speak', text, lang, signal)).blob();
+  if (!signal.aborted && blob.size && blob.type.startsWith('audio/')) {
+    if (clips.size >= 64) clips.delete(clips.keys().next().value!);
+    clips.set(key, blob);
+  }
+  return blob;
+}
+
 type State = 'idle' | 'waiting' | 'playing' | 'error';
 export function playVoice(
   text: string,
@@ -60,7 +74,7 @@ export function playVoice(
       const saved =
         lang === 'zh' && part.text === text.trim() ? await recording(part.text, pinyin) : undefined;
       if (controller.signal.aborted) return;
-      const blob = saved ?? (await (await request('speak', part.text, lang, controller.signal)).blob());
+      const blob = saved ?? (await narration(part.text, lang, controller.signal));
       if (controller.signal.aborted) return;
       if (audio.src) URL.revokeObjectURL(audio.src);
       audio.src = URL.createObjectURL(blob);

@@ -18,11 +18,13 @@ export function AppShell() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [navigate]);
+  const personal = ['/notebook', '/my-vocabulary', '/statistics', '/leaderboard'].includes(pathname);
   const admin = pathname.startsWith('/admin');
+  const learning = /^\/(chuyen-de|courses|lessons|vocabulary|my-vocabulary|review|listening|speaking|reading|writing|characters|radicals|grammar|hsk)(\/|$)/.test(pathname);
   return (
     <div className="hn-space">
       <SiteHeader />
-      <main className={admin ? 'hn-admin' : 'hn-body'}>
+      <main className={admin ? 'hn-admin' : personal ? 'hn-body personal-content' : learning ? 'hn-body study-content' : 'hn-body'}>
         <Outlet />
       </main>
       {!admin && <StudyFooter />}

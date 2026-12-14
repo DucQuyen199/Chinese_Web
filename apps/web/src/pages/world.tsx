@@ -27,7 +27,7 @@ import {
 import { Listen } from '../components/Listen';
 import { SiteHeader } from '../components/navigation';
 import { useAuthStore } from '../stores/auth.store';
-import { claimAudio } from '../mandarin';
+import { playVoice } from '../mandarin';
 import { RecordVoice } from './practice';
 import lessons from '../world.json';
 import extraData from '../worldExtra.json';
@@ -181,39 +181,21 @@ function Home({ user }: { user: string }) {
   );
 }
 
-function AudioButton({ lang, card, slow = false }: { lang: Lang; card: { id: number }; slow?: boolean }) {
+function AudioButton({ lang, card, slow = false }: { lang: Lang; card: Record<Lang, string> & { id: number } | { id: number; letter: string; example: string }; slow?: boolean }) {
   const [status, set] = useState('idle');
   const stop = useRef<() => void>();
   useEffect(() => () => stop.current?.(), [card.id, lang]);
   function play() {
-    if (status === 'playing') {
+    if (status === 'playing' || status === 'waiting') {
       stop.current?.();
       return;
     }
-    const a = new Audio('/voices/' + lang + '/' + card.id + '.mp3');
-    a.lang = lang === 'ja' ? 'ja-JP' : lang === 'ko' ? 'ko-KR' : 'en-US';
-    a.playbackRate = slow ? 0.75 : 1;
-    let active = true;
-    function finish() {
-      active = false;
-      a.pause();
-      set('idle');
-    }
-    const release = claimAudio(finish);
-    stop.current = () => {
-      finish();
-      release();
-    };
-    a.onended = stop.current;
-    set('playing');
-    a.play().catch(() => {
-      if (active) {
-        release();
-        set('error');
-      }
-    });
+    const text = 'letter' in card
+      ? lang === 'en' ? card.letter + ' is for ' + card.example + '.' : card.example
+      : card[lang];
+    stop.current = playVoice(text, lang, slow ? 0.75 : 1, set);
   }
-  const label = status === 'playing' ? 'Dừng' : status === 'error' ? 'Thử lại' : slow ? 'Nghe chậm' : 'Nghe';
+  const label = status === 'waiting' ? 'Đang tải…' : status === 'playing' ? 'Dừng' : status === 'error' ? 'Thử lại' : slow ? 'Nghe chậm' : 'Nghe';
   return (
     <button
       className="wl-sound"
@@ -240,13 +222,17 @@ const routes: Record<string, string> = {
   topics: 'chu-de',
   dialogue: 'hoi-thoai',
   hoc: 'hoc-tu',
+  nghe: 'luyen-nghe',
   noi: 'luyen-noi',
+  doc: 'luyen-doc',
   viet: 'luyen-viet',
   thi: 'kiem-tra',
 };
 const skills = [
-  ['hoc', 'Học từ', BookOpen],
+  ['hoc', 'Từ vựng', BookOpen],
+  ['nghe', 'Nghe', Headphones],
   ['noi', 'Nói', Mic],
+  ['doc', 'Đọc', BookOpen],
   ['viet', 'Viết', PenLine],
   ['thi', 'Kiểm tra', Headphones],
 ] as const;
@@ -403,7 +389,18 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
   const go = useNavigate();
   const path = useLocation().pathname.split('/').filter(Boolean);
   const sync = useSyncStatus();
-  const [state, set] = useState(() => read(storage));
+  const [state, set] = useState(() => {
+    const saved = read(storage);
+    const completed = new Set(saved.skills);
+    // A perfect score in the previous six-question drill covers every card.
+    lessons.forEach((unit, j) => {
+      for (const [kind, mode] of [['listening', 'nghe'], ['reading', 'doc']]) {
+        if (saved.drills?.[j + '-' + kind] === 100)
+          unit.cards.forEach(c => completed.add(mode + '-' + c.id));
+      }
+    });
+    return { ...saved, skills: [...completed] } as State;
+  });
   const [error, warn] = useState(false);
   const page = Object.keys(routes).find((k) => routes[k] === path[1]) || params.get('m') || '';
   const i = Number(path[2] || params.get('b')) - 1;
@@ -441,6 +438,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
     href + '/' + (routes[mode] || 'hoc-tu') + '/' + (j + 1) + (n ? '?the=' + n : '');
   const skill = skills.find(([id]) => id === page);
   const mode = skill?.[0] || 'hoc';
+  const nextSkill = skills[skills.findIndex(([key]) => key === mode) + 1];
   function mark(type: string) {
     set((old) => ({ ...old, skills: Array.from(new Set([...(old.skills || []), type + '-' + card!.id])) }));
   }
@@ -512,8 +510,6 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             {skill?.[1] || 'Học từ'} · Bài {i + 1} · {lesson.title}
           </h2>
           <nav className="wl-practice-modes">
-            <Link to={href + '/ky-nang?unit=' + (i + 1) + '&exercise=listen'}><Headphones size={16} /> Nghe</Link>
-            <Link to={href + '/ky-nang?unit=' + (i + 1) + '&exercise=read'}><BookOpen size={16} /> Đọc</Link>
             {skills.map(([m, t, I]) => (
               <button
                 key={m}
@@ -543,6 +539,13 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             />
           ) : (
             <>
+              <div className="wl-card-picker" aria-label="Chọn thẻ">
+                {lesson.cards.map((item, n) => (
+                  <button key={item.id} aria-current={index === n ? 'step' : undefined} onClick={() => jump(n)}>
+                    {n + 1}{state.skills?.includes(mode + '-' + item.id) && <Check size={14} aria-label="Đã luyện" />}
+                  </button>
+                ))}
+              </div>
               <div className={'wl-study wl-' + mode} key={card.id + page}>
                 {state.skills?.includes(mode + '-' + card.id) && <b>✓ Đã luyện</b>}
                 <div className="wl-flex">
@@ -551,7 +554,9 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                   </small>
                   {saved(card)}
                 </div>
-                {page === 'viet' ? (
+                {page === 'nghe' || page === 'doc' ? (
+                  <Comprehension lang={lang} card={card} cards={lesson.cards} listening={page === 'nghe'} pass={() => mark(mode)} />
+                ) : page === 'viet' ? (
                   <Writing card={card} lang={lang} pass={() => mark('viet')} />
                 ) : (
                   <>
@@ -574,10 +579,10 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     onClick={() => {
                       if (mode === 'hoc') mark('hoc');
                       if (index < 5) jump(index + 1);
-                      else jump(0, 'thi');
+                      else jump(0, nextSkill[0]);
                     }}
                   >
-                    {index < 5 ? 'Tiếp theo' : 'Kiểm tra'}
+                    {index < 5 ? (mode !== 'hoc' && !state.skills?.includes(mode + '-' + card.id) ? 'Bỏ qua' : 'Tiếp theo') : nextSkill[0] === 'thi' ? 'Kiểm tra' : 'Luyện ' + nextSkill[1].toLowerCase()}
                     <ArrowRight size={16} />
                   </button>
                 </div>
@@ -626,6 +631,8 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                 {
                   {
                     hoc: 'Nghe phát âm, đọc từ và ghi nhớ ví dụ.',
+                    nghe: 'Nghe ở hai tốc độ và chọn nghĩa tiếng Việt phù hợp.',
+                    doc: 'Đọc từ hoặc câu và chọn nghĩa trước khi xem phiên âm.',
                     noi: 'Nghe câu mẫu, ghi âm và tự đối chiếu.',
                     viet: 'Đọc nghĩa tiếng Việt và viết lại bằng ngôn ngữ đang học.',
                     thi: 'Làm đúng 6 câu để hoàn thành bài.',
@@ -711,7 +718,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
               {lessons.slice(stage * 6, stage * 6 + 6).map((l, k) => {
                 const j = stage * 6 + k;
                 const marks = (m: string) => l.cards.filter((c) => state.skills?.includes(m + '-' + c.id)).length;
-                const activity = marks('hoc') + marks('noi') + marks('viet') + (state.scores[j] || 0);
+                const activity = marks('hoc') + marks('nghe') + marks('noi') + marks('doc') + marks('viet') + (state.scores[j] || 0);
                 const doneHere =
                   skill && mode !== 'thi'
                     ? l.cards.every((c) => state.skills?.includes(mode + '-' + c.id))
@@ -731,7 +738,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                           ? state.scores[j] === undefined
                             ? 'Chưa kiểm tra'
                             : 'Điểm ' + state.scores[j] + '/6'
-                          : activity + '/24 hoạt động'}
+                          : activity + '/36 hoạt động'}
                     </small>
                     <strong>{l.title}</strong>
                     <span lang={mode === 'viet' ? 'vi' : lang}>
@@ -745,7 +752,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     </span>
                     <progress
                       value={skill && mode !== 'thi' ? marks(mode) : skill ? state.scores[j] || 0 : activity}
-                      max={skill ? 6 : 24}
+                      max={skill ? 6 : 36}
                     />
                     {doneHere && <CheckCircle2 className="wl-done" size={20} aria-label="Đã hoàn thành" />}
                   </Link>
@@ -795,7 +802,7 @@ const lessonIcons = [
   '1f3e6', '1f471', '1f3c3', '1f431', '1f38a', '1f381',
   '1f454', '2709', '1f4bb', '1f37d', '26a0', '1f31f',
 ];
-const skillNames: Record<string, string> = { hoc: 'Học từ', noi: 'Nói', viet: 'Viết' };
+const skillNames: Record<string, string> = { hoc: 'Từ vựng', nghe: 'Nghe', noi: 'Nói', doc: 'Đọc', viet: 'Viết' };
 const scriptHint: Record<Lang, string> = {
   ja: 'Chữ Nhật đi kèm phiên âm Romaji. Hãy nhìn chữ, nghe mẫu rồi đọc theo phiên âm.',
   en: 'Nghe mẫu ở tốc độ thường, sau đó bật “Nghe chậm” để bắt từng âm cuối.',
@@ -825,9 +832,9 @@ function LessonGuide({
   const practised = state.skills || [];
   const steps = [
     ['hoc', 'Học từ', 'Nghe, đọc và ghi nhớ 6 thẻ của bài.', BookOpen],
-    ['listening', 'Luyện nghe', 'Nghe từng câu và chọn nghĩa phù hợp.', Headphones],
+    ['nghe', 'Luyện nghe', 'Nghe từng câu và chọn nghĩa phù hợp.', Headphones],
     ['noi', 'Luyện nói', 'Nghe câu mẫu, ghi âm giọng của bạn và so sánh.', Mic],
-    ['reading', 'Luyện đọc', 'Đọc từ và câu rồi chọn nghĩa tiếng Việt.', BookOpen],
+    ['doc', 'Luyện đọc', 'Đọc từ và câu rồi chọn nghĩa tiếng Việt.', BookOpen],
     ['viet', 'Luyện viết', 'Nhìn nghĩa tiếng Việt và viết lại bằng ' + courses[lang][0].toLowerCase() + '.', PenLine],
     ['thi', 'Kiểm tra', 'Trả lời đúng 6/6 câu để hoàn thành bài.', Headphones],
   ] as const;
@@ -913,14 +920,12 @@ function LessonGuide({
         <h3>7. Các bước luyện tập</h3>
         <ol className="wl-steps">
           {steps.map(([m, t, d, I], k) => {
-            const exercise = m === 'reading' ? 'read' : m === 'listening' ? 'listen' : '';
-            const ok = exercise ? state.drills?.[i + '-' + m] === 100 :
-              m === 'thi'
+            const ok = m === 'thi'
                 ? state.scores[i] === 6
                 : lesson.cards.every((c) => practised.includes(m + '-' + c.id));
             return (
               <li key={m}>
-                <Link to={exercise ? back + '/ky-nang?unit=' + (i + 1) + '&exercise=' + exercise : link(i, m)}>
+                <Link to={link(i, m)}>
                   <I size={20} />
                   <div>
                     <b>
@@ -1061,10 +1066,10 @@ function Overview({
             <div className="hn-shortcuts">
               {(
                 [
-                  ['Nghe', 'ky-nang?unit=1&exercise=listen', '1f3a7'],
+                  ['Nghe', 'luyen-nghe', '1f3a7'],
                   ['Nói', 'luyen-noi', '1f399'],
                   ['Viết', 'luyen-viet', '270d'],
-                  ['Đọc', 'ky-nang?unit=1&exercise=read', '1f4d6'],
+                  ['Đọc', 'luyen-doc', '1f4d6'],
                   ['Bảng chữ', 'bang-chu', '1f524'],
                   ['Từ điển', 'tu-dien', '1f4d6'],
                 ] as const
@@ -1106,16 +1111,9 @@ function Overview({
           <section className="hn-panel">
             <h2>Hoạt động {name.toLowerCase()}</h2>
             <p>Số thẻ đã luyện và số bài đạt điểm tối đa</p>
-            {(['listen', 'read'] as const).map(kind => (
-              <Link className="hn-line" key={kind} to={href + '/ky-nang?unit=1&exercise=' + kind}>
-                <Pic id={kind === 'listen' ? '1f3a7' : '1f4d6'} size={23} />
-                {kind === 'listen' ? 'Luyện nghe' : 'Luyện đọc'}
-                <b>{lessons.filter((_, i) => state.drills?.[i + '-' + kind + 'ing'] === 100).length}/{lessons.length} bài</b>
-              </Link>
-            ))}
             {Object.entries(skillNames).map(([k, t]) => (
               <Link key={k} className="hn-line" to={href + '/' + routes[k]}>
-                <Pic id={{ hoc: '1f4da', noi: '1f399', viet: '270d' }[k]} size={23} />
+                <Pic id={{ hoc: '1f4da', nghe: '1f3a7', noi: '1f399', doc: '1f4d6', viet: '270d' }[k]} size={23} />
                 {t}
                 <b>
                   {practised.filter((x) => x.startsWith(k + '-')).length}/{all.length}
@@ -1166,6 +1164,39 @@ function Overview({
     </div>
   );
 }
+function Comprehension({ lang, card, cards, listening, pass }: {
+  lang: Lang; card: Card; cards: Card[]; listening: boolean; pass: () => void;
+}) {
+  const [choices] = useState(() => shuffle([card, ...shuffle(cards.filter(c => c.id !== card.id)).slice(0, 3)]));
+  const [answer, choose] = useState<number>();
+  const correct = answer === card.id;
+  return (
+    <>
+      <p>{listening ? 'Nghe và chọn nghĩa tiếng Việt.' : 'Đọc và chọn nghĩa tiếng Việt.'}</p>
+      {(!listening || correct) && <h3 lang={lang}>{card[lang]}</h3>}
+      {correct && roman(card, lang) && <em>{roman(card, lang)}</em>}
+      {(listening || correct) && (
+        <div className="wl-controls">
+          <AudioButton lang={lang} card={card} />
+          <AudioButton lang={lang} card={card} slow />
+        </div>
+      )}
+      <div className="wl-answers">
+        {choices.map(c => (
+          <button key={c.id} disabled={correct} className={answer !== c.id ? '' : correct ? 'good' : 'wrong'}
+            onClick={() => {
+              choose(c.id);
+              if (c.id === card.id) pass();
+            }}>
+            {c.vi}
+          </button>
+        ))}
+      </div>
+      <p role="status">{correct ? '✓ Chính xác! ' + card.vi : answer !== undefined ? 'Chưa đúng. Hãy thử lại.' : ''}</p>
+    </>
+  );
+}
+
 function Speaking({ pass }: { pass: () => void }) {
   const [done, set] = useState(false);
   return (
@@ -1894,9 +1925,9 @@ function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onSco
           <div className="wl-tiles">
             {(
               [
-                [Headphones, 'Luyện nghe', 'Nghe và chọn nghĩa đúng', url + '&exercise=listen'],
+                [Headphones, 'Luyện nghe', 'Nghe và chọn nghĩa đúng', base + '/luyen-nghe/' + unit],
                 [Mic, 'Luyện nói', 'Nghe mẫu và ghi âm', base + '/luyen-noi/' + unit],
-                [BookOpen, 'Luyện đọc', 'Đọc và chọn nghĩa đúng', url + '&exercise=read'],
+                [BookOpen, 'Luyện đọc', 'Đọc và chọn nghĩa đúng', base + '/luyen-doc/' + unit],
                 [PenLine, 'Luyện viết', 'Viết lại từ và câu', base + '/luyen-viet/' + unit],
               ] as const
             ).map(([Icon, title, desc, to]) => (

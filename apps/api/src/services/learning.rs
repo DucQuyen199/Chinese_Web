@@ -281,6 +281,27 @@ pub async fn statistics(db: &PgPool, user_id: &str) -> AppResult<Statistics> {
     })
 }
 
+/// One point per completed activity, independent of account-wide XP.
+pub async fn language_leaderboard(db: &PgPool, lang: &str) -> AppResult<Vec<LeaderboardEntry>> {
+    let rows: Vec<(String, i64, i64)> = sqlx::query_as(
+        r#"WITH totals AS (
+            SELECT u.id, u.name, count(*) AS points
+            FROM language_progress p JOIN "User" u ON u.id = p.user_id
+            CROSS JOIN LATERAL jsonb_each(p.state) AS item(k, v)
+            WHERE p.lang = $1 AND u.status = 'ACTIVE' AND v = 'true'::jsonb
+              AND (k ~ '^situ-[0-9]+-[0-3]-[0-3]$'
+                OR (p.lang = 'zh' AND k ~ '^([0-9]+-[0-4]-[0-9]+|scene-[0-6]-[0-3])$')
+                OR (p.lang <> 'zh' AND k ~ '^(hoc|nghe|noi|doc|viet)-[0-9]+$'))
+            GROUP BY u.id, u.name
+        )
+        SELECT name, points, rank() OVER (ORDER BY points DESC)
+        FROM totals ORDER BY points DESC, name, id LIMIT 20"#,
+    ).bind(lang).fetch_all(db).await?;
+    Ok(rows.into_iter().map(|(name, xp, rank)| LeaderboardEntry {
+        rank: rank as usize, name, xp, level: lang.to_owned(),
+    }).collect())
+}
+
 /// Top 20 active learners by number of XP events, ranked by total XP.
 pub async fn leaderboard(db: &PgPool) -> AppResult<Vec<LeaderboardEntry>> {
     let rows: Vec<(String, Option<String>, i64)> = sqlx::query_as(

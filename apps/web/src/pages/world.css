@@ -1292,3 +1292,36 @@
     display: none;
   }
 }
+
+.world .wl-card-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 480px;
+  margin: 16px auto;
+}
+.world main .wl-card-picker button {
+  min-width: 0;
+  padding: 8px 0;
+  gap: 2px;
+  justify-content: center;
+}
+.world main .wl-card-picker [aria-current] {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 750;
+}
+.world .wl-card-picker svg { color: #15835f; }
+@media (min-width: 901px) {
+  .world .wl-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .world main.wl-course section > nav.wl-practice-modes button {
+    min-width: 0;
+    justify-content: center;
+    padding: 9px 2px;
+    font-size: 13px;
+  }
+  .world main.wl-course section > nav.wl-practice-modes button svg { display: none; }
+}

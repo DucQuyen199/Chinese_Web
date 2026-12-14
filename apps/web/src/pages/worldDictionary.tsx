@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Search, Volume2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Search } from 'lucide-react';
 import { courses, type Lang } from '../worldProgress';
-import { claimAudio } from '../mandarin';
+import { Listen } from '../components/Listen';
 import lessons from '../world.json';
 import scripts from '../scripts.json';
 
@@ -20,7 +20,6 @@ const examples = {
   ja: ['学校', '猫', 'ありがとう'],
   ko: ['학교', '친구', '사랑'],
 };
-const locale = { en: 'en-US', ja: 'ja-JP', ko: 'ko-KR' };
 const cards = lessons.flatMap((l) => l.cards);
 function simplify(s: string) {
   return s
@@ -47,59 +46,6 @@ function Definition({ entry: e, lang }: { entry: Entry; lang: Lang }) {
   const [translation, set] = useState('');
   const [loading, wait] = useState(false);
   const [notice, notify] = useState('');
-  const stop = useRef<() => void>();
-  useEffect(() => () => stop.current?.(), []);
-  async function say() {
-    stop.current?.();
-    notify('');
-    const card = cards.find(
-      (c) => c[lang].toLowerCase().replace(/[.!?。！？]$/, '') === e.word.toLowerCase(),
-    );
-    if (card) {
-      const audio = new Audio('/voices/' + lang + '/' + card.id + '.mp3');
-      const release = claimAudio(() => audio.pause());
-      stop.current = () => {
-        audio.pause();
-        release();
-      };
-      audio.onended = release;
-      try {
-        await audio.play();
-        return;
-      } catch {
-        release();
-      }
-    }
-    if (!window.speechSynthesis) {
-      notify('Trình duyệt chưa hỗ trợ giọng đọc.');
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(e.word);
-    u.lang = locale[lang];
-    const voices = speechSynthesis.getVoices();
-    const voice = voices.find((v) => v.lang === u.lang) || voices.find((v) => v.lang.startsWith(lang));
-    if (voices.length && !voice) {
-      notify('Thiết bị chưa cài giọng ' + courses[lang][0].toLowerCase() + '.');
-      return;
-    }
-    if (voice) u.voice = voice;
-    const release = claimAudio(() => speechSynthesis.cancel());
-    let playing = true;
-    stop.current = () => {
-      if (playing) speechSynthesis.cancel();
-      release();
-    };
-    u.onend = () => {
-      playing = false;
-      release();
-    };
-    u.onerror = (err) => {
-      playing = false;
-      release();
-      if (!['canceled', 'interrupted'].includes(err.error)) notify('Không phát được giọng đọc.');
-    };
-    speechSynthesis.speak(u);
-  }
   async function translate() {
     wait(true);
     notify('');
@@ -122,9 +68,7 @@ function Definition({ entry: e, lang }: { entry: Entry; lang: Lang }) {
   }
   return (
     <article>
-      <button className="wl-sound" aria-label={'Nghe ' + e.word} onClick={say}>
-        <Volume2 size={17} />
-      </button>
+      <Listen lang={lang} text={e.word} compact />
       <h3 lang={lang}>{e.word}</h3>
       <em>{[e.reading, e.roman, e.pos].filter(Boolean).join(' · ')}</em>
       <p lang={e.source === 'jmdict' ? 'en' : 'vi'}>{e.meaning}</p>
@@ -238,12 +182,7 @@ export function DictionaryPage({
             <h3 lang={lang}>{c.word}</h3>
             <p>{c.vi}</p>
             <small>Trong bài học</small>
-            <audio
-              style={{ maxWidth: '100%' }}
-              controls
-              preload="none"
-              src={'/voices/' + lang + '/' + c.id + '.mp3'}
-            />
+            <Listen lang={lang} text={c.word} />
           </article>
         ))}
         {result?.items.map((e) => (

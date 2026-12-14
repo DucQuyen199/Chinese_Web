@@ -88,7 +88,7 @@ function hydrate(id: string, lang: Code, p: Patch) {
     if (k.startsWith('score-')) state.scores[Number(k.slice(6))] = Number(v);
     if (k.startsWith('save-') && v) state.saved.push(Number(k.slice(5)));
     if (k.startsWith('drill-')) state.drills![k.slice(6)] = Number(v);
-    if (/^(noi|viet|hoc)-/.test(k) && v) state.skills!.push(k);
+    if (/^(nghe|noi|doc|viet|hoc)-/.test(k) && v) state.skills!.push(k);
   }
   if (typeof p.last === 'string') {
     const [lesson, step, mode] = p.last.split(':');

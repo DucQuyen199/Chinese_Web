@@ -50,7 +50,14 @@ pub async fn statistics(State(state): State<AppState>, user: CurrentUser) -> App
     Ok(ApiResponse::ok(learning::statistics(&state.db, &user.id).await?))
 }
 
-pub async fn leaderboard(State(state): State<AppState>) -> AppResult<ApiResponse<Vec<LeaderboardEntry>>> {
+pub async fn leaderboard(State(state): State<AppState>, QueryParams(query): QueryParams) -> AppResult<ApiResponse<Vec<LeaderboardEntry>>> {
+    if let Some(lang) = query.get("lang") {
+        let code = lang.as_str().unwrap_or_default();
+        if !matches!(code, "zh" | "en" | "ja" | "ko") {
+            return Err(crate::http::error::AppError::bad_request("Ngôn ngữ không hợp lệ."));
+        }
+        return Ok(ApiResponse::ok(learning::language_leaderboard(&state.db, code).await?));
+    }
     Ok(ApiResponse::ok(learning::leaderboard(&state.db).await?))
 }
 

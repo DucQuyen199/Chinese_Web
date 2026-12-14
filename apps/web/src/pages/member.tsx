@@ -112,6 +112,7 @@ export function NotificationsPage() {
   );
 }
 export function NotebookPage() {
+  const [filter, setFilter] = useState('');
   const key = 'hanlearn-notes-' + useAuthStore((s) => s.user?.id);
   const [notes, setNotes] = useState<{ title: string; body: string; date: string }[]>(() => {
     try {
@@ -131,8 +132,8 @@ export function NotebookPage() {
     setStatus('');
   }
   return (
-    <div className="page-stack">
-      <PageHeader title="Sổ tay" description="Ghi chú riêng của tài khoản trên trình duyệt này." />
+    <div className="page-stack personal-notes">
+      <PageHeader eyebrow="CÁ NHÂN" title="Sổ tay" description="Ghi chú được lưu riêng cho tài khoản của bạn trên trình duyệt này." />
       <div className="hn-split">
         <form
           className="hn-panel"
@@ -172,10 +173,13 @@ export function NotebookPage() {
         </form>
         <section className="hn-panel">
           <h2>Đã lưu · {notes.length}</h2>
+          <input type="search" aria-label="Tìm ghi chú" placeholder="Tìm tiêu đề hoặc nội dung…" value={filter} onChange={e => setFilter(e.target.value)} />
           {!notes.length && <p>Ghi lại từ khó hoặc mẫu câu để xem lại ở đây.</p>}
-          {notes.map((n, i) => (
+          {notes.length > 0 && !notes.some(n => (n.title + ' ' + n.body).toLowerCase().includes(filter.trim().toLowerCase())) && <p>Không tìm thấy ghi chú phù hợp.</p>}
+          {notes.map((n, i) => (n.title + ' ' + n.body).toLowerCase().includes(filter.trim().toLowerCase()) && (
             <button
               className="hn-line"
+              aria-pressed={index === i}
               style={{ textAlign: 'left', width: '100%' }}
               key={i}
               onClick={() => edit(i)}
