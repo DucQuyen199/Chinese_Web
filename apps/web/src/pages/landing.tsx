@@ -35,7 +35,7 @@ export function LandingPage() {
       <main>
         <section className="study-welcome">
           <div>
-            <small>TIẾNG TRUNG • HSK 1–4</small>
+            <small>TIẾNG TRUNG • HSK 1–6</small>
             <h1>
               Học tiếng Trung
               <br />

@@ -7,6 +7,7 @@ import { AppShell, AuthGate } from './components/layout';
 import { lazy, Suspense } from 'react';
 import { LandingPage } from './pages/landing';
 
+import { InstallPrompt } from './components/install';
 import { NotFoundPage } from './components/states';
 import { useAuthStore } from './stores/auth.store';
 
@@ -158,6 +159,7 @@ export default function App() {
         <Suspense fallback={<p role="status">Đang tải…</p>}>
           <Bootstrap />
         </Suspense>
+        <InstallPrompt />
       </BrowserRouter>
     </QueryClientProvider>
   );

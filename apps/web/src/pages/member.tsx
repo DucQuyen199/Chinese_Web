@@ -222,7 +222,7 @@ export function SearchPage() {
     : [];
   return (
     <div className="page-stack">
-      <PageHeader title="Tìm kiếm" description="Tra từ và bài học HSK 1–4 theo chữ Hán, pinyin hoặc tiếng Việt." />
+      <PageHeader title="Tìm kiếm" description="Tra từ và bài học HSK 1–6 theo chữ Hán, pinyin hoặc tiếng Việt." />
       <section className="hn-panel">
         <label>
           Nhập từ khóa

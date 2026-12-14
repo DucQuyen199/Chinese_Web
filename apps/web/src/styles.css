@@ -565,3 +565,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
 .track-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .track-links a{font-size:14px;padding:10px 14px;background:var(--paper);border-radius:12px;border:1px solid var(--line);color:var(--ink);font-weight:600}
 .track-links a:hover{border-color:#b63826}
+.brand-logo { display: block; flex: none; object-fit: cover; background: none; }
+.hl-install { position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 440px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 10px 12px 14px; color: #172033; background: #fff; border: 1px solid #f1d4d2; border-radius: 18px; box-shadow: 0 14px 40px rgba(23, 32, 51, .2); font-family: 'DM Sans', system-ui, sans-serif; animation: hl-install-in .25s ease-out; }
+.hl-install img { flex: none; border-radius: 12px; }
+.hl-install div { flex: 1; min-width: 0; }
+.hl-install strong { display: block; font-size: 15px; line-height: 1.3; }
+.hl-install p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #5b6475; }
+.hl-install p svg { display: inline-block; vertical-align: -2px; }
+.hl-install button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.hl-install-go { order: 3; flex: 1 0 100%; padding: 0 14px; color: #fff; background: #e53935; white-space: nowrap; }
+.hl-install-x { flex: none; width: 36px; padding: 0; color: #5b6475; background: transparent; }
+@media (min-width: 821px) { .hl-install { left: auto; right: 24px; bottom: 24px; } }
+@keyframes hl-install-in { from { transform: translateY(16px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hl-install { animation: none; } }

@@ -399,7 +399,7 @@ export function Explore() {
     <>
       <SiteHeader />
       <main className="ex-page">
-        <small>HANLEARN · HSK 1–4</small>
+        <small>HANLEARN · HSK 1–6</small>
         <h1>{title}</h1>
         <p>{sub}</p>
         {isError ? (

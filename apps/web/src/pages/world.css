@@ -1222,3 +1222,73 @@
     font-size: 13px;
   }
 }
+/* Practice shortcuts: six items sit in two even rows instead of 5 + 1. */
+.wl-board .hn-shortcuts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 630px) {
+  /* Shorter course header so lessons start higher on the screen. */
+  .world main.wl-course {
+    padding-top: 16px;
+  }
+  .world .wl-course > header h1 {
+    margin: 8px 0 0;
+    font-size: 26px;
+  }
+  .wl-course > header .wl-progress {
+    margin: 8px 0 0;
+    min-width: 0;
+  }
+  .wl-course > header .wl-progress progress {
+    height: 8px;
+    margin-top: 6px;
+  }
+  .wl-course > header .wl-sync {
+    font-size: 12px;
+  }
+  /* Section tabs: a 3 × 2 grid of touch-sized buttons, no lone tab on its own row. */
+  .world main.wl-course > nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 14px 0;
+    padding-bottom: 12px;
+  }
+  .world main.wl-course > nav a {
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    gap: 5px;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #e1e7e3;
+    white-space: nowrap;
+  }
+  .world main.wl-course > nav a[aria-current] {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  /* Lesson skill switch: four equal buttons in one row. */
+  .world main.wl-course section > nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .world main.wl-course section > nav button {
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+  .wl-course .wl-flex {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+}
+@media (max-width: 360px) {
+  .world main.wl-course > nav a svg,
+  .world main.wl-course section > nav button svg {
+    display: none;
+  }
+}

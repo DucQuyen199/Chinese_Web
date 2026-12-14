@@ -1009,7 +1009,6 @@ body:has(.hn-drawer[open]) {
   }
 }
 @media (max-width: 360px) {
-  .hn-head .hn-row .brand-mark {display:none}
   .hn-head .hn-row .hn-actions summary {gap:3px}
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1019,3 +1018,21 @@ body:has(.hn-drawer[open]) {
 .dictionary-entry { padding:18px; background:var(--paper,#fff); border:1px solid var(--border,#dbe6e3); border-radius:18px; overflow-wrap:anywhere; }
 .ex-words .dictionary-entry strong { font-size:24px; }
 .dictionary-entry strong span { display:inline; margin-left:10px; font-size:18px; }
+/* Six level/topic filters: an even 3 × 2 grid on phones instead of 5 + 1 or 4 + 2. */
+@media (max-width: 600px) {
+  .ex-page .ex-filter:has(> :nth-child(6):last-child) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ex-page .ex-filter:has(> :nth-child(6):last-child) > * {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .hn-head .hn-row .brand-mark {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+}
