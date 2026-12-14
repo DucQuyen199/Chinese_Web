@@ -808,6 +808,97 @@ const scriptHint: Record<Lang, string> = {
   en: 'Nghe mẫu ở tốc độ thường, sau đó bật “Nghe chậm” để bắt từng âm cuối.',
   ko: 'Chữ Hangul đi kèm phiên âm Latin. Hãy đọc theo từng khối âm tiết.',
 };
+type Line = [text: string, roman: string, vi: string];
+/** Detailed lesson content: grammar points, a dialogue, a short reading and a culture note. */
+type Detail = {
+  g: [form: string, use: string, examples: Line[]][];
+  d: Line[];
+  r: [text: string, roman: string, vi: string, question: string, options: string[], answer: number];
+  c: string;
+};
+const detailFiles: Record<Lang, () => Promise<{ default: unknown }>> = {
+  ja: () => import('../lessonDetails/ja.json'),
+  en: () => import('../lessonDetails/en.json'),
+  ko: () => import('../lessonDetails/ko.json'),
+};
+const detailCache: Partial<Record<Lang, Detail[]>> = {};
+/** Loads one language's lesson details on demand, so the course page stays light. */
+function useLessonDetail(lang: Lang, i: number) {
+  const [, loaded] = useState(0);
+  useEffect(() => {
+    if (detailCache[lang]) return;
+    detailFiles[lang]()
+      .then((m) => {
+        detailCache[lang] = m.default as Detail[];
+        loaded((n) => n + 1);
+      })
+      .catch(() => { /* The guide still shows the core cards without details. */ });
+  }, [lang]);
+  return detailCache[lang]?.[i];
+}
+/** A spoken line for AudioButton, keyed so playback stops when the line changes. */
+const spoken = (id: number, text: string) => ({ id, ja: text, en: text, ko: text });
+function LineList({ lang, lines, base }: { lang: Lang; lines: Line[]; base: number }) {
+  return (
+    <ul className="wl-vocab wl-lines">
+      {lines.map(([text, roman, vi], k) => (
+        <li key={k}>
+          <div>
+            <strong lang={lang}>{text}</strong>
+            {roman && <em>{roman}</em>}
+            <p>{vi}</p>
+          </div>
+          <div className="wl-controls">
+            <AudioButton lang={lang} card={spoken(base + k, text)} />
+            <AudioButton lang={lang} card={spoken(base + k, text)} slow />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+function Reading({ lang, i, reading }: { lang: Lang; i: number; reading: Detail['r'] }) {
+  const [text, roman, vi, question, options, answer] = reading;
+  const [show, setShow] = useState<'' | 'roman' | 'vi'>('');
+  const [picked, pick] = useState<number>();
+  // A fixed order per lesson, so the right answer is not always in the same place.
+  const order = options.map((_, k) => (k + i) % options.length);
+  if (i % 2) order.reverse();
+  const correct = picked === answer;
+  return (
+    <div className="wl-reading">
+      <div className="wl-reading-text">
+        <p lang={lang}>{text}</p>
+        <div className="wl-controls">
+          <AudioButton lang={lang} card={spoken(-1 - i, text)} />
+          <AudioButton lang={lang} card={spoken(-1 - i, text)} slow />
+          {roman && (
+            <button type="button" aria-pressed={show === 'roman'} onClick={() => setShow(show === 'roman' ? '' : 'roman')}>
+              Phiên âm
+            </button>
+          )}
+          <button type="button" aria-pressed={show === 'vi'} onClick={() => setShow(show === 'vi' ? '' : 'vi')}>
+            Bản dịch
+          </button>
+        </div>
+        {show === 'roman' && <p className="wl-reading-aid">{roman}</p>}
+        {show === 'vi' && <p className="wl-reading-aid">{vi}</p>}
+      </div>
+      <p>
+        <b>Câu hỏi:</b> {question}
+      </p>
+      <div className="wl-answers">
+        {order.map((k) => (
+          <button key={k} type="button" disabled={correct} className={picked !== k ? '' : correct ? 'good' : 'wrong'}
+            onClick={() => pick(k)}>
+            {options[k]}
+          </button>
+        ))}
+      </div>
+      <p role="status">{correct ? '✓ Chính xác!' : picked !== undefined ? 'Chưa đúng. Đọc lại đoạn văn rồi thử lại nhé.' : ''}</p>
+    </div>
+  );
+}
 function LessonGuide({
   lang,
   i,
@@ -829,6 +920,9 @@ function LessonGuide({
   const words = lesson.cards.slice(0, 3);
   const sentences = lesson.cards.slice(3);
   const dialog = (dialogData.pairs[i] || []).map((id) => phrases[id]).filter(Boolean);
+  const detail = useLessonDetail(lang, i);
+  let section = 0;
+  const heading = (title: string) => <h3>{++section}. {title}</h3>;
   const practised = state.skills || [];
   const steps = [
     ['hoc', 'Học từ', 'Nghe, đọc và ghi nhớ 6 thẻ của bài.', BookOpen],
@@ -864,9 +958,9 @@ function LessonGuide({
         </small>
         <h2>{lesson.title}</h2>
         <p>
-          Sau bài này bạn sẽ hiểu và dùng được <b>3 từ, cụm từ</b> và <b>3 mẫu câu</b> về chủ đề “
-          {lesson.title.toLowerCase()}”, nghe và nói được một đoạn hội thoại ngắn. Thời gian học khoảng 10–15
-          phút.
+          Sau bài này bạn sẽ hiểu và dùng được <b>9 từ, cụm từ</b>, <b>3 mẫu câu</b> và <b>2 điểm ngữ pháp</b> về
+          chủ đề “{lesson.title.toLowerCase()}”, nghe hiểu một đoạn hội thoại, đọc hiểu một đoạn văn ngắn và biết
+          thêm về văn hóa giao tiếp. Thời gian học khoảng 20–30 phút.
         </p>
         <div className="wl-controls">
           <Link className="wl-primary" to={link(i, 'hoc')}>
@@ -877,28 +971,50 @@ function LessonGuide({
         </div>
       </header>
       <section>
-        <h3>1. Từ và cụm từ</h3>
+        {heading('Từ và cụm từ')}
         <p className="wl-hint">{scriptHint[lang]}</p>
         <ul className="wl-vocab">{words.map(row)}</ul>
       </section>
       <section>
-        <h3>2. Từ vựng mở rộng</h3>
+        {heading('Từ vựng mở rộng')}
         <p className="wl-hint">6 từ bổ sung cùng chủ đề để bạn nói được nhiều hơn.</p>
         <ul className="wl-vocab wl-vocab-grid">{(extraWords[i] || []).map(row)}</ul>
       </section>
       <section>
-        <h3>3. Mẫu câu</h3>
+        {heading('Mẫu câu')}
         <ul className="wl-vocab">{sentences.map(row)}</ul>
       </section>
       <section>
-        <h3>4. Ghi nhớ ngữ pháp</h3>
+        {heading('Ngữ pháp trọng tâm')}
         <aside>
           <b>Ghi nhớ</b> {lesson.tips[lang]}
         </aside>
+        {detail?.g.map(([form, use, examples], k) => (
+          <article key={form} className="wl-grammar">
+            <h4 lang={lang}>{form}</h4>
+            <p>{use}</p>
+            <LineList lang={lang} lines={examples} base={i * 1000 + k * 10} />
+          </article>
+        ))}
       </section>
-      {dialog.length === 2 && (
+      {detail ? (
         <section>
-          <h3>5. Hội thoại mẫu</h3>
+          {heading('Hội thoại')}
+          <p className="wl-hint">Nghe cả đoạn rồi đọc to từng vai A và B.</p>
+          <div className="wl-chat">
+            {detail.d.map(([text, roman, vi], k) => (
+              <article key={k}>
+                <b>{k % 2 ? 'B' : 'A'}</b> <AudioButton lang={lang} card={spoken(i * 1000 + 100 + k, text)} />
+                <h3 lang={lang}>{text}</h3>
+                {roman && <em>{roman}</em>}
+                <p>{vi}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : dialog.length === 2 && (
+        <section>
+          {heading('Hội thoại mẫu')}
           <div className="wl-chat">
             {dialog.map((c, k) => (
               <article key={c.id}>
@@ -911,13 +1027,26 @@ function LessonGuide({
           </div>
         </section>
       )}
+      {detail && (
+        <section>
+          {heading('Đọc hiểu')}
+          <p className="wl-hint">Đọc đoạn văn, bật phiên âm hoặc bản dịch khi cần, rồi trả lời câu hỏi.</p>
+          <Reading key={i} lang={lang} i={i} reading={detail.r} />
+        </section>
+      )}
+      {detail && (
+        <section>
+          {heading('Văn hóa và mẹo giao tiếp')}
+          <aside className="wl-culture">{detail.c}</aside>
+        </section>
+      )}
       <section id="bai-tap">
-        <h3>6. Bài tập</h3>
+        {heading('Bài tập')}
         <p className="wl-hint">Làm bài tập ngay trên trang để ghi nhớ từ và mẫu câu của bài.</p>
         <Drills key={i} lang={lang} i={i} best={state.drills || {}} onDrill={onDrill} />
       </section>
       <section>
-        <h3>7. Các bước luyện tập</h3>
+        {heading('Các bước luyện tập')}
         <ol className="wl-steps">
           {steps.map(([m, t, d, I], k) => {
             const ok = m === 'thi'

@@ -75,3 +75,30 @@ it('groups every stage into exactly one proficiency level per language', () => {
     for (const level of levels) expect(level.code && level.name && level.about).toBeTruthy();
   }
 });
+
+import ja from './lessonDetails/ja.json';
+import en from './lessonDetails/en.json';
+import ko from './lessonDetails/ko.json';
+it('gives every lesson grammar, a dialogue, a reading and a culture note', () => {
+  for (const [lang, details] of Object.entries({ ja, en, ko })) {
+    expect(details).toHaveLength(lessons.length);
+    for (const d of details) {
+      const lines = [...d.g.flatMap((g) => g[2]), ...d.d];
+      expect(d.g).toHaveLength(2);
+      for (const [form, use, examples] of d.g) expect(form && use && examples.length === 2).toBeTruthy();
+      expect(d.d).toHaveLength(6);
+      for (const [text, roman, vi] of lines) {
+        expect(text.trim() && vi.trim()).toBeTruthy();
+        // English needs no romanisation; Japanese and Korean always show it.
+        expect(Boolean(roman.trim())).toBe(lang !== 'en');
+      }
+      const [text, roman, vi, question, options, answer] = d.r;
+      expect(text && vi && question).toBeTruthy();
+      expect(Boolean(roman)).toBe(lang !== 'en');
+      expect(new Set(options).size).toBe(4);
+      expect(answer).toBeGreaterThanOrEqual(0);
+      expect(answer).toBeLessThan(4);
+      expect(d.c.length).toBeGreaterThan(40);
+    }
+  }
+});

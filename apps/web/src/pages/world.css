@@ -1325,3 +1325,63 @@
   }
   .world main.wl-course section > nav.wl-practice-modes button svg { display: none; }
 }
+
+/* Ngữ pháp, hội thoại, đọc hiểu và văn hóa trong trang bài học */
+.wl-grammar {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border: 1px solid #dce4de;
+  border-radius: 18px;
+  background: white;
+}
+.wl-guide .wl-grammar h4 {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 19px;
+}
+.wl-grammar > p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+.wl-lines li {
+  background: #f6f9f7;
+}
+.wl-lines strong {
+  font-size: 19px;
+}
+.wl-reading-text {
+  padding: 20px 22px;
+  border: 1px solid #dce4de;
+  border-radius: 18px;
+  background: white;
+}
+.wl-reading-text > p {
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 1.8;
+}
+.wl-reading-text .wl-controls {
+  flex-wrap: wrap;
+}
+.world main .wl-reading-text .wl-controls button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.wl-guide .wl-reading-text .wl-reading-aid {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed #c6d7d0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.wl-reading .wl-answers {
+  margin: 12px 0;
+}
+.wl-guide .wl-culture {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  .wl-reading .wl-answers {
+    grid-template-columns: 1fr;
+  }
+}
