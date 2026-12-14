@@ -310,6 +310,8 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
           0,
           lessons.findIndex((_, j) => state.scores[j] !== 6),
         );
+  const picked = Number(params.get('chang'));
+  const stage = Number.isInteger(picked) && picked >= 1 && picked <= stages.length ? picked - 1 : Math.floor(next / 6);
   const link = (j: number, mode = 'hoc', n = 0) =>
     href + '/' + (routes[mode] || 'hoc-tu') + '/' + (j + 1) + (n ? '?the=' + n : '');
   const skill = skills.find(([id]) => id === page);
@@ -388,7 +390,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
       ) : lesson && card ? (
         <section>
           <div className="wl-flex">
-            <Link className="wl-back" to={href + '/' + routes[mode]}>
+            <Link className="wl-back" to={href + '/' + routes[mode] + '?chang=' + (Math.floor(i / 6) + 1)}>
               <ArrowLeft size={16} /> Tất cả bài học
             </Link>
             <Link className="wl-back" to={href + '/bai-hoc/' + (i + 1)}>
@@ -535,52 +537,94 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
               <Art lang={lang} />
             </section>
           )}
-          {stages.map((title, section) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <div className="wl-list">
-                {lessons.slice(section * 6, section * 6 + 6).map((l, k) => {
-                  const j = section * 6 + k;
-                  return (
-                    <Link key={j} to={skill ? link(j, mode) : href + '/bai-hoc/' + (j + 1)}>
-                      <strong>{String(j + 1).padStart(2, '0')}</strong>
-                      <div>
-                        <b>{l.title}</b>
-                        {skill && (
-                          <p lang={mode === 'viet' ? 'vi' : lang}>
-                            {mode === 'hoc'
-                              ? l.cards[0][lang]
-                              : mode === 'noi'
-                                ? l.cards[3][lang]
-                                : mode === 'viet'
-                                  ? l.cards[3].vi
-                                  : 'Nghe · Đọc · Chọn nghĩa'}
-                          </p>
-                        )}
-                        <p>
-                          {skill && mode !== 'thi'
-                            ? l.cards.filter((c) => state.skills?.includes(mode + '-' + c.id)).length +
-                              '/6 thẻ'
-                            : state.scores[j] === undefined
-                              ? '6 thẻ học'
-                              : 'Điểm tốt nhất ' + state.scores[j] + '/6'}
-                        </p>
-                      </div>
-                      {(
-                        skill && mode !== 'thi'
-                          ? l.cards.every((c) => state.skills?.includes(mode + '-' + c.id))
-                          : state.scores[j] === 6
-                      ) ? (
-                        <CheckCircle2 size={20} />
-                      ) : (
-                        <ArrowRight size={17} />
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+          <section className="wl-stage">
+            <h2 id="wl-list">
+              Chặng {stage + 1} · {stages[stage]}
+              <small>
+                {lessons.slice(stage * 6, stage * 6 + 6).filter((_, k) => state.scores[stage * 6 + k] === 6).length}
+                /6 bài hoàn thành
+              </small>
+            </h2>
+            <div className="wl-stages" role="tablist" aria-label="Chọn chặng học">
+              {stages.map((title, s) => {
+                const finished = lessons.slice(s * 6, s * 6 + 6).every((_, k) => state.scores[s * 6 + k] === 6);
+                return (
+                  <Link
+                    key={title}
+                    role="tab"
+                    replace
+                    to={'?chang=' + (s + 1)}
+                    aria-selected={s === stage}
+                    aria-current={s === stage ? 'true' : undefined}
+                    title={title}
+                  >
+                    <b>Chặng {s + 1}</b>
+                    <span>{title}</span>
+                    {finished && <CheckCircle2 size={15} aria-label="Đã hoàn thành" />}
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="wl-units">
+              {lessons.slice(stage * 6, stage * 6 + 6).map((l, k) => {
+                const j = stage * 6 + k;
+                const marks = (m: string) => l.cards.filter((c) => state.skills?.includes(m + '-' + c.id)).length;
+                const activity = marks('hoc') + marks('noi') + marks('viet') + (state.scores[j] || 0);
+                const doneHere =
+                  skill && mode !== 'thi'
+                    ? l.cards.every((c) => state.skills?.includes(mode + '-' + c.id))
+                    : state.scores[j] === 6;
+                return (
+                  <Link
+                    key={j}
+                    className={doneHere ? 'is-done' : ''}
+                    to={skill ? link(j, mode) : href + '/bai-hoc/' + (j + 1)}
+                  >
+                    <Pic id={lessonIcons[j] || stageIcons[stage]} size={40} />
+                    <small>
+                      BÀI {j + 1} ·{' '}
+                      {skill && mode !== 'thi'
+                        ? marks(mode) + '/6 thẻ'
+                        : skill
+                          ? state.scores[j] === undefined
+                            ? 'Chưa kiểm tra'
+                            : 'Điểm ' + state.scores[j] + '/6'
+                          : activity + '/24 hoạt động'}
+                    </small>
+                    <strong>{l.title}</strong>
+                    <span lang={mode === 'viet' ? 'vi' : lang}>
+                      {mode === 'hoc'
+                        ? l.cards[0][lang]
+                        : mode === 'viet'
+                          ? l.cards[3].vi
+                          : mode === 'thi'
+                            ? 'Nghe · Đọc · Chọn nghĩa'
+                            : l.cards[3][lang]}
+                    </span>
+                    <progress
+                      value={skill && mode !== 'thi' ? marks(mode) : skill ? state.scores[j] || 0 : activity}
+                      max={skill ? 6 : 24}
+                    />
+                    {doneHere && <CheckCircle2 className="wl-done" size={20} aria-label="Đã hoàn thành" />}
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="wl-flex wl-pager">
+              {stage > 0 ? (
+                <Link replace to={'?chang=' + stage}>
+                  <ArrowLeft size={16} /> Chặng {stage}
+                </Link>
+              ) : (
+                <span />
+              )}
+              {stage < stages.length - 1 && (
+                <Link replace to={'?chang=' + (stage + 2)}>
+                  Chặng {stage + 2} <ArrowRight size={16} />
+                </Link>
+              )}
+            </div>
+          </section>
         </>
       )}
     </main>
@@ -597,6 +641,18 @@ const stages = [
   'Dịch vụ và giải trí',
   'Sự nghiệp và tương lai',
 ].slice(0, Math.ceil(lessons.length / 6));
+const stageIcons = ['1f44b', '2615', '1f4bc', '1f3e0', '2708', '1f4c5', '1f3c3', '1f393'];
+/** One picture per lesson, in lesson order (like the HSK lesson cards). */
+const lessonIcons = [
+  '1f44b', '1f91d', '1f3e1', '1f9d1-200d-1f91d-200d-1f9d1', '1f522', '23f0',
+  '2615', '1f35c', '1f6cd', '1f5fa', '1f68c', '1f3e8',
+  '1f326', '1f3b5', '1f3eb', '1f4bc', '1f3e5', '1f4c5',
+  '1f3e0', '1f9f9', '1f373', '1f6d2', '1f4e6', '1f4de',
+  '2708', '1f686', '1f3ef', '1f50d', '1f4c8', '1f333',
+  '1f305', '1f4c6', '1f341', '1f3a8', '1f9cd', '1f604',
+  '1f3e6', '1f471', '1f3c3', '1f431', '1f38a', '1f381',
+  '1f454', '2709', '1f4bb', '1f37d', '26a0', '1f31f',
+];
 const skillNames: Record<string, string> = { hoc: 'Học từ', noi: 'Nói', viet: 'Viết' };
 const scriptHint: Record<Lang, string> = {
   ja: 'Chữ Nhật đi kèm phiên âm Romaji. Hãy nhìn chữ, nghe mẫu rồi đọc theo phiên âm.',
@@ -647,7 +703,7 @@ function LessonGuide({
   );
   return (
     <article className="wl-guide">
-      <Link className="wl-back" to={back}>
+      <Link className="wl-back" to={back + '?chang=' + (Math.floor(i / 6) + 1)}>
         <ArrowLeft size={16} /> Tất cả bài học
       </Link>
       <header>
@@ -883,8 +939,8 @@ function Overview({
             {stages.map((title, s) => {
               const n = lessons.slice(s * 6, s * 6 + 6).filter((_, k) => state.scores[s * 6 + k] === 6).length;
               return (
-                <Link key={title} className="hn-line" to={link(s * 6)}>
-                  <Pic id={['1f44b', '2615', '1f4bc', '1f3e0', '2708', '1f4c5', '1f3c3', '1f393'][s]} />
+                <Link key={title} className="hn-line" to={href + '?chang=' + (s + 1)}>
+                  <Pic id={stageIcons[s]} />
                   <div>
                     <strong>
                       Chặng {s + 1} · {title}

@@ -231,7 +231,7 @@ function Course({
         <>
           <section className="hl-intro hl-cover-intro">
             <img alt="" width="800" height="400" src={'/course-media/level-' + level + '.webp'} />
-            <small>TIẾNG TRUNG • HSK 1–4</small>
+            <small>TIẾNG TRUNG • HSK 1–6</small>
             <h1>Chọn bài học</h1>
             {guest ? (
               <div className="hl-trial">
