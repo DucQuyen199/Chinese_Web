@@ -498,6 +498,7 @@
   --muted: #566c70;
   --soft: #f1f6f4;
   --accent: #b63826;
+  --wash: #fff0df;
   --border: #dfe8e4;
   position: fixed;
   inset: 0 0 0 auto;
@@ -522,6 +523,7 @@
   --muted: #a9bebe;
   --soft: #203a40;
   --accent: #ff9f86;
+  --wash: #3d2a26;
   --border: #2e4950;
 }
 .word-panel::backdrop { background: #0b202b60; }
@@ -537,6 +539,15 @@
 .word-heading h2 { font-size: 17px; font-weight: 750; }
 .word-heading h3 { font-size: 26px; font-weight: 750; min-width: 0; }
 .word-heading button { margin-left: auto; flex: none; }
+.word-inner .word-heading .word-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 9px;
+  color: var(--accent);
+  background: var(--wash);
+}
 .word-inner form { display: grid; gap: 10px; margin: 20px 0 12px; }
 .word-inner :is(input,select,button) {
   border: 1px solid var(--border);
@@ -563,12 +574,8 @@
     margin-inline-end: 16px;
     margin-inline-start: auto;
   }
-  .word-panel {
-    right: max(0px, (100% - var(--study-max, 100%)) / 2);
-    border-left: 0;
-  }
-  .word-inner { background: linear-gradient(var(--border), var(--border)) left 0 top 74px / 1px calc(100% - 74px) no-repeat; }
-  .word-inner > .word-heading { padding-inline-start: 8px; }
+  #root:has(.word-panel[open]) .hn-head .word-toggle { display: none; }
+  .word-panel { right: max(0px, (100% - var(--study-max, 100%)) / 2); }
 }
 @media (max-width: 1439px) {
   html:has(.word-panel[open]) { overflow: hidden; }

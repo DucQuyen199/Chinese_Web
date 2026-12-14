@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { PanelRight, Send, Sparkles, Trash2, X } from 'lucide-react';
+import { PanelRight, Send, Sparkles, Trash2 } from 'lucide-react';
 import { codes, courses } from '../worldProgress';
 import { request } from '../language';
 import { useMaterials, type Materials } from '../materials';
@@ -78,7 +78,8 @@ export function WordPanel({ initial }: { initial: Code }) {
         {started && <div className="word-inner">
           <div className="word-heading">
             <Sparkles size={19} /><h2 id="word-title">Trợ lý ngoại ngữ</h2>
-            <button type="button" aria-label="Đóng trợ lý" onClick={() => setOpen(false)}><X size={20} /></button>
+            <button type="button" className="word-close" aria-label="Đóng trợ lý" title="Đóng trợ lý"
+              aria-controls="word-panel" aria-expanded="true" onClick={() => setOpen(false)}><PanelRight size={19} /></button>
           </div>
           <div className="word-tabs">
             <button aria-pressed={tab === 'chat'} onClick={() => setTab('chat')}>Hỏi đáp</button>
