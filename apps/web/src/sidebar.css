@@ -607,3 +607,44 @@
   .hn-row:has(.word-toggle) .brand > span { display: none; }
   .hn-head .hn-row:has(.word-toggle) { gap: 3px; }
 }
+
+/* Account menu at the foot of the study sidebar and the mobile drawer. */
+.hn-head .account-menu {
+  flex: none;
+  margin: 0 12px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.hn-head .account-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+.account-menu summary::-webkit-details-marker { display: none; }
+.hn-head .account-menu :is(summary:hover, &[open] summary) { background: var(--soft); }
+.hn-head .account-menu summary span { flex: none; }
+.account-menu summary strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.account-menu summary > svg { flex: none; color: var(--muted); }
+.hn-head .account-menu .hn-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  width: auto;
+}
+@media (min-width: 1024px) {
+  .hn-head .study-sidebar[data-compact="true"] { overflow: visible; }
+  .hn-head .study-sidebar[data-compact="true"] .account-menu { margin-inline: 8px; }
+  .hn-head .study-sidebar[data-compact="true"] .account-menu :is(summary strong, summary > svg) { display: none; }
+  .hn-head .study-sidebar[data-compact="true"] .account-menu .hn-menu { right: auto; width: 225px; }
+}

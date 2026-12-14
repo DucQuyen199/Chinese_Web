@@ -19,6 +19,7 @@ import {
   Settings,
   Star,
   ChevronDown,
+  ChevronUp,
   NotebookPen,
   RotateCcw,
   Languages,
@@ -82,14 +83,67 @@ function GuestLanguages() {
   );
 }
 
+function AccountMenu() {
+  const { user, logout } = useAuthStore();
+  const navigate = useNavigate();
+  const { pathname, hash, search } = useLocation();
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (menu.current) menu.current.open = false;
+  }, [pathname, hash, search]);
+  useEffect(() => {
+    const close = (e: Event) => {
+      if (menu.current && !menu.current.contains(e.target as Node)) menu.current.open = false;
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, []);
+  if (!user) return null;
+  return (
+    <details
+      ref={menu}
+      className="account-menu"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') e.currentTarget.open = false;
+      }}
+    >
+      <summary aria-label="Menu cá nhân" title={user.name}>
+        <span>{user.name.trim().slice(0, 1).toUpperCase()}</span>
+        <strong>{user.name}</strong>
+        <ChevronUp size={16} aria-hidden="true" />
+      </summary>
+      <div className="hn-menu">
+        <strong>{user.name}</strong>
+        <Link to="/profile">Hồ sơ</Link>
+        <Link to="/settings">
+          <Settings size={16} />
+          Cài đặt
+        </Link>
+        {user.roles.includes('admin') && <Link to="/admin">Quản trị</Link>}
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await logout();
+            } finally {
+              navigate('/');
+            }
+          }}
+        >
+          <LogOut size={16} />
+          Đăng xuất
+        </button>
+      </div>
+    </details>
+  );
+}
+
 // Page components mount separate headers. Preserve the menu, not the page scroll.
 const sidebarState = { owner: '', top: 0, expanded: [] as string[] };
 
 export function SiteHeader() {
   const { pathname, hash, search } = useLocation();
-  const { user, logout } = useAuthStore();
-  const navigate = useNavigate();
-  const menu = useRef<HTMLDetailsElement>(null);
+  const { user } = useAuthStore();
   const current = pathname.startsWith('/lessons/') ? '/courses' : pathname;
   const situation = pathname.startsWith('/chuyen-de/') && codes.find(code => code === pathname.split('/')[2]);
   const base = situation ? courses[situation][2] : '/' + pathname.split('/')[1];
@@ -193,7 +247,6 @@ export function SiteHeader() {
   function openDrawer() {
     const panel = drawer.current;
     if (!panel || panel.open) return;
-    if (menu.current) menu.current.open = false;
     panel.showModal();
     setOpen(true);
     const list = panel.querySelector('nav');
@@ -210,17 +263,9 @@ export function SiteHeader() {
     return () => mobile.removeEventListener('change', resize);
   }, [user]);
   useEffect(() => {
-    if (menu.current) menu.current.open = false;
     drawer.current?.close();
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [pathname, hash, search]);
-  useEffect(() => {
-    const close = (e: Event) => {
-      if (menu.current && !menu.current.contains(e.target as Node)) menu.current.open = false;
-    };
-    document.addEventListener('click', close);
-    return () => document.removeEventListener('click', close);
-  }, []);
   return (
     <div className="hn-head">
       <div className="hn-row">
@@ -253,39 +298,6 @@ export function SiteHeader() {
           )}
           {user ? (
             <>
-              <details
-                ref={menu}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') e.currentTarget.open = false;
-                }}
-              >
-                <summary aria-label="Menu cá nhân">
-                  <span>{user.name.trim().slice(0, 1).toUpperCase()}</span>
-                  <ChevronDown size={14} />
-                </summary>
-                <div className="hn-menu">
-                  <strong>{user.name}</strong>
-
-                  <Link to="/profile">Hồ sơ</Link>
-                  <Link to="/settings">
-                    <Settings size={16} />
-                    Cài đặt
-                  </Link>
-                  {user.roles.includes('admin') && <Link to="/admin">Quản trị</Link>}
-                  <button
-                    onClick={async () => {
-                      try {
-                        await logout();
-                      } finally {
-                        navigate('/');
-                      }
-                    }}
-                  >
-                    <LogOut size={16} />
-                    Đăng xuất
-                  </button>
-                </div>
-              </details>
               <WordPanel key={user.id} initial={situation || school || 'zh'} />
             </>
           ) : (
@@ -310,6 +322,7 @@ export function SiteHeader() {
             </button>
           </div>
           {studyNavigation}
+          <AccountMenu />
         </aside>
       )}
       <dialog
@@ -331,7 +344,7 @@ export function SiteHeader() {
               <X size={22} />
             </button>
           </div>
-          {user ? studyNavigation : <GuestLanguages />}
+          {user ? <>{studyNavigation}<AccountMenu /></> : <GuestLanguages />}
         </div>
       </dialog>
     </div>
