@@ -33,7 +33,7 @@ import extraData from '../worldExtra.json';
 import scripts from '../scripts.json';
 import './world.css';
 
-import { courses, codes, read, key, type Lang, type State } from '../worldProgress';
+import { courses, codes, read, key, worldLevels, levelOfStage, levelLabel, type Lang, type State } from '../worldProgress';
 const all = lessons.flatMap((l) => l.cards);
 const extraWords: (typeof all)[] = extraData;
 /** Lesson cards plus the expanded vocabulary (ids 300+), for notebook and review. */
@@ -312,6 +312,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
         );
   const picked = Number(params.get('chang'));
   const stage = Number.isInteger(picked) && picked >= 1 && picked <= stages.length ? picked - 1 : Math.floor(next / 6);
+  const level = levelOfStage(lang, stage);
   const link = (j: number, mode = 'hoc', n = 0) =>
     href + '/' + (routes[mode] || 'hoc-tu') + '/' + (j + 1) + (n ? '?the=' + n : '');
   const skill = skills.find(([id]) => id === page);
@@ -538,8 +539,33 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             </section>
           )}
           <section className="wl-stage">
+            <div className="wl-levels" role="tablist" aria-label="Chọn trình độ">
+              {worldLevels[lang].map((lv, n) => {
+                const first = lv.stages[0] * 6,
+                  last = lv.stages[lv.stages.length - 1] * 6 + 6;
+                const passed = lessons.slice(first, last).filter((_, k) => state.scores[first + k] === 6).length;
+                const target = lv.stages.includes(Math.floor(next / 6)) ? Math.floor(next / 6) : lv.stages[0];
+                return (
+                  <Link
+                    key={lv.code}
+                    role="tab"
+                    replace
+                    to={'?chang=' + (target + 1)}
+                    aria-selected={n === level}
+                    aria-current={n === level ? 'true' : undefined}
+                  >
+                    <b>{levelLabel(lang, lv)}</b>
+                    <span>{lv.name}</span>
+                    <small>
+                      {passed}/{last - first} bài
+                    </small>
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="wl-level-about">{worldLevels[lang][level].about}</p>
             <h2 id="wl-list">
-              Chặng {stage + 1} · {stages[stage]}
+              {levelLabel(lang, worldLevels[lang][level])} · Chặng {stage + 1} · {stages[stage]}
               <small>
                 {lessons.slice(stage * 6, stage * 6 + 6).filter((_, k) => state.scores[stage * 6 + k] === 6).length}
                 /6 bài hoàn thành
@@ -547,6 +573,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             </h2>
             <div className="wl-stages" role="tablist" aria-label="Chọn chặng học">
               {stages.map((title, s) => {
+                if (!worldLevels[lang][level].stages.includes(s)) return null;
                 const finished = lessons.slice(s * 6, s * 6 + 6).every((_, k) => state.scores[s * 6 + k] === 6);
                 return (
                   <Link
@@ -708,7 +735,8 @@ function LessonGuide({
       </Link>
       <header>
         <small>
-          Bài {i + 1}/{lessons.length} · {stages[Math.floor(i / 6)]}
+          Bài {i + 1}/{lessons.length} · {levelLabel(lang, worldLevels[lang][levelOfStage(lang, Math.floor(i / 6))])} ·{' '}
+          {stages[Math.floor(i / 6)]}
         </small>
         <h2>{lesson.title}</h2>
         <p>
@@ -866,7 +894,8 @@ function Overview({
               Bài {next + 1} · {lessons[next].title}
             </h2>
             <p>
-              {name} · {stages[Math.floor(next / 6)]}
+              {name} · {levelLabel(lang, worldLevels[lang][levelOfStage(lang, Math.floor(next / 6))])} ·{' '}
+              {stages[Math.floor(next / 6)]}
             </p>
             <Link className="hn-cta" to={target}>
               {resume ? 'Tiếp tục học' : 'Vào bài học'} <ArrowRight size={17} />
@@ -931,7 +960,7 @@ function Overview({
           </section>
           <section className="hn-panel">
             <h2>
-              Lộ trình theo chặng{' '}
+              Lộ trình theo trình độ{' '}
               <Link to={href}>
                 Tất cả bài <ArrowRight size={16} />
               </Link>
@@ -946,7 +975,7 @@ function Overview({
                       Chặng {s + 1} · {title}
                     </strong>
                     <p>
-                      Bài {s * 6 + 1}–{s * 6 + 6}
+                      {levelLabel(lang, worldLevels[lang][levelOfStage(lang, s)])} · Bài {s * 6 + 1}–{s * 6 + 6}
                     </p>
                   </div>
                   <b>{n}/6</b>

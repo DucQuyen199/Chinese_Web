@@ -67,3 +67,11 @@ it('adds six voiced extra words to every lesson', () => {
     }
   });
 });
+
+import { worldLevels } from './worldProgress';
+it('groups every stage into exactly one proficiency level per language', () => {
+  for (const levels of Object.values(worldLevels)) {
+    expect(levels.flatMap((l) => l.stages)).toEqual(Array.from({ length: lessons.length / 6 }, (_, i) => i));
+    for (const level of levels) expect(level.code && level.name && level.about).toBeTruthy();
+  }
+});
