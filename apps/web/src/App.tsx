@@ -1,3 +1,4 @@
+import {useAccountProgress} from './accountProgress';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
@@ -49,6 +50,7 @@ const AdminUsersPage = lazy(async () => ({ default: (await import('./pages/admin
 const AdminVocabularyPage = lazy(async () => ({
   default: (await import('./pages/admin')).AdminVocabularyPage,
 }));
+const World = lazy(async () => ({default:(await import('./pages/world')).World}));
 const Explore = lazy(async () => ({ default: (await import('./pages/explore')).Explore }));
 const Academy = lazy(async () => ({ default: (await import('./pages/academy')).Academy }));
 
@@ -71,6 +73,8 @@ function Bootstrap() {
     void bootstrap();
     return () => window.removeEventListener('hanlearn:session-expired', expire);
   }, [bootstrap]);
+  const synced=useAccountProgress();
+  if(!synced)return <p role="status">Đang đồng bộ tiến độ…</p>;
   const legacy: Record<string, string> = {
     '#topics': '/chu-de',
     '#dialogues': '/hoi-thoai',
@@ -92,7 +96,11 @@ function Bootstrap() {
           </Suspense>
         }
       />
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<World />} />
+      <Route path="/tieng-trung" element={<LandingPage />} />
+      <Route path="/tieng-nhat/*" element={<World lang="ja" />} />
+      <Route path="/tieng-anh/*" element={<World lang="en" />} />
+      <Route path="/tieng-han/*" element={<World lang="ko" />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />

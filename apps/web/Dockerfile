@@ -8,7 +8,9 @@ COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts eslint.co
 COPY materials.mjs ./
 COPY src ./src
 COPY public ./public
-RUN npm test && npm run build
+# Build the published HSK 1-4 catalog from the working catalog inside the image.
+COPY release-course.mjs ./
+RUN node release-course.mjs && npm test && npm run build
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

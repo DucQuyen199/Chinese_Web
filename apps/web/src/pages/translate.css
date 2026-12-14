@@ -1,0 +1,132 @@
+.tr-box {
+  border: 1px solid #d6e4df;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  color: #173f3b;
+}
+.tr-direction,
+.tr-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.tr-direction {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  border-bottom: 1px solid #d6e4df;
+}
+.tr-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px 18px;
+  min-width: 0;
+}
+.tr-output {
+  background: #eff7f3;
+}
+.tr-panel textarea,
+.tr-value {
+  border: none;
+  resize: vertical;
+  min-height: 120px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1.5;
+  color: inherit;
+  width: 100%;
+  padding: 4px 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tr-panel textarea::placeholder {
+  font-size: 18px;
+  color: #758681;
+}
+.tr-panel .tr-pinyin {
+  margin: 8px 0 16px;
+  color: #9e4329;
+  overflow-wrap: anywhere;
+}
+.tr-actions,
+.tr-row,
+.tr-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #506c67;
+  flex-wrap: wrap;
+}
+.tr-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.tr-row,
+.tr-footer {
+  justify-content: space-between;
+  min-height: 42px;
+}
+.tr-actions > :last-child {
+  margin-left: auto;
+}
+.tr-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #d6e4df;
+}
+.tr-footer span {
+  flex: 1;
+}
+.tr-box button,
+.ex-page .tr-listen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.tr-footer .ex-cycle {
+  padding: 10px 28px;
+}
+.tr-box button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dictionary-entry .tr-listen {
+  float: right;
+  margin-left: 6px;
+}
+@media (max-width: 720px) {
+  .tr-panels {
+    grid-template-columns: 1fr;
+  }
+  .tr-panel {
+    padding: 8px 12px 12px;
+  }
+  .tr-panel textarea,
+  .tr-value {
+    min-height: 82px;
+    font-size: 19px;
+  }
+  .tr-footer {
+    padding: 12px;
+  }
+  .tr-actions button.tr-listen {
+    padding: 6px 8px;
+  }
+}
+
+.tr-panel textarea {
+  height: clamp(150px, 28vh, 320px);
+}
+.tr-value,
+.tr-panel .tr-pinyin {
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.tr-panel .tr-pinyin {
+  max-height: 150px;
+}

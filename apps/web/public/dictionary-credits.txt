@@ -1,0 +1,17 @@
+Từ điển Trung–Việt
+CVDICT của Phong Phan — https://github.com/ph0ngp/CVDICT
+Dựa trên CC-CEDICT — https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+CEDICT © 1997, 1998 Paul Andrew Denisowski
+Dữ liệu được chuyển sang JSON, chuẩn hóa phiên âm và lập chỉ mục tìm kiếm trong PostgreSQL.
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Từ điển Anh, Nhật và Hàn
+Dữ liệu đã được chuẩn hóa, bổ sung phiên âm và lập chỉ mục tìm kiếm.
+Wiktionary tiếng Việt và các cộng tác viên, qua Kaikki và Wiktextract
+https://kaikki.org/viwiktionary/rawdata.html
+JMdict của EDRDG, qua jmdict-simplified
+https://www.edrdg.org/ — https://github.com/scriptin/jmdict-simplified
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+KRDICT của Viện Quốc ngữ Quốc gia Hàn Quốc, bản JSON của Lyroxide
+https://krdict.korean.go.kr/vie/mainAction — https://github.com/Lyroxide/yomitan-ko-dic/releases
+CC BY-SA 2.0 KR — https://creativecommons.org/licenses/by-sa/2.0/kr/

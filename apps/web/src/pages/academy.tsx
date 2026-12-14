@@ -1,9 +1,10 @@
+import {queueProgress,useSyncStatus} from '../accountProgress';
 import { Examples } from '../components/examples';
 import { SiteHeader } from '../components/navigation';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Check, LockKeyhole, LibraryBig } from 'lucide-react';
-import { contexts, starts } from '../courseData';
+import { contexts, levels, starts } from '../courseData';
 import { Scene } from './scene';
 import { useMaterials, type Materials } from '../materials';
 import { useAuthStore } from '../stores/auth.store';
@@ -98,7 +99,7 @@ export function Academy() {
   const { user, isBootstrapping } = useAuthStore();
   const { pathname, search } = useLocation();
   const params = new URLSearchParams(search);
-  const level = [1, 2, 3, 4].find((l) => l === Number(params.get('level'))) || 1;
+  const level = levels.find((l) => l === Number(params.get('level'))) || 1;
   const lesson = Math.min(
     starts[level] - starts[level - 1],
     Math.max(0, parseInt(params.get('lesson') || '0') || 0),
@@ -147,6 +148,7 @@ function Course({
   level: number;
   lesson: number;
 }) {
+  const sync=useSyncStatus();
   const { deck, notes, units, titles } = materials;
   const [params, go] = useSearchParams();
   const start = starts[level - 1],
@@ -168,6 +170,7 @@ function Course({
     setResume(url);
     try {
       localStorage.setItem(storage + '-last', url);
+      queueProgress('zh',{last:url},storage);
     } catch {
       setError(true);
     }
@@ -199,6 +202,7 @@ function Course({
     setSaved(next);
     try {
       localStorage.setItem(storage, JSON.stringify(next));
+      queueProgress('zh',{[key]:true},storage);
     } catch {
       setError(true);
     }
@@ -221,6 +225,7 @@ function Course({
 
   return (
     <main className={lesson ? 'hl-school hl-session' : 'hl-school'}>
+      {!guest&&<small role="status">{sync}</small>}
       {error && <p role="alert">Không lưu được tiến độ. Kiểm tra bộ nhớ trình duyệt.</p>}
       {!lesson ? (
         <>
@@ -232,7 +237,7 @@ function Course({
               <div className="hl-trial">
                 <p>Học thử miễn phí 3 bài đầu HSK 1 với đủ 4 kỹ năng.</p>
                 <Link to={'/login?next=' + encodeURIComponent('/hoc' + (params.size ? '?' + params : ''))}>
-                  Đăng nhập để mở 120 bài <ArrowRight size={16} />
+                  Đăng nhập để mở 150 bài <ArrowRight size={16} />
                 </Link>
               </div>
             ) : (
@@ -244,7 +249,7 @@ function Course({
               </Link>
             )}
             <div className="hl-row">
-              {[1, 2, 3, 4].map((l) => (
+              {levels.map((l) => (
                 <button key={l} aria-pressed={l === level} onClick={() => jump(l)}>
                   HSK {l}
                 </button>
@@ -370,7 +375,7 @@ function Course({
             )}
             {context && skill !== 1 && <p>{context}</p>}
             {((skill !== 1 && skill !== 3) || passedNow) && <p>{w.v}</p>}
-            {(skill !== 3 || passedNow) && <Sound src={w.a} />}
+            {(skill !== 3 || passedNow) && <Sound text={w.z} src={w.a} />}
             {sentence && (skill === 0 || passedNow) && (
               <aside className="hl-note">
                 <strong>Ghi nhớ</strong>

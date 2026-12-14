@@ -1,0 +1,3074 @@
+[
+ {
+  "title": "Chào hỏi",
+  "tips": {
+   "ja": "Dùng は trong こんにちは và đọc là wa. Chào buổi sáng lịch sự bằng おはようございます.",
+   "en": "Dùng Hi với bạn bè và Hello khi muốn chào trung tính. How are you? thường mở đầu một cuộc trò chuyện.",
+   "ko": "Đuôi 요 giúp lời chào lịch sự. Khi gặp người lớn, hãy dùng 안녕하세요 thay vì 안녕."
+  },
+  "cards": [
+   {
+    "id": 0,
+    "vi": "Xin chào",
+    "ja": "こんにちは",
+    "jp": "Konnichiwa",
+    "en": "Hello.",
+    "ko": "안녕하세요",
+    "kr": "Annyeonghaseyo"
+   },
+   {
+    "id": 1,
+    "vi": "Cảm ơn",
+    "ja": "ありがとうございます",
+    "jp": "Arigatō gozaimasu",
+    "en": "Thank you.",
+    "ko": "감사합니다",
+    "kr": "Gamsahamnida"
+   },
+   {
+    "id": 2,
+    "vi": "Xin lỗi",
+    "ja": "すみません",
+    "jp": "Sumimasen",
+    "en": "I'm sorry.",
+    "ko": "죄송합니다",
+    "kr": "Joesonghamnida"
+   },
+   {
+    "id": 3,
+    "vi": "Chào buổi sáng.",
+    "ja": "おはようございます。",
+    "jp": "Ohayō gozaimasu.",
+    "en": "Good morning.",
+    "ko": "좋은 아침이에요.",
+    "kr": "Joeun achimieyo."
+   },
+   {
+    "id": 4,
+    "vi": "Bạn khỏe không?",
+    "ja": "お元気ですか。",
+    "jp": "Ogenki desu ka?",
+    "en": "How are you?",
+    "ko": "잘 지내세요?",
+    "kr": "Jal jinaeseyo?"
+   },
+   {
+    "id": 5,
+    "vi": "Tôi khỏe.",
+    "ja": "元気です。",
+    "jp": "Genki desu.",
+    "en": "I'm fine.",
+    "ko": "잘 지내요.",
+    "kr": "Jal jinaeyo."
+   }
+  ]
+ },
+ {
+  "title": "Làm quen",
+  "tips": {
+   "ja": "Nói tên rồi thêm です để tự giới thiệu. は đánh dấu chủ đề và đọc là wa.",
+   "en": "My name is… dùng để nói tên. I am có thể rút gọn thành I'm.",
+   "ko": "은 hoặc 는 đánh dấu chủ đề. Dùng 저는 khi tự giới thiệu một cách lịch sự."
+  },
+  "cards": [
+   {
+    "id": 6,
+    "vi": "Tên",
+    "ja": "名前",
+    "jp": "Namae",
+    "en": "Name",
+    "ko": "이름",
+    "kr": "Ireum"
+   },
+   {
+    "id": 7,
+    "vi": "Bạn bè",
+    "ja": "友達",
+    "jp": "Tomodachi",
+    "en": "Friend",
+    "ko": "친구",
+    "kr": "Chingu"
+   },
+   {
+    "id": 8,
+    "vi": "Học sinh",
+    "ja": "学生",
+    "jp": "Gakusei",
+    "en": "Student",
+    "ko": "학생",
+    "kr": "Haksaeng"
+   },
+   {
+    "id": 9,
+    "vi": "Bạn tên là gì?",
+    "ja": "お名前は何ですか。",
+    "jp": "Onamae wa nan desu ka?",
+    "en": "What's your name?",
+    "ko": "이름이 뭐예요?",
+    "kr": "Ireumi mwoyeyo?"
+   },
+   {
+    "id": 10,
+    "vi": "Tôi là Hana.",
+    "ja": "ハナです。",
+    "jp": "Hana desu.",
+    "en": "I'm Hana.",
+    "ko": "저는 하나예요.",
+    "kr": "Jeoneun Hanayeyo."
+   },
+   {
+    "id": 11,
+    "vi": "Rất vui được gặp bạn.",
+    "ja": "はじめまして。",
+    "jp": "Hajimemashite.",
+    "en": "Nice to meet you.",
+    "ko": "만나서 반가워요.",
+    "kr": "Mannaseo bangawoyo."
+   }
+  ]
+ },
+ {
+  "title": "Quê hương",
+  "tips": {
+   "ja": "から chỉ nơi xuất phát. Đặt tên địa điểm trước から来ました để nói mình đến từ đâu.",
+   "en": "Đặt from trước tên nước hoặc thành phố. Where mở đầu câu hỏi về địa điểm.",
+   "ko": "에서 chỉ nơi xuất phát trong cụm 에서 왔어요. Tên thành phố đứng ngay trước 에서."
+  },
+  "cards": [
+   {
+    "id": 12,
+    "vi": "Việt Nam",
+    "ja": "ベトナム",
+    "jp": "Betonamu",
+    "en": "Vietnam",
+    "ko": "베트남",
+    "kr": "Beteunam"
+   },
+   {
+    "id": 13,
+    "vi": "Thành phố",
+    "ja": "町",
+    "jp": "Machi",
+    "en": "City",
+    "ko": "도시",
+    "kr": "Dosi"
+   },
+   {
+    "id": 14,
+    "vi": "Quê hương",
+    "ja": "故郷",
+    "jp": "Furusato",
+    "en": "Hometown",
+    "ko": "고향",
+    "kr": "Gohyang"
+   },
+   {
+    "id": 15,
+    "vi": "Bạn đến từ đâu?",
+    "ja": "どこから来ましたか。",
+    "jp": "Doko kara kimashita ka?",
+    "en": "Where are you from?",
+    "ko": "어디에서 왔어요?",
+    "kr": "Eodieseo wasseoyo?"
+   },
+   {
+    "id": 16,
+    "vi": "Tôi đến từ Việt Nam.",
+    "ja": "ベトナムから来ました。",
+    "jp": "Betonamu kara kimashita.",
+    "en": "I'm from Vietnam.",
+    "ko": "베트남에서 왔어요.",
+    "kr": "Beteunameseo wasseoyo."
+   },
+   {
+    "id": 17,
+    "vi": "Quê tôi là Hà Nội.",
+    "ja": "故郷はハノイです。",
+    "jp": "Furusato wa Hanoi desu.",
+    "en": "My hometown is Hanoi.",
+    "ko": "고향은 하노이예요.",
+    "kr": "Gohyangeun Hanoiyeyo."
+   }
+  ]
+ },
+ {
+  "title": "Gia đình",
+  "tips": {
+   "ja": "の nối hai danh từ để chỉ quan hệ. Khi nói về cha mẹ mình với người khác, dùng 父 và 母.",
+   "en": "Dùng my trước danh từ chỉ người thân. Với he hoặc she, dùng is thay cho am.",
+   "ko": "Khi giới thiệu người thân với sự kính trọng, thêm 세요 vào danh từ kết thúc bằng nguyên âm."
+  },
+  "cards": [
+   {
+    "id": 18,
+    "vi": "Gia đình",
+    "ja": "家族",
+    "jp": "Kazoku",
+    "en": "Family",
+    "ko": "가족",
+    "kr": "Gajok"
+   },
+   {
+    "id": 19,
+    "vi": "Mẹ",
+    "ja": "母",
+    "jp": "Haha",
+    "en": "Mother",
+    "ko": "어머니",
+    "kr": "Eomeoni"
+   },
+   {
+    "id": 20,
+    "vi": "Bố",
+    "ja": "父",
+    "jp": "Chichi",
+    "en": "Father",
+    "ko": "아버지",
+    "kr": "Abeoji"
+   },
+   {
+    "id": 21,
+    "vi": "Đây là mẹ tôi.",
+    "ja": "こちらは私の母です。",
+    "jp": "Kochira wa watashi no haha desu.",
+    "en": "This is my mother.",
+    "ko": "이분은 제 어머니세요.",
+    "kr": "Ibuneun je eomeoniseyo."
+   },
+   {
+    "id": 22,
+    "vi": "Bố tôi là giáo viên.",
+    "ja": "父は先生です。",
+    "jp": "Chichi wa sensei desu.",
+    "en": "My father is a teacher.",
+    "ko": "아버지는 선생님이세요.",
+    "kr": "Abeojineun seonsaengnimiseyo."
+   },
+   {
+    "id": 23,
+    "vi": "Gia đình tôi có bốn người.",
+    "ja": "家族は四人です。",
+    "jp": "Kazoku wa yonin desu.",
+    "en": "There are four people in my family.",
+    "ko": "우리 가족은 네 명이에요.",
+    "kr": "Uri gajogeun ne myeongieyo."
+   }
+  ]
+ },
+ {
+  "title": "Số lượng",
+  "tips": {
+   "ja": "Khi đếm đồ vật thông thường, có thể dùng ひとつ、ふたつ、みっつ. Đếm người dùng 人 với cách đọc riêng.",
+   "en": "How many đi với danh từ đếm được số nhiều. Thêm s vào apple khi có nhiều hơn một quả.",
+   "ko": "Trước từ chỉ đơn vị 개, 하나 thành 한, 둘 thành 두 và 셋 thành 세."
+  },
+  "cards": [
+   {
+    "id": 24,
+    "vi": "Một",
+    "ja": "一",
+    "jp": "Ichi",
+    "en": "One",
+    "ko": "하나",
+    "kr": "Hana"
+   },
+   {
+    "id": 25,
+    "vi": "Hai",
+    "ja": "二",
+    "jp": "Ni",
+    "en": "Two",
+    "ko": "둘",
+    "kr": "Dul"
+   },
+   {
+    "id": 26,
+    "vi": "Ba",
+    "ja": "三",
+    "jp": "San",
+    "en": "Three",
+    "ko": "셋",
+    "kr": "Set"
+   },
+   {
+    "id": 27,
+    "vi": "Có bao nhiêu quả táo?",
+    "ja": "りんごはいくつありますか。",
+    "jp": "Ringo wa ikutsu arimasu ka?",
+    "en": "How many apples are there?",
+    "ko": "사과가 몇 개 있어요?",
+    "kr": "Sagwaga myeot gae isseoyo?"
+   },
+   {
+    "id": 28,
+    "vi": "Có hai quả táo.",
+    "ja": "りんごは二つあります。",
+    "jp": "Ringo wa futatsu arimasu.",
+    "en": "There are two apples.",
+    "ko": "사과가 두 개 있어요.",
+    "kr": "Sagwaga du gae isseoyo."
+   },
+   {
+    "id": 29,
+    "vi": "Cho tôi ba quả táo.",
+    "ja": "りんごを三つください。",
+    "jp": "Ringo o mittsu kudasai.",
+    "en": "Three apples, please.",
+    "ko": "사과 세 개 주세요.",
+    "kr": "Sagwa se gae juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Xem giờ",
+  "tips": {
+   "ja": "Đặt số trước 時 để nói giờ. 半 đặt sau giờ để chỉ thêm nửa tiếng.",
+   "en": "Dùng at trước giờ cụ thể. Half past three là ba giờ rưỡi.",
+   "ko": "Dùng số thuần Hàn trước 시 và số Hán Hàn trước 분. 에 chỉ thời điểm diễn ra hành động."
+  },
+  "cards": [
+   {
+    "id": 30,
+    "vi": "Bây giờ",
+    "ja": "今",
+    "jp": "Ima",
+    "en": "Now",
+    "ko": "지금",
+    "kr": "Jigeum"
+   },
+   {
+    "id": 31,
+    "vi": "Buổi sáng",
+    "ja": "朝",
+    "jp": "Asa",
+    "en": "Morning",
+    "ko": "아침",
+    "kr": "Achim"
+   },
+   {
+    "id": 32,
+    "vi": "Buổi tối",
+    "ja": "晩",
+    "jp": "Ban",
+    "en": "Evening",
+    "ko": "저녁",
+    "kr": "Jeonyeok"
+   },
+   {
+    "id": 33,
+    "vi": "Bây giờ là mấy giờ?",
+    "ja": "今何時ですか。",
+    "jp": "Ima nanji desu ka?",
+    "en": "What time is it now?",
+    "ko": "지금 몇 시예요?",
+    "kr": "Jigeum myeot siyeyo?"
+   },
+   {
+    "id": 34,
+    "vi": "Ba giờ rưỡi.",
+    "ja": "三時半です。",
+    "jp": "Sanji han desu.",
+    "en": "It's half past three.",
+    "ko": "세 시 반이에요.",
+    "kr": "Se si banieyo."
+   },
+   {
+    "id": 35,
+    "vi": "Tôi thức dậy lúc bảy giờ.",
+    "ja": "七時に起きます。",
+    "jp": "Shichiji ni okimasu.",
+    "en": "I get up at seven.",
+    "ko": "일곱 시에 일어나요.",
+    "kr": "Ilgop sie ireonayo."
+   }
+  ]
+ },
+ {
+  "title": "Ở quán cà phê",
+  "tips": {
+   "ja": "を đánh dấu đối tượng của hành động và đọc là o. Dùng ください sau món cần gọi.",
+   "en": "I'd like là cách gọi món lịch sự. A cup of dùng với trà hoặc cà phê.",
+   "ko": "잔 là đơn vị đếm cốc. Đặt tên đồ uống trước 한 잔 주세요 để gọi một cốc."
+  },
+  "cards": [
+   {
+    "id": 36,
+    "vi": "Nước",
+    "ja": "水",
+    "jp": "Mizu",
+    "en": "Water",
+    "ko": "물",
+    "kr": "Mul"
+   },
+   {
+    "id": 37,
+    "vi": "Trà",
+    "ja": "お茶",
+    "jp": "Ocha",
+    "en": "Tea",
+    "ko": "차",
+    "kr": "Cha"
+   },
+   {
+    "id": 38,
+    "vi": "Cà phê",
+    "ja": "コーヒー",
+    "jp": "Kōhī",
+    "en": "Coffee",
+    "ko": "커피",
+    "kr": "Keopi"
+   },
+   {
+    "id": 39,
+    "vi": "Bạn muốn uống gì?",
+    "ja": "何を飲みたいですか。",
+    "jp": "Nani o nomitai desu ka?",
+    "en": "What would you like to drink?",
+    "ko": "뭘 마시고 싶어요?",
+    "kr": "Mwol masigo sipeoyo?"
+   },
+   {
+    "id": 40,
+    "vi": "Cho tôi một tách trà.",
+    "ja": "お茶を一杯ください。",
+    "jp": "Ocha o ippai kudasai.",
+    "en": "A cup of tea, please.",
+    "ko": "차 한 잔 주세요.",
+    "kr": "Cha han jan juseyo."
+   },
+   {
+    "id": 41,
+    "vi": "Tôi muốn một ít nước.",
+    "ja": "水が少し欲しいです。",
+    "jp": "Mizu ga sukoshi hoshii desu.",
+    "en": "I'd like some water.",
+    "ko": "물을 조금 마시고 싶어요.",
+    "kr": "Mureul jogeum masigo sipeoyo."
+   }
+  ]
+ },
+ {
+  "title": "Gọi món",
+  "tips": {
+   "ja": "おいしい là tính từ đuôi い. Thêm です khi nói lịch sự. Để hỏi, thêm か vào cuối câu.",
+   "en": "Is this…? giúp hỏi về món trước mặt. Đặt very trước tính từ để nhấn mạnh.",
+   "ko": "이 đứng trước danh từ để chỉ thứ ở gần người nói. 맛있어요 có thể đứng một mình để khen ngon."
+  },
+  "cards": [
+   {
+    "id": 42,
+    "vi": "Cơm",
+    "ja": "ご飯",
+    "jp": "Gohan",
+    "en": "Rice",
+    "ko": "밥",
+    "kr": "Bap"
+   },
+   {
+    "id": 43,
+    "vi": "Thịt",
+    "ja": "肉",
+    "jp": "Niku",
+    "en": "Meat",
+    "ko": "고기",
+    "kr": "Gogi"
+   },
+   {
+    "id": 44,
+    "vi": "Rau",
+    "ja": "野菜",
+    "jp": "Yasai",
+    "en": "Vegetables",
+    "ko": "채소",
+    "kr": "Chaeso"
+   },
+   {
+    "id": 45,
+    "vi": "Cho tôi xem thực đơn.",
+    "ja": "メニューを見せてください。",
+    "jp": "Menyū o misete kudasai.",
+    "en": "Can I see the menu, please?",
+    "ko": "메뉴를 보여 주세요.",
+    "kr": "Menyureul boyeo juseyo."
+   },
+   {
+    "id": 46,
+    "vi": "Món này cay không?",
+    "ja": "この料理は辛いですか。",
+    "jp": "Kono ryōri wa karai desu ka?",
+    "en": "Is this dish spicy?",
+    "ko": "이 음식은 매워요?",
+    "kr": "I eumsigeun maewoyo?"
+   },
+   {
+    "id": 47,
+    "vi": "Ngon lắm!",
+    "ja": "とてもおいしいです。",
+    "jp": "Totemo oishii desu.",
+    "en": "It's delicious!",
+    "ko": "정말 맛있어요!",
+    "kr": "Jeongmal masisseoyo!"
+   }
+  ]
+ },
+ {
+  "title": "Mua sắm",
+  "tips": {
+   "ja": "これ chỉ vật gần mình, それ gần người nghe và あれ ở xa cả hai. いくら dùng khi hỏi giá.",
+   "en": "How much is…? hỏi giá một món. Thay this bằng these khi hỏi nhiều món và đổi is thành are.",
+   "ko": "이거 là dạng nói gọn của 이것. 얼마예요 dùng khi hỏi giá."
+  },
+  "cards": [
+   {
+    "id": 48,
+    "vi": "Tiền",
+    "ja": "お金",
+    "jp": "Okane",
+    "en": "Money",
+    "ko": "돈",
+    "kr": "Don"
+   },
+   {
+    "id": 49,
+    "vi": "Cửa hàng",
+    "ja": "店",
+    "jp": "Mise",
+    "en": "Shop",
+    "ko": "가게",
+    "kr": "Gage"
+   },
+   {
+    "id": 50,
+    "vi": "Túi xách",
+    "ja": "かばん",
+    "jp": "Kaban",
+    "en": "Bag",
+    "ko": "가방",
+    "kr": "Gabang"
+   },
+   {
+    "id": 51,
+    "vi": "Cái này bao nhiêu tiền?",
+    "ja": "これはいくらですか。",
+    "jp": "Kore wa ikura desu ka?",
+    "en": "How much is this?",
+    "ko": "이거 얼마예요?",
+    "kr": "Igeo eolmayeyo?"
+   },
+   {
+    "id": 52,
+    "vi": "Hơi đắt.",
+    "ja": "ちょっと高いです。",
+    "jp": "Chotto takai desu.",
+    "en": "It's a little expensive.",
+    "ko": "조금 비싸요.",
+    "kr": "Jogeum bissayo."
+   },
+   {
+    "id": 53,
+    "vi": "Tôi lấy cái này.",
+    "ja": "これにします。",
+    "jp": "Kore ni shimasu.",
+    "en": "I'll take this one.",
+    "ko": "이걸로 할게요.",
+    "kr": "Igeollo halgeyo."
+   }
+  ]
+ },
+ {
+  "title": "Hỏi đường",
+  "tips": {
+   "ja": "Nơi cần tìm đứng trước はどこですか. Dùng に sau hướng rẽ, như 右に曲がります.",
+   "en": "Dùng turn với left hoặc right. Go straight có nghĩa là đi thẳng.",
+   "ko": "으로 chỉ hướng di chuyển sau phụ âm, còn 로 đứng sau nguyên âm hoặc ㄹ."
+  },
+  "cards": [
+   {
+    "id": 54,
+    "vi": "Bên trái",
+    "ja": "左",
+    "jp": "Hidari",
+    "en": "Left",
+    "ko": "왼쪽",
+    "kr": "Oenjjok"
+   },
+   {
+    "id": 55,
+    "vi": "Bên phải",
+    "ja": "右",
+    "jp": "Migi",
+    "en": "Right",
+    "ko": "오른쪽",
+    "kr": "Oreunjjok"
+   },
+   {
+    "id": 56,
+    "vi": "Nhà ga",
+    "ja": "駅",
+    "jp": "Eki",
+    "en": "Station",
+    "ko": "역",
+    "kr": "Yeok"
+   },
+   {
+    "id": 57,
+    "vi": "Nhà ga ở đâu?",
+    "ja": "駅はどこですか。",
+    "jp": "Eki wa doko desu ka?",
+    "en": "Where is the station?",
+    "ko": "역이 어디예요?",
+    "kr": "Yeogi eodiyeyo?"
+   },
+   {
+    "id": 58,
+    "vi": "Hãy đi thẳng.",
+    "ja": "まっすぐ行ってください。",
+    "jp": "Massugu itte kudasai.",
+    "en": "Go straight ahead.",
+    "ko": "쭉 가세요.",
+    "kr": "Jjuk gaseyo."
+   },
+   {
+    "id": 59,
+    "vi": "Hãy rẽ phải ở đây.",
+    "ja": "ここを右に曲がってください。",
+    "jp": "Koko o migi ni magatte kudasai.",
+    "en": "Turn right here.",
+    "ko": "여기서 오른쪽으로 도세요.",
+    "kr": "Yeogiseo oreunjjogeuro doseyo."
+   }
+  ]
+ },
+ {
+  "title": "Đi lại",
+  "tips": {
+   "ja": "で chỉ phương tiện đi lại. に hoặc へ đứng sau điểm đến. Trợ từ へ đọc là e.",
+   "en": "By bus chỉ phương tiện. Trong take the bus, bus cần có mạo từ the.",
+   "ko": "을 hoặc 를 đứng trước 타요 để nói bạn lên phương tiện gì. 에서 cho biết nơi xuống xe."
+  },
+  "cards": [
+   {
+    "id": 60,
+    "vi": "Xe buýt",
+    "ja": "バス",
+    "jp": "Basu",
+    "en": "Bus",
+    "ko": "버스",
+    "kr": "Beoseu"
+   },
+   {
+    "id": 61,
+    "vi": "Tàu điện ngầm",
+    "ja": "地下鉄",
+    "jp": "Chikatetsu",
+    "en": "Subway",
+    "ko": "지하철",
+    "kr": "Jihacheol"
+   },
+   {
+    "id": 62,
+    "vi": "Sân bay",
+    "ja": "空港",
+    "jp": "Kūkō",
+    "en": "Airport",
+    "ko": "공항",
+    "kr": "Gonghang"
+   },
+   {
+    "id": 63,
+    "vi": "Tôi đi bằng xe buýt.",
+    "ja": "バスで行きます。",
+    "jp": "Basu de ikimasu.",
+    "en": "I go by bus.",
+    "ko": "버스로 가요.",
+    "kr": "Beoseuro gayo."
+   },
+   {
+    "id": 64,
+    "vi": "Xe buýt này có đi đến sân bay không?",
+    "ja": "このバスは空港に行きますか。",
+    "jp": "Kono basu wa kūkō ni ikimasu ka?",
+    "en": "Does this bus go to the airport?",
+    "ko": "이 버스는 공항에 가요?",
+    "kr": "I beoseuneun gonghange gayo?"
+   },
+   {
+    "id": 65,
+    "vi": "Tôi xuống ở trạm tiếp theo.",
+    "ja": "次の停留所で降ります。",
+    "jp": "Tsugi no teiryūjo de orimasu.",
+    "en": "I get off at the next stop.",
+    "ko": "다음 정류장에서 내려요.",
+    "kr": "Daeum jeongnyujangeseo naeryeoyo."
+   }
+  ]
+ },
+ {
+  "title": "Ở khách sạn",
+  "tips": {
+   "ja": "あります dùng khi hỏi về sự tồn tại của đồ vật hoặc phòng trống. は trong 部屋は nêu chủ đề.",
+   "en": "Do you have…? dùng để hỏi dịch vụ. For one night chỉ thời gian lưu trú.",
+   "ko": "있어요 có nghĩa là có hoặc đang ở. Đổi ngữ điệu cuối câu để hỏi phòng trống."
+  },
+  "cards": [
+   {
+    "id": 66,
+    "vi": "Khách sạn",
+    "ja": "ホテル",
+    "jp": "Hoteru",
+    "en": "Hotel",
+    "ko": "호텔",
+    "kr": "Hotel"
+   },
+   {
+    "id": 67,
+    "vi": "Phòng",
+    "ja": "部屋",
+    "jp": "Heya",
+    "en": "Room",
+    "ko": "방",
+    "kr": "Bang"
+   },
+   {
+    "id": 68,
+    "vi": "Chìa khóa",
+    "ja": "鍵",
+    "jp": "Kagi",
+    "en": "Key",
+    "ko": "열쇠",
+    "kr": "Yeolsoe"
+   },
+   {
+    "id": 69,
+    "vi": "Tôi đã đặt phòng.",
+    "ja": "部屋を予約しました。",
+    "jp": "Heya o yoyaku shimashita.",
+    "en": "I booked a room.",
+    "ko": "방을 예약했어요.",
+    "kr": "Bangeul yeyakaesseoyo."
+   },
+   {
+    "id": 70,
+    "vi": "Còn phòng trống không?",
+    "ja": "空いている部屋はありますか。",
+    "jp": "Aite iru heya wa arimasu ka?",
+    "en": "Do you have a room available?",
+    "ko": "빈방이 있어요?",
+    "kr": "Binbangi isseoyo?"
+   },
+   {
+    "id": 71,
+    "vi": "Tôi muốn ở một đêm.",
+    "ja": "一泊したいです。",
+    "jp": "Ippaku shitai desu.",
+    "en": "I'd like to stay for one night.",
+    "ko": "하룻밤 묵고 싶어요.",
+    "kr": "Harutbam mukgo sipeoyo."
+   }
+  ]
+ },
+ {
+  "title": "Thời tiết",
+  "tips": {
+   "ja": "Trợ từ ね ở cuối câu gợi sự đồng tình. Dùng 寒い khi nói thời tiết lạnh, 冷たい khi chạm đồ lạnh.",
+   "en": "Dùng it làm chủ ngữ khi nói về thời tiết. It's viết tắt của it is.",
+   "ko": "Tính từ có thể đứng cuối câu. 춥다 đổi thành 추워요 và 덥다 thành 더워요."
+  },
+  "cards": [
+   {
+    "id": 72,
+    "vi": "Mưa",
+    "ja": "雨",
+    "jp": "Ame",
+    "en": "Rain",
+    "ko": "비",
+    "kr": "Bi"
+   },
+   {
+    "id": 73,
+    "vi": "Tuyết",
+    "ja": "雪",
+    "jp": "Yuki",
+    "en": "Snow",
+    "ko": "눈",
+    "kr": "Nun"
+   },
+   {
+    "id": 74,
+    "vi": "Gió",
+    "ja": "風",
+    "jp": "Kaze",
+    "en": "Wind",
+    "ko": "바람",
+    "kr": "Baram"
+   },
+   {
+    "id": 75,
+    "vi": "Hôm nay thời tiết thế nào?",
+    "ja": "今日の天気はどうですか。",
+    "jp": "Kyō no tenki wa dō desu ka?",
+    "en": "What's the weather like today?",
+    "ko": "오늘 날씨가 어때요?",
+    "kr": "Oneul nalssiga eottaeyo?"
+   },
+   {
+    "id": 76,
+    "vi": "Trời đang mưa.",
+    "ja": "雨が降っています。",
+    "jp": "Ame ga futte imasu.",
+    "en": "It's raining.",
+    "ko": "비가 오고 있어요.",
+    "kr": "Biga ogo isseoyo."
+   },
+   {
+    "id": 77,
+    "vi": "Hôm nay lạnh nhỉ!",
+    "ja": "今日は寒いですね。",
+    "jp": "Kyō wa samui desu ne.",
+    "en": "It's cold today, isn't it?",
+    "ko": "오늘 춥네요!",
+    "kr": "Oneul chumneyo!"
+   }
+  ]
+ },
+ {
+  "title": "Sở thích",
+  "tips": {
+   "ja": "Dùng が好きです để nói bạn thích điều gì. Với động từ, thêm の trước が好きです.",
+   "en": "Sau enjoy dùng động từ thêm ing. Với like có thể dùng cả reading và to read.",
+   "ko": "좋아해요 đi sau tân ngữ. Thêm 는 것 vào gốc động từ để nói về một hoạt động."
+  },
+  "cards": [
+   {
+    "id": 78,
+    "vi": "Âm nhạc",
+    "ja": "音楽",
+    "jp": "Ongaku",
+    "en": "Music",
+    "ko": "음악",
+    "kr": "Eumak"
+   },
+   {
+    "id": 79,
+    "vi": "Phim",
+    "ja": "映画",
+    "jp": "Eiga",
+    "en": "Movie",
+    "ko": "영화",
+    "kr": "Yeonghwa"
+   },
+   {
+    "id": 80,
+    "vi": "Sách",
+    "ja": "本",
+    "jp": "Hon",
+    "en": "Book",
+    "ko": "책",
+    "kr": "Chaek"
+   },
+   {
+    "id": 81,
+    "vi": "Bạn thích gì?",
+    "ja": "何が好きですか。",
+    "jp": "Nani ga suki desu ka?",
+    "en": "What do you like?",
+    "ko": "뭘 좋아해요?",
+    "kr": "Mwol joahaeyo?"
+   },
+   {
+    "id": 82,
+    "vi": "Tôi thích đọc sách.",
+    "ja": "本を読むのが好きです。",
+    "jp": "Hon o yomu no ga suki desu.",
+    "en": "I like reading books.",
+    "ko": "책 읽는 것을 좋아해요.",
+    "kr": "Chaek ingneun geoseul joahaeyo."
+   },
+   {
+    "id": 83,
+    "vi": "Tôi thường nghe nhạc.",
+    "ja": "よく音楽を聞きます。",
+    "jp": "Yoku ongaku o kikimasu.",
+    "en": "I often listen to music.",
+    "ko": "음악을 자주 들어요.",
+    "kr": "Eumageul jaju deureoyo."
+   }
+  ]
+ },
+ {
+  "title": "Ở trường",
+  "tips": {
+   "ja": "もう一度 nghĩa là thêm một lần nữa. Dùng động từ dạng て cùng ください để nhờ ai làm gì.",
+   "en": "Could you…? dùng để nhờ người khác một cách lịch sự. Động từ sau could giữ nguyên dạng.",
+   "ko": "아 주세요 hoặc 어 주세요 là đuôi câu nhờ vả. 다시 nghĩa là lại, một lần nữa."
+  },
+  "cards": [
+   {
+    "id": 84,
+    "vi": "Trường học",
+    "ja": "学校",
+    "jp": "Gakkō",
+    "en": "School",
+    "ko": "학교",
+    "kr": "Hakgyo"
+   },
+   {
+    "id": 85,
+    "vi": "Giáo viên",
+    "ja": "先生",
+    "jp": "Sensei",
+    "en": "Teacher",
+    "ko": "선생님",
+    "kr": "Seonsaengnim"
+   },
+   {
+    "id": 86,
+    "vi": "Bài tập về nhà",
+    "ja": "宿題",
+    "jp": "Shukudai",
+    "en": "Homework",
+    "ko": "숙제",
+    "kr": "Sukje"
+   },
+   {
+    "id": 87,
+    "vi": "Tôi có một câu hỏi.",
+    "ja": "質問があります。",
+    "jp": "Shitsumon ga arimasu.",
+    "en": "I have a question.",
+    "ko": "질문이 있어요.",
+    "kr": "Jilmuni isseoyo."
+   },
+   {
+    "id": 88,
+    "vi": "Xin hãy nói chậm lại.",
+    "ja": "ゆっくり話してください。",
+    "jp": "Yukkuri hanashite kudasai.",
+    "en": "Please speak more slowly.",
+    "ko": "천천히 말해 주세요.",
+    "kr": "Cheoncheonhi malhae juseyo."
+   },
+   {
+    "id": 89,
+    "vi": "Bạn nói lại được không?",
+    "ja": "もう一度言ってください。",
+    "jp": "Mō ichido itte kudasai.",
+    "en": "Could you say that again?",
+    "ko": "다시 말해 주세요.",
+    "kr": "Dasi malhae juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Công việc",
+  "tips": {
+   "ja": "で đánh dấu nơi diễn ra hành động. Dạng ています diễn tả việc đang làm hoặc công việc hiện tại.",
+   "en": "Dùng do sau where khi hỏi nơi làm việc. Trong câu trả lời, at thường chỉ nơi làm việc.",
+   "ko": "에서 chỉ địa điểm của một hoạt động. Dùng 에 khi nói giờ bắt đầu cuộc họp."
+  },
+  "cards": [
+   {
+    "id": 90,
+    "vi": "Công ty",
+    "ja": "会社",
+    "jp": "Kaisha",
+    "en": "Company",
+    "ko": "회사",
+    "kr": "Hoesa"
+   },
+   {
+    "id": 91,
+    "vi": "Cuộc họp",
+    "ja": "会議",
+    "jp": "Kaigi",
+    "en": "Meeting",
+    "ko": "회의",
+    "kr": "Hoeui"
+   },
+   {
+    "id": 92,
+    "vi": "Văn phòng",
+    "ja": "事務所",
+    "jp": "Jimusho",
+    "en": "Office",
+    "ko": "사무실",
+    "kr": "Samusil"
+   },
+   {
+    "id": 93,
+    "vi": "Bạn làm việc ở đâu?",
+    "ja": "どこで働いていますか。",
+    "jp": "Doko de hataraite imasu ka?",
+    "en": "Where do you work?",
+    "ko": "어디에서 일해요?",
+    "kr": "Eodieseo ilhaeyo?"
+   },
+   {
+    "id": 94,
+    "vi": "Tôi làm việc ở nhà.",
+    "ja": "家で働いています。",
+    "jp": "Ie de hataraite imasu.",
+    "en": "I work from home.",
+    "ko": "집에서 일해요.",
+    "kr": "Jibeseo ilhaeyo."
+   },
+   {
+    "id": 95,
+    "vi": "Cuộc họp bắt đầu lúc hai giờ.",
+    "ja": "会議は二時に始まります。",
+    "jp": "Kaigi wa niji ni hajimarimasu.",
+    "en": "The meeting starts at two.",
+    "ko": "회의는 두 시에 시작해요.",
+    "kr": "Hoeuineun du sie sijakaeyo."
+   }
+  ]
+ },
+ {
+  "title": "Sức khỏe",
+  "tips": {
+   "ja": "Dùng tên bộ phận cơ thể rồi thêm が痛いです để diễn tả cơn đau.",
+   "en": "I have a headache diễn tả đau đầu. Dùng need trước danh từ để nói mình cần gì.",
+   "ko": "이 hoặc 가 đánh dấu bộ phận bị đau trong mẫu 아파요. Sau phụ âm dùng 이."
+  },
+  "cards": [
+   {
+    "id": 96,
+    "vi": "Bệnh viện",
+    "ja": "病院",
+    "jp": "Byōin",
+    "en": "Hospital",
+    "ko": "병원",
+    "kr": "Byeongwon"
+   },
+   {
+    "id": 97,
+    "vi": "Hiệu thuốc",
+    "ja": "薬局",
+    "jp": "Yakkyoku",
+    "en": "Pharmacy",
+    "ko": "약국",
+    "kr": "Yakguk"
+   },
+   {
+    "id": 98,
+    "vi": "Bác sĩ",
+    "ja": "医者",
+    "jp": "Isha",
+    "en": "Doctor",
+    "ko": "의사",
+    "kr": "Uisa"
+   },
+   {
+    "id": 99,
+    "vi": "Bạn đau ở đâu?",
+    "ja": "どこが痛いですか。",
+    "jp": "Doko ga itai desu ka?",
+    "en": "Where does it hurt?",
+    "ko": "어디가 아파요?",
+    "kr": "Eodiga apayo?"
+   },
+   {
+    "id": 100,
+    "vi": "Tôi bị đau đầu.",
+    "ja": "頭が痛いです。",
+    "jp": "Atama ga itai desu.",
+    "en": "I have a headache.",
+    "ko": "머리가 아파요.",
+    "kr": "Meoriga apayo."
+   },
+   {
+    "id": 101,
+    "vi": "Có hiệu thuốc nào gần đây không?",
+    "ja": "近くに薬局はありますか。",
+    "jp": "Chikaku ni yakkyoku wa arimasu ka?",
+    "en": "Is there a pharmacy nearby?",
+    "ko": "근처에 약국이 있어요?",
+    "kr": "Geuncheoe yakgugi isseoyo?"
+   }
+  ]
+ },
+ {
+  "title": "Hẹn gặp",
+  "tips": {
+   "ja": "Đổi ます thành ませんか để đưa ra lời mời. Dùng ましょう khi đề nghị cùng làm gì.",
+   "en": "Let's theo sau bởi động từ nguyên mẫu. Would you like to…? là một cách mời nhẹ nhàng.",
+   "ko": "Gốc động từ kết hợp với ㄹ까요 hoặc 을까요 để đề nghị cùng làm một việc."
+  },
+  "cards": [
+   {
+    "id": 102,
+    "vi": "Hôm nay",
+    "ja": "今日",
+    "jp": "Kyō",
+    "en": "Today",
+    "ko": "오늘",
+    "kr": "Oneul"
+   },
+   {
+    "id": 103,
+    "vi": "Ngày mai",
+    "ja": "明日",
+    "jp": "Ashita",
+    "en": "Tomorrow",
+    "ko": "내일",
+    "kr": "Naeil"
+   },
+   {
+    "id": 104,
+    "vi": "Cuối tuần",
+    "ja": "週末",
+    "jp": "Shūmatsu",
+    "en": "Weekend",
+    "ko": "주말",
+    "kr": "Jumal"
+   },
+   {
+    "id": 105,
+    "vi": "Ngày mai bạn có rảnh không?",
+    "ja": "明日は暇ですか。",
+    "jp": "Ashita wa hima desu ka?",
+    "en": "Are you free tomorrow?",
+    "ko": "내일 시간 있어요?",
+    "kr": "Naeil sigan isseoyo?"
+   },
+   {
+    "id": 106,
+    "vi": "Chúng mình đi xem phim nhé?",
+    "ja": "一緒に映画を見ませんか。",
+    "jp": "Issho ni eiga o mimasen ka?",
+    "en": "Would you like to see a movie together?",
+    "ko": "같이 영화를 볼까요?",
+    "kr": "Gachi yeonghwareul bolkkayo?"
+   },
+   {
+    "id": 107,
+    "vi": "Hẹn gặp bạn lúc sáu giờ.",
+    "ja": "六時に会いましょう。",
+    "jp": "Rokuji ni aimashō.",
+    "en": "See you at six.",
+    "ko": "여섯 시에 만나요.",
+    "kr": "Yeoseot sie mannayo."
+   }
+  ]
+ },
+ {
+  "title": "Thuê nhà",
+  "tips": {
+   "en": "Hỏi giá bằng How much is …?",
+   "ja": "いくら dùng để hỏi giá.",
+   "ko": "얼마예요 dùng để hỏi giá."
+  },
+  "cards": [
+   {
+    "id": 108,
+    "vi": "căn hộ",
+    "en": "apartment",
+    "ja": "マンション",
+    "jp": "manshon",
+    "ko": "아파트",
+    "kr": "apateu"
+   },
+   {
+    "id": 109,
+    "vi": "tiền thuê nhà",
+    "en": "rent",
+    "ja": "家賃",
+    "jp": "yachin",
+    "ko": "월세",
+    "kr": "wolse"
+   },
+   {
+    "id": 110,
+    "vi": "ban công",
+    "en": "balcony",
+    "ja": "ベランダ",
+    "jp": "beranda",
+    "ko": "발코니",
+    "kr": "balkoni"
+   },
+   {
+    "id": 111,
+    "vi": "Tiền thuê nhà mỗi tháng là bao nhiêu?",
+    "en": "How much is the monthly rent?",
+    "ja": "家賃は月いくらですか。",
+    "jp": "Yachin wa tsuki ikura desu ka?",
+    "ko": "월세가 얼마예요?",
+    "kr": "Wolsega eolmayeyo?"
+   },
+   {
+    "id": 112,
+    "vi": "Mỗi tháng là năm trăm đô la.",
+    "en": "It's five hundred dollars a month.",
+    "ja": "月に五百ドルです。",
+    "jp": "Tsuki ni gohyaku doru desu.",
+    "ko": "한 달에 오백 달러예요.",
+    "kr": "Han dare obaek dalleoyeyo."
+   },
+   {
+    "id": 113,
+    "vi": "Tôi muốn xem căn hộ.",
+    "en": "I'd like to see the apartment.",
+    "ja": "部屋を見たいです。",
+    "jp": "Heya o mitai desu.",
+    "ko": "집을 보고 싶어요.",
+    "kr": "Jibeul bogo sipeoyo."
+   }
+  ]
+ },
+ {
+  "title": "Việc nhà",
+  "tips": {
+   "en": "Dùng I'll để nhận làm một việc ngay lúc nói.",
+   "ja": "が nhấn mạnh người thực hiện hành động.",
+   "ko": "-ㄹ게요 diễn đạt lời hứa hoặc ý định của người nói."
+  },
+  "cards": [
+   {
+    "id": 114,
+    "vi": "máy giặt",
+    "en": "washing machine",
+    "ja": "洗濯機",
+    "jp": "sentakuki",
+    "ko": "세탁기",
+    "kr": "setakgi"
+   },
+   {
+    "id": 115,
+    "vi": "bát đĩa",
+    "en": "dishes",
+    "ja": "食器",
+    "jp": "shokki",
+    "ko": "그릇",
+    "kr": "geureut"
+   },
+   {
+    "id": 116,
+    "vi": "dọn dẹp",
+    "en": "clean up",
+    "ja": "掃除する",
+    "jp": "sōji suru",
+    "ko": "청소하다",
+    "kr": "cheongsohada"
+   },
+   {
+    "id": 117,
+    "vi": "Ai sẽ rửa bát?",
+    "en": "Who will wash the dishes?",
+    "ja": "誰が食器を洗いますか。",
+    "jp": "Dare ga shokki o araimasu ka?",
+    "ko": "누가 설거지할 거예요?",
+    "kr": "Nuga seolgeoji hal geoyeyo?"
+   },
+   {
+    "id": 118,
+    "vi": "Để tôi làm.",
+    "en": "I'll do it.",
+    "ja": "私がやります。",
+    "jp": "Watashi ga yarimasu.",
+    "ko": "제가 할게요.",
+    "kr": "Jega halgeyo."
+   },
+   {
+    "id": 119,
+    "vi": "Máy giặt bị hỏng rồi.",
+    "en": "The washing machine is broken.",
+    "ja": "洗濯機が壊れています。",
+    "jp": "Sentakuki ga kowarete imasu.",
+    "ko": "세탁기가 고장 났어요.",
+    "kr": "Setakgiga gojang nasseoyo."
+   }
+  ]
+ },
+ {
+  "title": "Nấu ăn",
+  "tips": {
+   "en": "A little đi với danh từ không đếm được như salt.",
+   "ja": "ましょうか dùng để đề nghị làm gì đó.",
+   "ko": "만 sau 조금 có nghĩa là chỉ một chút."
+  },
+  "cards": [
+   {
+    "id": 120,
+    "vi": "muối",
+    "en": "salt",
+    "ja": "塩",
+    "jp": "shio",
+    "ko": "소금",
+    "kr": "sogeum"
+   },
+   {
+    "id": 121,
+    "vi": "đường ăn",
+    "en": "sugar",
+    "ja": "砂糖",
+    "jp": "satō",
+    "ko": "설탕",
+    "kr": "seoltang"
+   },
+   {
+    "id": 122,
+    "vi": "một chút",
+    "en": "a little",
+    "ja": "少し",
+    "jp": "sukoshi",
+    "ko": "조금",
+    "kr": "jogeum"
+   },
+   {
+    "id": 123,
+    "vi": "Thêm chút muối nhé?",
+    "en": "Shall I add a little salt?",
+    "ja": "塩を少し入れましょうか。",
+    "jp": "Shio o sukoshi iremashō ka?",
+    "ko": "소금을 조금 넣을까요?",
+    "kr": "Sogeumeul jogeum neoeulkkayo?"
+   },
+   {
+    "id": 124,
+    "vi": "Vâng, một chút thôi.",
+    "en": "Yes, just a little.",
+    "ja": "はい、少しだけ。",
+    "jp": "Hai, sukoshi dake.",
+    "ko": "네, 조금만요.",
+    "kr": "Ne, jogeummanyo."
+   },
+   {
+    "id": 125,
+    "vi": "Món này hơi ngọt.",
+    "en": "This dish is a bit sweet.",
+    "ja": "この料理は少し甘いです。",
+    "jp": "Kono ryōri wa sukoshi amai desu.",
+    "ko": "이 음식은 조금 달아요.",
+    "kr": "I eumsigeun jogeum darayo."
+   }
+  ]
+ },
+ {
+  "title": "Siêu thị",
+  "tips": {
+   "en": "Next to chỉ vị trí ở ngay cạnh.",
+   "ja": "Dùng の隣 để nói bên cạnh một vật.",
+   "ko": "옆에 đứng sau danh từ chỉ mốc vị trí."
+  },
+  "cards": [
+   {
+    "id": 126,
+    "vi": "giỏ hàng",
+    "en": "shopping basket",
+    "ja": "買い物かご",
+    "jp": "kaimono kago",
+    "ko": "장바구니",
+    "kr": "jangbaguni"
+   },
+   {
+    "id": 127,
+    "vi": "sữa",
+    "en": "milk",
+    "ja": "牛乳",
+    "jp": "gyūnyū",
+    "ko": "우유",
+    "kr": "uyu"
+   },
+   {
+    "id": 128,
+    "vi": "quầy thanh toán",
+    "en": "checkout",
+    "ja": "レジ",
+    "jp": "reji",
+    "ko": "계산대",
+    "kr": "gyesandae"
+   },
+   {
+    "id": 129,
+    "vi": "Sữa ở đâu vậy?",
+    "en": "Where is the milk?",
+    "ja": "牛乳はどこですか。",
+    "jp": "Gyūnyū wa doko desu ka?",
+    "ko": "우유는 어디에 있어요?",
+    "kr": "Uyuneun eodie isseoyo?"
+   },
+   {
+    "id": 130,
+    "vi": "Ở cạnh sữa chua.",
+    "en": "It's next to the yogurt.",
+    "ja": "ヨーグルトの隣です。",
+    "jp": "Yōguruto no tonari desu.",
+    "ko": "요구르트 옆에 있어요.",
+    "kr": "Yogureuteu yeope isseoyo."
+   },
+   {
+    "id": 131,
+    "vi": "Cho tôi một cái túi.",
+    "en": "Can I have a bag, please?",
+    "ja": "袋を一枚ください。",
+    "jp": "Fukuro o ichimai kudasai.",
+    "ko": "봉투 하나 주세요.",
+    "kr": "Bongtu hana juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Gửi bưu phẩm",
+  "tips": {
+   "en": "Đặt will trước chủ ngữ khi hỏi về tương lai.",
+   "ja": "Dùng に để chỉ nơi ghi thông tin.",
+   "ko": "써 주세요 là lời nhờ viết giúp."
+  },
+  "cards": [
+   {
+    "id": 132,
+    "vi": "bưu điện",
+    "en": "post office",
+    "ja": "郵便局",
+    "jp": "yūbinkyoku",
+    "ko": "우체국",
+    "kr": "ucheguk"
+   },
+   {
+    "id": 133,
+    "vi": "bưu kiện",
+    "en": "parcel",
+    "ja": "小包",
+    "jp": "kozutsumi",
+    "ko": "소포",
+    "kr": "sopo"
+   },
+   {
+    "id": 134,
+    "vi": "địa chỉ",
+    "en": "address",
+    "ja": "住所",
+    "jp": "jūsho",
+    "ko": "주소",
+    "kr": "juso"
+   },
+   {
+    "id": 135,
+    "vi": "Khi nào bưu kiện sẽ đến?",
+    "en": "When will the parcel arrive?",
+    "ja": "小包はいつ届きますか。",
+    "jp": "Kozutsumi wa itsu todokimasu ka?",
+    "ko": "소포가 언제 도착해요?",
+    "kr": "Sopoga eonje dochakhaeyo?"
+   },
+   {
+    "id": 136,
+    "vi": "Ngày mai sẽ đến.",
+    "en": "It will arrive tomorrow.",
+    "ja": "明日届きます。",
+    "jp": "Ashita todokimasu.",
+    "ko": "내일 도착해요.",
+    "kr": "Naeil dochakhaeyo."
+   },
+   {
+    "id": 137,
+    "vi": "Xin hãy viết địa chỉ ở đây.",
+    "en": "Please write the address here.",
+    "ja": "ここに住所を書いてください。",
+    "jp": "Koko ni jūsho o kaite kudasai.",
+    "ko": "여기에 주소를 써 주세요.",
+    "kr": "Yeogie jusoreul sseo juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Gọi điện",
+  "tips": {
+   "en": "Call me back đặt đại từ me giữa call và back.",
+   "ja": "話せます là dạng khả năng của 話します.",
+   "ko": "-ㄹ 수 있다 diễn đạt khả năng làm gì."
+  },
+  "cards": [
+   {
+    "id": 138,
+    "vi": "điện thoại",
+    "en": "phone",
+    "ja": "電話",
+    "jp": "denwa",
+    "ko": "전화",
+    "kr": "jeonhwa"
+   },
+   {
+    "id": 139,
+    "vi": "tin nhắn",
+    "en": "message",
+    "ja": "メッセージ",
+    "jp": "messēji",
+    "ko": "문자",
+    "kr": "munja"
+   },
+   {
+    "id": 140,
+    "vi": "gọi lại",
+    "en": "call back",
+    "ja": "かけ直す",
+    "jp": "kakenaosu",
+    "ko": "다시 전화하다",
+    "kr": "dasi jeonhwahada"
+   },
+   {
+    "id": 141,
+    "vi": "Bây giờ bạn nói chuyện được không?",
+    "en": "Can you talk now?",
+    "ja": "今、話せますか。",
+    "jp": "Ima, hanasemasu ka?",
+    "ko": "지금 통화할 수 있어요?",
+    "kr": "Jigeum tonghwahal su isseoyo?"
+   },
+   {
+    "id": 142,
+    "vi": "Lát nữa tôi sẽ gọi lại.",
+    "en": "I'll call back later.",
+    "ja": "後でかけ直します。",
+    "jp": "Ato de kakenaoshimasu.",
+    "ko": "나중에 다시 전화할게요.",
+    "kr": "Najunge dasi jeonhwahalgeyo."
+   },
+   {
+    "id": 143,
+    "vi": "Hãy gửi tin nhắn cho tôi.",
+    "en": "Please send me a message.",
+    "ja": "メッセージを送ってください。",
+    "jp": "Messēji o okutte kudasai.",
+    "ko": "문자를 보내 주세요.",
+    "kr": "Munjareul bonae juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Ở sân bay",
+  "tips": {
+   "en": "Luggage là danh từ không đếm được.",
+   "ja": "何番 dùng để hỏi số thứ tự.",
+   "ko": "Dùng số Hán Hàn với 번 khi đọc số cửa."
+  },
+  "cards": [
+   {
+    "id": 144,
+    "vi": "hộ chiếu",
+    "en": "passport",
+    "ja": "パスポート",
+    "jp": "pasupōto",
+    "ko": "여권",
+    "kr": "yeogwon"
+   },
+   {
+    "id": 145,
+    "vi": "hành lý",
+    "en": "luggage",
+    "ja": "荷物",
+    "jp": "nimotsu",
+    "ko": "짐",
+    "kr": "jim"
+   },
+   {
+    "id": 146,
+    "vi": "cửa lên máy bay",
+    "en": "boarding gate",
+    "ja": "搭乗口",
+    "jp": "tōjōguchi",
+    "ko": "탑승구",
+    "kr": "tapseunggu"
+   },
+   {
+    "id": 147,
+    "vi": "Cửa lên máy bay số mấy?",
+    "en": "What's the gate number?",
+    "ja": "搭乗口は何番ですか。",
+    "jp": "Tōjōguchi wa nanban desu ka?",
+    "ko": "탑승구가 몇 번이에요?",
+    "kr": "Tapseungguga myeot beonieyo?"
+   },
+   {
+    "id": 148,
+    "vi": "Cửa số tám.",
+    "en": "Gate eight.",
+    "ja": "八番です。",
+    "jp": "Hachiban desu.",
+    "ko": "팔 번이에요.",
+    "kr": "Pal beonieyo."
+   },
+   {
+    "id": 149,
+    "vi": "Xin cho xem hộ chiếu.",
+    "en": "May I see your passport?",
+    "ja": "パスポートを見せてください。",
+    "jp": "Pasupōto o misete kudasai.",
+    "ko": "여권을 보여 주세요.",
+    "kr": "Yeogwoneul boyeo juseyo."
+   }
+  ]
+ },
+ {
+  "title": "Mua vé tàu",
+  "tips": {
+   "en": "How many đi với danh từ số nhiều.",
+   "ja": "枚 dùng để đếm vật mỏng như vé.",
+   "ko": "Dùng 두 장 để đếm hai tấm vé."
+  },
+  "cards": [
+   {
+    "id": 150,
+    "vi": "vé một chiều",
+    "en": "one-way ticket",
+    "ja": "片道切符",
+    "jp": "katamichi kippu",
+    "ko": "편도 표",
+    "kr": "pyeondo pyo"
+   },
+   {
+    "id": 151,
+    "vi": "vé khứ hồi",
+    "en": "round-trip ticket",
+    "ja": "往復切符",
+    "jp": "ōfuku kippu",
+    "ko": "왕복 표",
+    "kr": "wangbok pyo"
+   },
+   {
+    "id": 152,
+    "vi": "ghế trống",
+    "en": "available seat",
+    "ja": "空席",
+    "jp": "kūseki",
+    "ko": "빈자리",
+    "kr": "binjari"
+   },
+   {
+    "id": 153,
+    "vi": "Bạn cần mấy vé?",
+    "en": "How many tickets do you need?",
+    "ja": "切符は何枚必要ですか。",
+    "jp": "Kippu wa nanmai hitsuyō desu ka?",
+    "ko": "표가 몇 장 필요하세요?",
+    "kr": "Pyoga myeot jang piryohaseyo?"
+   },
+   {
+    "id": 154,
+    "vi": "Cho tôi hai vé một chiều.",
+    "en": "Two one-way tickets, please.",
+    "ja": "片道切符を二枚ください。",
+    "jp": "Katamichi kippu o nimai kudasai.",
+    "ko": "편도 표 두 장 주세요.",
+    "kr": "Pyeondo pyo du jang juseyo."
+   },
+   {
+    "id": 155,
+    "vi": "Còn ghế trống không?",
+    "en": "Are there any seats left?",
+    "ja": "空席はありますか。",
+    "jp": "Kūseki wa arimasu ka?",
+    "ko": "빈자리가 있어요?",
+    "kr": "Binjariga isseoyo?"
+   }
+  ]
+ },
+ {
+  "title": "Tham quan",
+  "tips": {
+   "en": "Can I dùng để xin phép.",
+   "ja": "Dùng thể て với もいいですか để xin phép.",
+   "ko": "-아도 돼요 hoặc -어도 돼요 dùng để hỏi xin phép."
+  },
+  "cards": [
+   {
+    "id": 156,
+    "vi": "bảo tàng",
+    "en": "museum",
+    "ja": "博物館",
+    "jp": "hakubutsukan",
+    "ko": "박물관",
+    "kr": "bangmulgwan"
+   },
+   {
+    "id": 157,
+    "vi": "lối vào",
+    "en": "entrance",
+    "ja": "入り口",
+    "jp": "iriguchi",
+    "ko": "입구",
+    "kr": "ipgu"
+   },
+   {
+    "id": 158,
+    "vi": "ảnh",
+    "en": "photo",
+    "ja": "写真",
+    "jp": "shashin",
+    "ko": "사진",
+    "kr": "sajin"
+   },
+   {
+    "id": 159,
+    "vi": "Tôi có thể chụp ảnh ở đây không?",
+    "en": "Can I take photos here?",
+    "ja": "ここで写真を撮ってもいいですか。",
+    "jp": "Koko de shashin o totte mo ii desu ka?",
+    "ko": "여기서 사진을 찍어도 돼요?",
+    "kr": "Yeogiseo sajineul jjigeodo dwaeyo?"
+   },
+   {
+    "id": 160,
+    "vi": "Vâng, được chứ.",
+    "en": "Yes, of course.",
+    "ja": "はい、もちろんです。",
+    "jp": "Hai, mochiron desu.",
+    "ko": "네, 물론이죠.",
+    "kr": "Ne, mullonijyo."
+   },
+   {
+    "id": 161,
+    "vi": "Lối vào ở phía bên phải.",
+    "en": "The entrance is on the right.",
+    "ja": "入り口は右側です。",
+    "jp": "Iriguchi wa migigawa desu.",
+    "ko": "입구는 오른쪽에 있어요.",
+    "kr": "Ipguneun oreunjjoge isseoyo."
+   }
+  ]
+ },
+ {
+  "title": "Đồ thất lạc",
+  "tips": {
+   "en": "Sau did dùng lose, khi trả lời dùng lost.",
+   "ja": "黒い đứng trước danh từ để mô tả màu đen.",
+   "ko": "잃어버렸어요 là dạng quá khứ của 잃어버리다."
+  },
+  "cards": [
+   {
+    "id": 162,
+    "vi": "ví tiền",
+    "en": "wallet",
+    "ja": "財布",
+    "jp": "saifu",
+    "ko": "지갑",
+    "kr": "jigap"
+   },
+   {
+    "id": 163,
+    "vi": "chìa khóa",
+    "en": "key",
+    "ja": "鍵",
+    "jp": "kagi",
+    "ko": "열쇠",
+    "kr": "yeolsoe"
+   },
+   {
+    "id": 164,
+    "vi": "màu đen",
+    "en": "black",
+    "ja": "黒",
+    "jp": "kuro",
+    "ko": "검은색",
+    "kr": "geomeunsaek"
+   },
+   {
+    "id": 165,
+    "vi": "Bạn đã làm mất gì?",
+    "en": "What did you lose?",
+    "ja": "何をなくしましたか。",
+    "jp": "Nani o nakushimashita ka?",
+    "ko": "무엇을 잃어버렸어요?",
+    "kr": "Mueoseul ireobeoryeosseoyo?"
+   },
+   {
+    "id": 166,
+    "vi": "Tôi đã mất một chiếc ví màu đen.",
+    "en": "I lost a black wallet.",
+    "ja": "黒い財布をなくしました。",
+    "jp": "Kuroi saifu o nakushimashita.",
+    "ko": "검은색 지갑을 잃어버렸어요.",
+    "kr": "Geomeunsaek jigabeul ireobeoryeosseoyo."
+   },
+   {
+    "id": 167,
+    "vi": "Đây là chìa khóa của tôi.",
+    "en": "This is my key.",
+    "ja": "これは私の鍵です。",
+    "jp": "Kore wa watashi no kagi desu.",
+    "ko": "이건 제 열쇠예요.",
+    "kr": "Igeon je yeolsoeyeyo."
+   }
+  ]
+ },
+ {
+  "title": "Cuộc họp",
+  "tips": {
+   "en": "Dùng at trước giờ cụ thể.",
+   "ja": "に đánh dấu thời điểm bắt đầu.",
+   "ko": "Dùng số thuần Hàn để nói giờ như 두 시."
+  },
+  "cards": [
+   {
+    "id": 168,
+    "vi": "phòng họp",
+    "en": "meeting room",
+    "ja": "会議室",
+    "jp": "kaigishitsu",
+    "ko": "회의실",
+    "kr": "hoeuisil"
+   },
+   {
+    "id": 169,
+    "vi": "tài liệu",
+    "en": "documents",
+    "ja": "資料",
+    "jp": "shiryō",
+    "ko": "자료",
+    "kr": "jaryo"
+   },
+   {
+    "id": 170,
+    "vi": "buổi chiều",
+    "en": "afternoon",
+    "ja": "午後",
+    "jp": "gogo",
+    "ko": "오후",
+    "kr": "ohu"
+   },
+   {
+    "id": 171,
+    "vi": "Cuộc họp bắt đầu lúc mấy giờ?",
+    "en": "What time does the meeting start?",
+    "ja": "会議は何時に始まりますか。",
+    "jp": "Kaigi wa nanji ni hajimarimasu ka?",
+    "ko": "회의는 몇 시에 시작해요?",
+    "kr": "Hoeuineun myeot sie sijakhaeyo?"
+   },
+   {
+    "id": 172,
+    "vi": "Cuộc họp bắt đầu lúc hai giờ chiều.",
+    "en": "It starts at two in the afternoon.",
+    "ja": "午後二時に始まります。",
+    "jp": "Gogo niji ni hajimarimasu.",
+    "ko": "오후 두 시에 시작해요.",
+    "kr": "Ohu du sie sijakhaeyo."
+   },
+   {
+    "id": 173,
+    "vi": "Tôi đã chuẩn bị tài liệu.",
+    "en": "I've prepared the documents.",
+    "ja": "資料を準備しました。",
+    "jp": "Shiryō o junbi shimashita.",
+    "ko": "자료를 준비했어요.",
+    "kr": "Jaryoreul junbihaesseoyo."
+   }
+  ]
+ },
+ {
+  "title": "Kế hoạch cuối tuần",
+  "tips": {
+   "en": "Be going to đi với động từ nguyên mẫu để nói về dự định.",
+   "ja": "Đặt 予定です sau động từ dạng từ điển để nói kế hoạch.",
+   "ko": "-ㄹ 거예요 diễn đạt dự định trong tương lai."
+  },
+  "cards": [
+   {
+    "id": 174,
+    "vi": "cuối tuần",
+    "en": "weekend",
+    "ja": "週末",
+    "jp": "shūmatsu",
+    "ko": "주말",
+    "kr": "jumal"
+   },
+   {
+    "id": 175,
+    "vi": "công viên",
+    "en": "park",
+    "ja": "公園",
+    "jp": "kōen",
+    "ko": "공원",
+    "kr": "gongwon"
+   },
+   {
+    "id": 176,
+    "vi": "đi dạo",
+    "en": "take a walk",
+    "ja": "散歩する",
+    "jp": "sanpo suru",
+    "ko": "산책하다",
+    "kr": "sanchaekhada"
+   },
+   {
+    "id": 177,
+    "vi": "Cuối tuần này bạn định làm gì?",
+    "en": "What are you going to do this weekend?",
+    "ja": "今週末は何をする予定ですか。",
+    "jp": "Konshūmatsu wa nani o suru yotei desu ka?",
+    "ko": "이번 주말에 뭐 할 거예요?",
+    "kr": "Ibeon jumare mwo hal geoyeyo?"
+   },
+   {
+    "id": 178,
+    "vi": "Tôi định đi dạo trong công viên.",
+    "en": "I'm going to take a walk in the park.",
+    "ja": "公園を散歩する予定です。",
+    "jp": "Kōen o sanpo suru yotei desu.",
+    "ko": "공원에서 산책할 거예요.",
+    "kr": "Gongwoneseo sanchaekhal geoyeyo."
+   },
+   {
+    "id": 179,
+    "vi": "Chúng ta cùng đi nhé?",
+    "en": "Shall we go together?",
+    "ja": "一緒に行きませんか。",
+    "jp": "Issho ni ikimasen ka?",
+    "ko": "같이 갈까요?",
+    "kr": "Gachi galkkayo?"
+   }
+  ]
+ },
+ {
+  "title": "Thói quen hằng ngày",
+  "tips": {
+   "en": "Dùng thì hiện tại đơn với every day, usually để nói về thói quen.",
+   "ja": "毎朝, いつも, たいてい đứng trước động từ để nói thói quen; ます diễn tả việc lặp lại.",
+   "ko": "Giờ dùng số thuần Hàn + 시: 여섯 시, 열한 시. 보통 nghĩa là thường thường."
+  },
+  "cards": [
+   {
+    "id": 480,
+    "vi": "thức dậy",
+    "en": "wake up",
+    "ja": "起きる",
+    "jp": "okiru",
+    "ko": "일어나다",
+    "kr": "ireonada"
+   },
+   {
+    "id": 481,
+    "vi": "đánh răng",
+    "en": "brush one's teeth",
+    "ja": "歯を磨く",
+    "jp": "ha o migaku",
+    "ko": "이를 닦다",
+    "kr": "ireul dakda"
+   },
+   {
+    "id": 482,
+    "vi": "đi ngủ",
+    "en": "go to bed",
+    "ja": "寝る",
+    "jp": "neru",
+    "ko": "자다",
+    "kr": "jada"
+   },
+   {
+    "id": 483,
+    "vi": "Mỗi sáng tôi dậy lúc sáu giờ.",
+    "en": "I get up at six every morning.",
+    "ja": "毎朝六時に起きます。",
+    "jp": "Maiasa rokuji ni okimasu.",
+    "ko": "매일 아침 여섯 시에 일어나요.",
+    "kr": "Maeil achim yeoseot sie ireonayo."
+   },
+   {
+    "id": 484,
+    "vi": "Bạn thường đi ngủ lúc mấy giờ?",
+    "en": "What time do you usually go to bed?",
+    "ja": "いつも何時に寝ますか。",
+    "jp": "Itsumo nanji ni nemasu ka?",
+    "ko": "보통 몇 시에 자요?",
+    "kr": "Botong myeot sie jayo?"
+   },
+   {
+    "id": 485,
+    "vi": "Tôi thường ngủ lúc mười một giờ.",
+    "en": "I usually go to bed at eleven.",
+    "ja": "たいてい十一時に寝ます。",
+    "jp": "Taitei jūichiji ni nemasu.",
+    "ko": "보통 열한 시에 자요.",
+    "kr": "Botong yeolhan sie jayo."
+   }
+  ]
+ },
+ {
+  "title": "Ngày tháng",
+  "tips": {
+   "en": "Thứ trong tuần luôn viết hoa: Monday, Tuesday… Hỏi thứ bằng What day is it?",
+   "ja": "Thứ trong tuần kết thúc bằng 曜日; hỏi thứ bằng 何曜日.",
+   "ko": "Thứ trong tuần kết thúc bằng 요일; hỏi thứ bằng 무슨 요일."
+  },
+  "cards": [
+   {
+    "id": 486,
+    "vi": "thứ Hai",
+    "en": "Monday",
+    "ja": "月曜日",
+    "jp": "getsuyōbi",
+    "ko": "월요일",
+    "kr": "woryoil"
+   },
+   {
+    "id": 487,
+    "vi": "sinh nhật",
+    "en": "birthday",
+    "ja": "誕生日",
+    "jp": "tanjōbi",
+    "ko": "생일",
+    "kr": "saengil"
+   },
+   {
+    "id": 488,
+    "vi": "ngày tháng",
+    "en": "date",
+    "ja": "日にち",
+    "jp": "hinichi",
+    "ko": "날짜",
+    "kr": "naljja"
+   },
+   {
+    "id": 489,
+    "vi": "Hôm nay là thứ mấy?",
+    "en": "What day is it today?",
+    "ja": "今日は何曜日ですか。",
+    "jp": "Kyō wa nan'yōbi desu ka?",
+    "ko": "오늘은 무슨 요일이에요?",
+    "kr": "Oneureun museun yoirieyo?"
+   },
+   {
+    "id": 490,
+    "vi": "Hôm nay là thứ Hai.",
+    "en": "Today is Monday.",
+    "ja": "今日は月曜日です。",
+    "jp": "Kyō wa getsuyōbi desu.",
+    "ko": "오늘은 월요일이에요.",
+    "kr": "Oneureun woryoirieyo."
+   },
+   {
+    "id": 491,
+    "vi": "Sinh nhật của bạn là ngày nào?",
+    "en": "When is your birthday?",
+    "ja": "誕生日はいつですか。",
+    "jp": "Tanjōbi wa itsu desu ka?",
+    "ko": "생일이 언제예요?",
+    "kr": "Saengiri eonjeyeyo?"
+   }
+  ]
+ },
+ {
+  "title": "Các mùa trong năm",
+  "tips": {
+   "en": "Dùng the most hoặc best để nói thích nhất.",
+   "ja": "一番 + 好き nghĩa là thích nhất; dùng が trước 好き.",
+   "ko": "제일 + 좋아해요 nghĩa là thích nhất; tân ngữ dùng 을/를."
+  },
+  "cards": [
+   {
+    "id": 492,
+    "vi": "mùa xuân",
+    "en": "spring",
+    "ja": "春",
+    "jp": "haru",
+    "ko": "봄",
+    "kr": "bom"
+   },
+   {
+    "id": 493,
+    "vi": "mùa hè",
+    "en": "summer",
+    "ja": "夏",
+    "jp": "natsu",
+    "ko": "여름",
+    "kr": "yeoreum"
+   },
+   {
+    "id": 494,
+    "vi": "mùa đông",
+    "en": "winter",
+    "ja": "冬",
+    "jp": "fuyu",
+    "ko": "겨울",
+    "kr": "gyeoul"
+   },
+   {
+    "id": 495,
+    "vi": "Bạn thích mùa nào nhất?",
+    "en": "Which season do you like best?",
+    "ja": "どの季節が一番好きですか。",
+    "jp": "Dono kisetsu ga ichiban suki desu ka?",
+    "ko": "어느 계절을 제일 좋아해요?",
+    "kr": "Eoneu gyejeoreul jeil joahaeyo?"
+   },
+   {
+    "id": 496,
+    "vi": "Tôi thích mùa thu nhất.",
+    "en": "I like autumn the most.",
+    "ja": "秋が一番好きです。",
+    "jp": "Aki ga ichiban suki desu.",
+    "ko": "가을을 제일 좋아해요.",
+    "kr": "Gaeureul jeil joahaeyo."
+   },
+   {
+    "id": 497,
+    "vi": "Mùa hè ở Việt Nam rất nóng.",
+    "en": "Summer in Vietnam is very hot.",
+    "ja": "ベトナムの夏はとても暑いです。",
+    "jp": "Betonamu no natsu wa totemo atsui desu.",
+    "ko": "베트남의 여름은 아주 더워요.",
+    "kr": "Beteunamui yeoreumeun aju deowoyo."
+   }
+  ]
+ },
+ {
+  "title": "Màu sắc và trang phục",
+  "tips": {
+   "en": "Tính từ chỉ màu đứng trước danh từ: a blue shirt. Try on nghĩa là mặc thử.",
+   "ja": "青 là danh từ, 青い là tính từ đứng trước danh từ; 試着 nghĩa là mặc thử.",
+   "ko": "-아/어 보다 nghĩa là thử làm; 파란색 khi đứng trước danh từ thành 파란."
+  },
+  "cards": [
+   {
+    "id": 498,
+    "vi": "màu xanh dương",
+    "en": "blue",
+    "ja": "青",
+    "jp": "ao",
+    "ko": "파란색",
+    "kr": "paransaek"
+   },
+   {
+    "id": 499,
+    "vi": "màu vàng",
+    "en": "yellow",
+    "ja": "黄色",
+    "jp": "kiiro",
+    "ko": "노란색",
+    "kr": "noransaek"
+   },
+   {
+    "id": 500,
+    "vi": "váy",
+    "en": "skirt",
+    "ja": "スカート",
+    "jp": "sukāto",
+    "ko": "치마",
+    "kr": "chima"
+   },
+   {
+    "id": 501,
+    "vi": "Tôi muốn thử cái váy này.",
+    "en": "I'd like to try on this skirt.",
+    "ja": "このスカートを試着したいです。",
+    "jp": "Kono sukāto o shichaku shitai desu.",
+    "ko": "이 치마를 입어 보고 싶어요.",
+    "kr": "I chimareul ibeo bogo sipeoyo."
+   },
+   {
+    "id": 502,
+    "vi": "Có màu khác không?",
+    "en": "Do you have it in another color?",
+    "ja": "他の色はありますか。",
+    "jp": "Hoka no iro wa arimasu ka?",
+    "ko": "다른 색 있어요?",
+    "kr": "Dareun saek isseoyo?"
+   },
+   {
+    "id": 503,
+    "vi": "Cái áo màu xanh này đẹp quá.",
+    "en": "This blue shirt is really nice.",
+    "ja": "この青いシャツはとてもきれいです。",
+    "jp": "Kono aoi shatsu wa totemo kirei desu.",
+    "ko": "이 파란 셔츠가 정말 예뻐요.",
+    "kr": "I paran syeocheuga jeongmal yeppeoyo."
+   }
+  ]
+ },
+ {
+  "title": "Cơ thể",
+  "tips": {
+   "en": "Dùng My … hurts để nói chỗ đau; số nhiều: My legs hurt.",
+   "ja": "Bộ phận cơ thể + が痛いです nghĩa là bị đau ở đó.",
+   "ko": "Bộ phận cơ thể + 이/가 아파요 nghĩa là bị đau ở đó."
+  },
+  "cards": [
+   {
+    "id": 504,
+    "vi": "đầu",
+    "en": "head",
+    "ja": "頭",
+    "jp": "atama",
+    "ko": "머리",
+    "kr": "meori"
+   },
+   {
+    "id": 505,
+    "vi": "tay",
+    "en": "hand",
+    "ja": "手",
+    "jp": "te",
+    "ko": "손",
+    "kr": "son"
+   },
+   {
+    "id": 506,
+    "vi": "chân",
+    "en": "leg",
+    "ja": "足",
+    "jp": "ashi",
+    "ko": "다리",
+    "kr": "dari"
+   },
+   {
+    "id": 507,
+    "vi": "Tôi bị đau tay.",
+    "en": "My hand hurts.",
+    "ja": "手が痛いです。",
+    "jp": "Te ga itai desu.",
+    "ko": "손이 아파요.",
+    "kr": "Soni apayo."
+   },
+   {
+    "id": 508,
+    "vi": "Bạn bị sao vậy?",
+    "en": "What's wrong?",
+    "ja": "どうしましたか。",
+    "jp": "Dō shimashita ka?",
+    "ko": "무슨 일이에요?",
+    "kr": "Museun irieyo?"
+   },
+   {
+    "id": 509,
+    "vi": "Chân tôi bị sưng.",
+    "en": "My leg is swollen.",
+    "ja": "足が腫れています。",
+    "jp": "Ashi ga harete imasu.",
+    "ko": "다리가 부었어요.",
+    "kr": "Dariga bueosseoyo."
+   }
+  ]
+ },
+ {
+  "title": "Cảm xúc",
+  "tips": {
+   "en": "I'm + tính từ cảm xúc; a little nghĩa là hơi.",
+   "ja": "Tính từ い + です; 疲れています diễn tả trạng thái đang mệt.",
+   "ko": "Tính từ đuôi 다 chia thành 요: 기쁘다 → 기뻐요, 피곤하다 → 피곤해요."
+  },
+  "cards": [
+   {
+    "id": 510,
+    "vi": "vui",
+    "en": "happy",
+    "ja": "嬉しい",
+    "jp": "ureshii",
+    "ko": "기쁘다",
+    "kr": "gippeuda"
+   },
+   {
+    "id": 511,
+    "vi": "buồn",
+    "en": "sad",
+    "ja": "悲しい",
+    "jp": "kanashii",
+    "ko": "슬프다",
+    "kr": "seulpeuda"
+   },
+   {
+    "id": 512,
+    "vi": "mệt",
+    "en": "tired",
+    "ja": "疲れた",
+    "jp": "tsukareta",
+    "ko": "피곤하다",
+    "kr": "pigonhada"
+   },
+   {
+    "id": 513,
+    "vi": "Hôm nay bạn thấy thế nào?",
+    "en": "How do you feel today?",
+    "ja": "今日の気分はどうですか。",
+    "jp": "Kyō no kibun wa dō desu ka?",
+    "ko": "오늘 기분이 어때요?",
+    "kr": "Oneul gibuni eottaeyo?"
+   },
+   {
+    "id": 514,
+    "vi": "Tôi rất vui.",
+    "en": "I'm very happy.",
+    "ja": "とても嬉しいです。",
+    "jp": "Totemo ureshii desu.",
+    "ko": "정말 기뻐요.",
+    "kr": "Jeongmal gippeoyo."
+   },
+   {
+    "id": 515,
+    "vi": "Hôm nay tôi hơi mệt.",
+    "en": "I'm a little tired today.",
+    "ja": "今日は少し疲れています。",
+    "jp": "Kyō wa sukoshi tsukarete imasu.",
+    "ko": "오늘은 좀 피곤해요.",
+    "kr": "Oneureun jom pigonhaeyo."
+   }
+  ]
+ },
+ {
+  "title": "Ở ngân hàng",
+  "tips": {
+   "en": "I'd like to + động từ là cách yêu cầu lịch sự.",
+   "ja": "Động từ bỏ ます + たいです nghĩa là muốn làm gì; で chỉ phương tiện.",
+   "ko": "-고 싶어요 nghĩa là muốn làm gì; (으)로 chỉ phương tiện."
+  },
+  "cards": [
+   {
+    "id": 516,
+    "vi": "ngân hàng",
+    "en": "bank",
+    "ja": "銀行",
+    "jp": "ginkō",
+    "ko": "은행",
+    "kr": "eunhaeng"
+   },
+   {
+    "id": 517,
+    "vi": "tài khoản",
+    "en": "bank account",
+    "ja": "口座",
+    "jp": "kōza",
+    "ko": "계좌",
+    "kr": "gyejwa"
+   },
+   {
+    "id": 518,
+    "vi": "thẻ ngân hàng",
+    "en": "bank card",
+    "ja": "キャッシュカード",
+    "jp": "kyasshu kādo",
+    "ko": "체크카드",
+    "kr": "chekeukadeu"
+   },
+   {
+    "id": 519,
+    "vi": "Tôi muốn mở tài khoản.",
+    "en": "I'd like to open an account.",
+    "ja": "口座を開きたいです。",
+    "jp": "Kōza o hirakitai desu.",
+    "ko": "계좌를 만들고 싶어요.",
+    "kr": "Gyejwareul mandeulgo sipeoyo."
+   },
+   {
+    "id": 520,
+    "vi": "Tôi muốn đổi tiền.",
+    "en": "I'd like to exchange some money.",
+    "ja": "両替したいです。",
+    "jp": "Ryōgae shitai desu.",
+    "ko": "환전하고 싶어요.",
+    "kr": "Hwanjeonhago sipeoyo."
+   },
+   {
+    "id": 521,
+    "vi": "Có trả bằng thẻ được không?",
+    "en": "Can I pay by card?",
+    "ja": "カードで払えますか。",
+    "jp": "Kādo de haraemasu ka?",
+    "ko": "카드로 계산할 수 있어요?",
+    "kr": "Kadeuro gyesanhal su isseoyo?"
+   }
+  ]
+ },
+ {
+  "title": "Ở tiệm cắt tóc",
+  "tips": {
+   "en": "Please don't + động từ dùng để nhờ ai đừng làm gì.",
+   "ja": "Tính từ い đổi い thành く + してください nghĩa là làm cho…; ないでください nghĩa là xin đừng.",
+   "ko": "-게 biến tính từ thành trạng từ; -지 마세요 nghĩa là xin đừng."
+  },
+  "cards": [
+   {
+    "id": 522,
+    "vi": "tóc",
+    "en": "hair",
+    "ja": "髪",
+    "jp": "kami",
+    "ko": "머리카락",
+    "kr": "meorikarak"
+   },
+   {
+    "id": 523,
+    "vi": "tiệm làm tóc",
+    "en": "hair salon",
+    "ja": "美容院",
+    "jp": "biyōin",
+    "ko": "미용실",
+    "kr": "miyongsil"
+   },
+   {
+    "id": 524,
+    "vi": "ngắn",
+    "en": "short",
+    "ja": "短い",
+    "jp": "mijikai",
+    "ko": "짧다",
+    "kr": "jjalda"
+   },
+   {
+    "id": 525,
+    "vi": "Hôm nay bạn muốn làm tóc thế nào?",
+    "en": "How would you like your hair today?",
+    "ja": "今日はどうしますか。",
+    "jp": "Kyō wa dō shimasu ka?",
+    "ko": "오늘 어떻게 해 드릴까요?",
+    "kr": "Oneul eotteoke hae deurilkkayo?"
+   },
+   {
+    "id": 526,
+    "vi": "Cắt ngắn một chút giúp tôi.",
+    "en": "Just a little shorter, please.",
+    "ja": "少し短くしてください。",
+    "jp": "Sukoshi mijikaku shite kudasai.",
+    "ko": "조금 짧게 잘라 주세요.",
+    "kr": "Jogeum jjalge jalla juseyo."
+   },
+   {
+    "id": 527,
+    "vi": "Đừng cắt ngắn quá nhé.",
+    "en": "Please don't cut it too short.",
+    "ja": "あまり短くしないでください。",
+    "jp": "Amari mijikaku shinaide kudasai.",
+    "ko": "너무 짧게 자르지 마세요.",
+    "kr": "Neomu jjalge jareuji maseyo."
+   }
+  ]
+ },
+ {
+  "title": "Tập thể dục",
+  "tips": {
+   "en": "Nói tần suất bằng once, twice, three times a week.",
+   "ja": "週に〜回 nghĩa là … lần một tuần; 〜ませんか dùng để rủ cùng làm.",
+   "ko": "일주일에 〜 번 nghĩa là … lần một tuần; -(으)ㄹ까요? dùng để rủ cùng làm."
+  },
+  "cards": [
+   {
+    "id": 528,
+    "vi": "phòng tập gym",
+    "en": "gym",
+    "ja": "ジム",
+    "jp": "jimu",
+    "ko": "헬스장",
+    "kr": "helseujang"
+   },
+   {
+    "id": 529,
+    "vi": "chạy bộ",
+    "en": "jogging",
+    "ja": "ジョギング",
+    "jp": "jogingu",
+    "ko": "조깅",
+    "kr": "joging"
+   },
+   {
+    "id": 530,
+    "vi": "bóng đá",
+    "en": "soccer",
+    "ja": "サッカー",
+    "jp": "sakkā",
+    "ko": "축구",
+    "kr": "chukgu"
+   },
+   {
+    "id": 531,
+    "vi": "Bạn có hay tập thể dục không?",
+    "en": "Do you exercise often?",
+    "ja": "よく運動しますか。",
+    "jp": "Yoku undō shimasu ka?",
+    "ko": "운동을 자주 해요?",
+    "kr": "Undongeul jaju haeyo?"
+   },
+   {
+    "id": 532,
+    "vi": "Tôi chạy bộ ba lần một tuần.",
+    "en": "I go jogging three times a week.",
+    "ja": "週に三回ジョギングをします。",
+    "jp": "Shū ni sankai jogingu o shimasu.",
+    "ko": "일주일에 세 번 조깅을 해요.",
+    "kr": "Iljuire se beon jogingeul haeyo."
+   },
+   {
+    "id": 533,
+    "vi": "Cuối tuần mình cùng đá bóng nhé?",
+    "en": "Shall we play soccer this weekend?",
+    "ja": "週末一緒にサッカーをしませんか。",
+    "jp": "Shūmatsu issho ni sakkā o shimasen ka?",
+    "ko": "주말에 같이 축구할까요?",
+    "kr": "Jumare gachi chukguhalkkayo?"
+   }
+  ]
+ },
+ {
+  "title": "Thú cưng",
+  "tips": {
+   "en": "Dùng have để nói nuôi thú cưng: I have a dog.",
+   "ja": "飼う nghĩa là nuôi; đếm con vật nhỏ bằng 匹: 一匹 (ippiki).",
+   "ko": "키우다 nghĩa là nuôi; đếm con vật bằng 마리: 한 마리."
+  },
+  "cards": [
+   {
+    "id": 534,
+    "vi": "chó",
+    "en": "dog",
+    "ja": "犬",
+    "jp": "inu",
+    "ko": "개",
+    "kr": "gae"
+   },
+   {
+    "id": 535,
+    "vi": "mèo",
+    "en": "cat",
+    "ja": "猫",
+    "jp": "neko",
+    "ko": "고양이",
+    "kr": "goyangi"
+   },
+   {
+    "id": 536,
+    "vi": "thú cưng",
+    "en": "pet",
+    "ja": "ペット",
+    "jp": "petto",
+    "ko": "반려동물",
+    "kr": "ballyeodongmul"
+   },
+   {
+    "id": 537,
+    "vi": "Bạn có nuôi thú cưng không?",
+    "en": "Do you have a pet?",
+    "ja": "ペットを飼っていますか。",
+    "jp": "Petto o katte imasu ka?",
+    "ko": "반려동물을 키워요?",
+    "kr": "Ballyeodongmureul kiwoyo?"
+   },
+   {
+    "id": 538,
+    "vi": "Tôi nuôi một con mèo.",
+    "en": "I have a cat.",
+    "ja": "猫を一匹飼っています。",
+    "jp": "Neko o ippiki katte imasu.",
+    "ko": "고양이 한 마리를 키워요.",
+    "kr": "Goyangi han marireul kiwoyo."
+   },
+   {
+    "id": 539,
+    "vi": "Con chó này dễ thương quá!",
+    "en": "This dog is so cute!",
+    "ja": "この犬はかわいいですね。",
+    "jp": "Kono inu wa kawaii desu ne.",
+    "ko": "이 개 정말 귀여워요!",
+    "kr": "I gae jeongmal gwiyeowoyo!"
+   }
+  ]
+ },
+ {
+  "title": "Lễ hội",
+  "tips": {
+   "en": "Lời chúc dùng Happy + dịp lễ: Happy New Year, Happy birthday.",
+   "ja": "おめでとうございます dùng để chúc mừng; 一緒に nghĩa là cùng nhau.",
+   "ko": "Câu chúc Tết: 새해 복 많이 받으세요; 같이 nghĩa là cùng nhau."
+  },
+  "cards": [
+   {
+    "id": 540,
+    "vi": "lễ hội",
+    "en": "festival",
+    "ja": "祭り",
+    "jp": "matsuri",
+    "ko": "축제",
+    "kr": "chukje"
+   },
+   {
+    "id": 541,
+    "vi": "pháo hoa",
+    "en": "fireworks",
+    "ja": "花火",
+    "jp": "hanabi",
+    "ko": "불꽃놀이",
+    "kr": "bulkkonnori"
+   },
+   {
+    "id": 542,
+    "vi": "Tết",
+    "en": "New Year holiday",
+    "ja": "お正月",
+    "jp": "oshōgatsu",
+    "ko": "설날",
+    "kr": "seollal"
+   },
+   {
+    "id": 543,
+    "vi": "Chúc mừng năm mới!",
+    "en": "Happy New Year!",
+    "ja": "あけましておめでとうございます。",
+    "jp": "Akemashite omedetō gozaimasu.",
+    "ko": "새해 복 많이 받으세요!",
+    "kr": "Saehae bok mani badeuseyo!"
+   },
+   {
+    "id": 544,
+    "vi": "Tối nay có bắn pháo hoa.",
+    "en": "There are fireworks tonight.",
+    "ja": "今夜花火があります。",
+    "jp": "Kon'ya hanabi ga arimasu.",
+    "ko": "오늘 밤에 불꽃놀이가 있어요.",
+    "kr": "Oneul bame bulkkonnoriga isseoyo."
+   },
+   {
+    "id": 545,
+    "vi": "Cùng đi lễ hội nhé!",
+    "en": "Let's go to the festival together!",
+    "ja": "一緒にお祭りに行きましょう。",
+    "jp": "Issho ni omatsuri ni ikimashō.",
+    "ko": "같이 축제에 가요!",
+    "kr": "Gachi chukjee gayo!"
+   }
+  ]
+ },
+ {
+  "title": "Tặng quà",
+  "tips": {
+   "en": "May I…? là cách xin phép lịch sự.",
+   "ja": "〜てもいいですか nghĩa là có được phép … không?",
+   "ko": "-아/어도 돼요? nghĩa là có được phép … không?"
+  },
+  "cards": [
+   {
+    "id": 546,
+    "vi": "món quà",
+    "en": "gift",
+    "ja": "プレゼント",
+    "jp": "purezento",
+    "ko": "선물",
+    "kr": "seonmul"
+   },
+   {
+    "id": 547,
+    "vi": "hoa",
+    "en": "flowers",
+    "ja": "花",
+    "jp": "hana",
+    "ko": "꽃",
+    "kr": "kkot"
+   },
+   {
+    "id": 548,
+    "vi": "giấy gói quà",
+    "en": "wrapping paper",
+    "ja": "包装紙",
+    "jp": "hōsōshi",
+    "ko": "포장지",
+    "kr": "pojangji"
+   },
+   {
+    "id": 549,
+    "vi": "Đây là quà cho bạn.",
+    "en": "This is a gift for you.",
+    "ja": "これはあなたへのプレゼントです。",
+    "jp": "Kore wa anata e no purezento desu.",
+    "ko": "이거 선물이에요.",
+    "kr": "Igeo seonmurieyo."
+   },
+   {
+    "id": 550,
+    "vi": "Cảm ơn, tôi mở ra được không?",
+    "en": "Thank you. May I open it?",
+    "ja": "ありがとう。開けてもいいですか。",
+    "jp": "Arigatō. Akete mo ii desu ka?",
+    "ko": "고마워요. 열어 봐도 돼요?",
+    "kr": "Gomawoyo. Yeoreo bwado dwaeyo?"
+   },
+   {
+    "id": 551,
+    "vi": "Bạn không cần phải làm vậy đâu.",
+    "en": "You didn't have to.",
+    "ja": "気を使わないでください。",
+    "jp": "Ki o tsukawanaide kudasai.",
+    "ko": "이러지 않으셔도 되는데요.",
+    "kr": "Ireoji aneusyeodo doeneundeyo."
+   }
+  ]
+ },
+ {
+  "title": "Phỏng vấn xin việc",
+  "tips": {
+   "en": "Dùng have + years of experience để nói kinh nghiệm làm việc.",
+   "ja": "お願いします dùng khi nhờ lịch sự; たい nghĩa là muốn.",
+   "ko": "-아/어 주세요 nghĩa là xin hãy…; 왜 nghĩa là tại sao."
+  },
+  "cards": [
+   {
+    "id": 552,
+    "vi": "phỏng vấn",
+    "en": "interview",
+    "ja": "面接",
+    "jp": "mensetsu",
+    "ko": "면접",
+    "kr": "myeonjeop"
+   },
+   {
+    "id": 553,
+    "vi": "sơ yếu lý lịch",
+    "en": "résumé",
+    "ja": "履歴書",
+    "jp": "rirekisho",
+    "ko": "이력서",
+    "kr": "iryeokseo"
+   },
+   {
+    "id": 554,
+    "vi": "kinh nghiệm",
+    "en": "experience",
+    "ja": "経験",
+    "jp": "keiken",
+    "ko": "경험",
+    "kr": "gyeongheom"
+   },
+   {
+    "id": 555,
+    "vi": "Xin hãy giới thiệu bản thân.",
+    "en": "Please introduce yourself.",
+    "ja": "自己紹介をお願いします。",
+    "jp": "Jiko shōkai o onegai shimasu.",
+    "ko": "자기소개를 해 주세요.",
+    "kr": "Jagisogaereul hae juseyo."
+   },
+   {
+    "id": 556,
+    "vi": "Tôi có hai năm kinh nghiệm.",
+    "en": "I have two years of experience.",
+    "ja": "二年の経験があります。",
+    "jp": "Ninen no keiken ga arimasu.",
+    "ko": "이 년 동안 일한 경험이 있어요.",
+    "kr": "I nyeon dongan ilhan gyeongheomi isseoyo."
+   },
+   {
+    "id": 557,
+    "vi": "Tại sao bạn muốn làm việc ở đây?",
+    "en": "Why do you want to work here?",
+    "ja": "なぜここで働きたいのですか。",
+    "jp": "Naze koko de hatarakitai no desu ka?",
+    "ko": "왜 여기서 일하고 싶어요?",
+    "kr": "Wae yeogiseo ilhago sipeoyo?"
+   }
+  ]
+ },
+ {
+  "title": "Email công việc",
+  "tips": {
+   "en": "Dùng thì quá khứ sent cho việc đã gửi; I'll dùng khi hứa sẽ làm.",
+   "ja": "ご確認ください là cách nói kính ngữ của 確認してください.",
+   "ko": "-았/었어요 chỉ quá khứ; -(으)ㄹ게요 dùng để hứa sẽ làm."
+  },
+  "cards": [
+   {
+    "id": 558,
+    "vi": "thư điện tử",
+    "en": "email",
+    "ja": "メール",
+    "jp": "mēru",
+    "ko": "이메일",
+    "kr": "imeil"
+   },
+   {
+    "id": 559,
+    "vi": "tệp đính kèm",
+    "en": "attachment",
+    "ja": "添付ファイル",
+    "jp": "tenpu fairu",
+    "ko": "첨부 파일",
+    "kr": "cheombu pail"
+   },
+   {
+    "id": 560,
+    "vi": "thư trả lời",
+    "en": "reply",
+    "ja": "返信",
+    "jp": "henshin",
+    "ko": "답장",
+    "kr": "dapjang"
+   },
+   {
+    "id": 561,
+    "vi": "Tôi đã gửi email cho bạn.",
+    "en": "I sent you an email.",
+    "ja": "メールを送りました。",
+    "jp": "Mēru o okurimashita.",
+    "ko": "이메일을 보냈어요.",
+    "kr": "Imeireul bonaesseoyo."
+   },
+   {
+    "id": 562,
+    "vi": "Xin hãy kiểm tra tệp đính kèm.",
+    "en": "Please check the attachment.",
+    "ja": "添付ファイルをご確認ください。",
+    "jp": "Tenpu fairu o go-kakunin kudasai.",
+    "ko": "첨부 파일을 확인해 주세요.",
+    "kr": "Cheombu pa-ireul hwaginhae juseyo."
+   },
+   {
+    "id": 563,
+    "vi": "Tôi sẽ trả lời sớm.",
+    "en": "I'll reply soon.",
+    "ja": "すぐに返信します。",
+    "jp": "Sugu ni henshin shimasu.",
+    "ko": "곧 답장할게요.",
+    "kr": "Got dapjanghalgeyo."
+   }
+  ]
+ },
+ {
+  "title": "Sự cố máy tính",
+  "tips": {
+   "en": "won't + động từ diễn tả máy móc không chịu hoạt động.",
+   "ja": "〜てみてください nghĩa là hãy thử làm…",
+   "ko": "-아/어 보세요 nghĩa là hãy thử làm…; 안 + động từ nghĩa là không."
+  },
+  "cards": [
+   {
+    "id": 564,
+    "vi": "wifi",
+    "en": "Wi-Fi",
+    "ja": "ワイファイ",
+    "jp": "waifai",
+    "ko": "와이파이",
+    "kr": "waipai"
+   },
+   {
+    "id": 565,
+    "vi": "mật khẩu",
+    "en": "password",
+    "ja": "パスワード",
+    "jp": "pasuwādo",
+    "ko": "비밀번호",
+    "kr": "bimilbeonho"
+   },
+   {
+    "id": 566,
+    "vi": "máy in",
+    "en": "printer",
+    "ja": "プリンター",
+    "jp": "purintā",
+    "ko": "프린터",
+    "kr": "peurinteo"
+   },
+   {
+    "id": 567,
+    "vi": "Máy tính của tôi không bật lên được.",
+    "en": "My computer won't turn on.",
+    "ja": "パソコンがつきません。",
+    "jp": "Pasokon ga tsukimasen.",
+    "ko": "컴퓨터가 안 켜져요.",
+    "kr": "Keompyuteoga an kyeojyeoyo."
+   },
+   {
+    "id": 568,
+    "vi": "Mật khẩu wifi là gì?",
+    "en": "What's the Wi-Fi password?",
+    "ja": "ワイファイのパスワードは何ですか。",
+    "jp": "Waifai no pasuwādo wa nan desu ka?",
+    "ko": "와이파이 비밀번호가 뭐예요?",
+    "kr": "Waipai bimilbeonhoga mwoyeyo?"
+   },
+   {
+    "id": 569,
+    "vi": "Hãy thử khởi động lại.",
+    "en": "Try restarting it.",
+    "ja": "再起動してみてください。",
+    "jp": "Saikidō shite mite kudasai.",
+    "ko": "다시 시작해 보세요.",
+    "kr": "Dasi sijakae boseyo."
+   }
+  ]
+ },
+ {
+  "title": "Mời và từ chối",
+  "tips": {
+   "en": "Would you like to…? là lời mời lịch sự.",
+   "ja": "〜ませんか là lời mời nhẹ nhàng; ちょっと giúp lời từ chối mềm mỏng hơn.",
+   "ko": "-(으)ㄹ래요? dùng để rủ rê thân mật; 다음에 nghĩa là lần sau."
+  },
+  "cards": [
+   {
+    "id": 570,
+    "vi": "mời",
+    "en": "invite",
+    "ja": "誘う",
+    "jp": "sasou",
+    "ko": "초대하다",
+    "kr": "chodaehada"
+   },
+   {
+    "id": 571,
+    "vi": "đáng tiếc",
+    "en": "too bad",
+    "ja": "残念",
+    "jp": "zannen",
+    "ko": "아쉽다",
+    "kr": "aswipda"
+   },
+   {
+    "id": 572,
+    "vi": "lần sau",
+    "en": "next time",
+    "ja": "今度",
+    "jp": "kondo",
+    "ko": "다음에",
+    "kr": "daeume"
+   },
+   {
+    "id": 573,
+    "vi": "Tối thứ Sáu đi ăn tối với tôi nhé?",
+    "en": "Would you like to have dinner with me on Friday?",
+    "ja": "金曜日の夜、一緒に晩ご飯を食べませんか。",
+    "jp": "Kin'yōbi no yoru, issho ni bangohan o tabemasen ka?",
+    "ko": "금요일 저녁에 같이 저녁 먹을래요?",
+    "kr": "Geumyoil jeonyeoge gachi jeonyeok meogeullaeyo?"
+   },
+   {
+    "id": 574,
+    "vi": "Xin lỗi, hôm đó tôi bận.",
+    "en": "Sorry, I'm busy that day.",
+    "ja": "すみません、その日はちょっと忙しいです。",
+    "jp": "Sumimasen, sono hi wa chotto isogashii desu.",
+    "ko": "미안해요, 그날은 바빠요.",
+    "kr": "Mianhaeyo, geunareun bappayo."
+   },
+   {
+    "id": 575,
+    "vi": "Để lần sau nhé.",
+    "en": "Maybe next time.",
+    "ja": "また今度お願いします。",
+    "jp": "Mata kondo onegai shimasu.",
+    "ko": "다음에 같이 해요.",
+    "kr": "Daeume gachi haeyo."
+   }
+  ]
+ },
+ {
+  "title": "Tình huống khẩn cấp",
+  "tips": {
+   "en": "Câu khẩn cấp thường bắt đầu bằng động từ: Call…, Help!",
+   "ja": "〜てください nghĩa là xin hãy; 迷いました nghĩa là đã bị lạc.",
+   "ko": "-아/어 주세요 nghĩa là xin hãy giúp; -았/었어요 chỉ việc đã xảy ra."
+  },
+  "cards": [
+   {
+    "id": 576,
+    "vi": "cứu tôi với",
+    "en": "help",
+    "ja": "助けて",
+    "jp": "tasukete",
+    "ko": "도와주세요",
+    "kr": "dowajuseyo"
+   },
+   {
+    "id": 577,
+    "vi": "xe cứu thương",
+    "en": "ambulance",
+    "ja": "救急車",
+    "jp": "kyūkyūsha",
+    "ko": "구급차",
+    "kr": "gugeupcha"
+   },
+   {
+    "id": 578,
+    "vi": "hỏa hoạn",
+    "en": "fire (emergency)",
+    "ja": "火事",
+    "jp": "kaji",
+    "ko": "화재",
+    "kr": "hwajae"
+   },
+   {
+    "id": 579,
+    "vi": "Hãy gọi xe cứu thương!",
+    "en": "Call an ambulance!",
+    "ja": "救急車を呼んでください。",
+    "jp": "Kyūkyūsha o yonde kudasai.",
+    "ko": "구급차를 불러 주세요!",
+    "kr": "Gugeupchareul bulleo juseyo!"
+   },
+   {
+    "id": 580,
+    "vi": "Tôi bị lạc đường.",
+    "en": "I'm lost.",
+    "ja": "道に迷いました。",
+    "jp": "Michi ni mayoimashita.",
+    "ko": "길을 잃었어요.",
+    "kr": "Gireul ireosseoyo."
+   },
+   {
+    "id": 581,
+    "vi": "Có ai nói được tiếng Việt không?",
+    "en": "Does anyone speak Vietnamese?",
+    "ja": "ベトナム語を話せる人はいますか。",
+    "jp": "Betonamugo o hanaseru hito wa imasu ka?",
+    "ko": "베트남어 할 수 있는 사람 있어요?",
+    "kr": "Beteunameo hal su inneun saram isseoyo?"
+   }
+  ]
+ },
+ {
+  "title": "Ước mơ tương lai",
+  "tips": {
+   "en": "want to become nghĩa là muốn trở thành; be going to diễn tả dự định.",
+   "ja": "〜になりたい nghĩa là muốn trở thành; つもり diễn tả dự định.",
+   "ko": "-이/가 되고 싶어요 nghĩa là muốn trở thành; -(으)ㄹ 거예요 diễn tả dự định."
+  },
+  "cards": [
+   {
+    "id": 582,
+    "vi": "ước mơ",
+    "en": "dream",
+    "ja": "夢",
+    "jp": "yume",
+    "ko": "꿈",
+    "kr": "kkum"
+   },
+   {
+    "id": 583,
+    "vi": "tương lai",
+    "en": "future",
+    "ja": "将来",
+    "jp": "shōrai",
+    "ko": "미래",
+    "kr": "mirae"
+   },
+   {
+    "id": 584,
+    "vi": "mục tiêu",
+    "en": "goal",
+    "ja": "目標",
+    "jp": "mokuhyō",
+    "ko": "목표",
+    "kr": "mokpyo"
+   },
+   {
+    "id": 585,
+    "vi": "Ước mơ của bạn là gì?",
+    "en": "What is your dream?",
+    "ja": "あなたの夢は何ですか。",
+    "jp": "Anata no yume wa nan desu ka?",
+    "ko": "꿈이 뭐예요?",
+    "kr": "Kkumi mwoyeyo?"
+   },
+   {
+    "id": 586,
+    "vi": "Tôi muốn trở thành giáo viên.",
+    "en": "I want to become a teacher.",
+    "ja": "先生になりたいです。",
+    "jp": "Sensei ni naritai desu.",
+    "ko": "선생님이 되고 싶어요.",
+    "kr": "Seonsaengnimi doego sipeoyo."
+   },
+   {
+    "id": 587,
+    "vi": "Năm sau tôi định đi du học.",
+    "en": "I'm going to study abroad next year.",
+    "ja": "来年留学するつもりです。",
+    "jp": "Rainen ryūgaku suru tsumori desu.",
+    "ko": "내년에 유학을 갈 거예요.",
+    "kr": "Naenyeone yuhageul gal geoyeyo."
+   }
+  ]
+ }
+]

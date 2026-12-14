@@ -8,3 +8,5 @@ coverage
 *.log
 apps/api/target
 apps/api/uploads
+__pycache__/
+*.pyc

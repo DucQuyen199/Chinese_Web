@@ -1,0 +1,2690 @@
+[
+ [
+  {
+   "id": 300,
+   "vi": "Tạm biệt",
+   "en": "Goodbye",
+   "ja": "さようなら",
+   "jp": "sayōnara",
+   "ko": "안녕히 가세요",
+   "kr": "annyeonghi gaseyo"
+  },
+  {
+   "id": 301,
+   "vi": "Chúc ngủ ngon",
+   "en": "Good night",
+   "ja": "おやすみなさい",
+   "jp": "oyasuminasai",
+   "ko": "안녕히 주무세요",
+   "kr": "annyeonghi jumuseyo"
+  },
+  {
+   "id": 302,
+   "vi": "Hẹn gặp lại",
+   "en": "See you later",
+   "ja": "またね",
+   "jp": "mata ne",
+   "ko": "또 봐요",
+   "kr": "tto bwayo"
+  },
+  {
+   "id": 303,
+   "vi": "Vâng",
+   "en": "Yes",
+   "ja": "はい",
+   "jp": "hai",
+   "ko": "네",
+   "kr": "ne"
+  },
+  {
+   "id": 304,
+   "vi": "Không",
+   "en": "No",
+   "ja": "いいえ",
+   "jp": "iie",
+   "ko": "아니요",
+   "kr": "aniyo"
+  },
+  {
+   "id": 305,
+   "vi": "Không có gì",
+   "en": "You're welcome",
+   "ja": "どういたしまして",
+   "jp": "dō itashimashite",
+   "ko": "천만에요",
+   "kr": "cheonmaneyo"
+  }
+ ],
+ [
+  {
+   "id": 306,
+   "vi": "Tuổi",
+   "en": "age",
+   "ja": "年齢",
+   "jp": "nenrei",
+   "ko": "나이",
+   "kr": "nai"
+  },
+  {
+   "id": 307,
+   "vi": "Nghề nghiệp",
+   "en": "job",
+   "ja": "仕事",
+   "jp": "shigoto",
+   "ko": "직업",
+   "kr": "jigeop"
+  },
+  {
+   "id": 308,
+   "vi": "Sinh viên",
+   "en": "university student",
+   "ja": "大学生",
+   "jp": "daigakusei",
+   "ko": "대학생",
+   "kr": "daehaksaeng"
+  },
+  {
+   "id": 309,
+   "vi": "Họ (tên họ)",
+   "en": "family name",
+   "ja": "名字",
+   "jp": "myōji",
+   "ko": "성",
+   "kr": "seong"
+  },
+  {
+   "id": 310,
+   "vi": "Danh thiếp",
+   "en": "business card",
+   "ja": "名刺",
+   "jp": "meishi",
+   "ko": "명함",
+   "kr": "myeongham"
+  },
+  {
+   "id": 311,
+   "vi": "Tự giới thiệu",
+   "en": "self-introduction",
+   "ja": "自己紹介",
+   "jp": "jiko shōkai",
+   "ko": "자기소개",
+   "kr": "jagisogae"
+  }
+ ],
+ [
+  {
+   "id": 312,
+   "vi": "Đất nước",
+   "en": "country",
+   "ja": "国",
+   "jp": "kuni",
+   "ko": "나라",
+   "kr": "nara"
+  },
+  {
+   "id": 313,
+   "vi": "Nhật Bản",
+   "en": "Japan",
+   "ja": "日本",
+   "jp": "Nihon",
+   "ko": "일본",
+   "kr": "Ilbon"
+  },
+  {
+   "id": 314,
+   "vi": "Hàn Quốc",
+   "en": "Korea",
+   "ja": "韓国",
+   "jp": "Kankoku",
+   "ko": "한국",
+   "kr": "Hanguk"
+  },
+  {
+   "id": 315,
+   "vi": "Nước Mỹ",
+   "en": "America",
+   "ja": "アメリカ",
+   "jp": "Amerika",
+   "ko": "미국",
+   "kr": "Miguk"
+  },
+  {
+   "id": 316,
+   "vi": "Nông thôn",
+   "en": "countryside",
+   "ja": "田舎",
+   "jp": "inaka",
+   "ko": "시골",
+   "kr": "sigol"
+  },
+  {
+   "id": 317,
+   "vi": "Biển",
+   "en": "sea",
+   "ja": "海",
+   "jp": "umi",
+   "ko": "바다",
+   "kr": "bada"
+  }
+ ],
+ [
+  {
+   "id": 318,
+   "vi": "Anh chị em",
+   "en": "siblings",
+   "ja": "兄弟",
+   "jp": "kyōdai",
+   "ko": "형제",
+   "kr": "hyeongje"
+  },
+  {
+   "id": 319,
+   "vi": "Em gái",
+   "en": "younger sister",
+   "ja": "妹",
+   "jp": "imōto",
+   "ko": "여동생",
+   "kr": "yeodongsaeng"
+  },
+  {
+   "id": 320,
+   "vi": "Ông",
+   "en": "grandfather",
+   "ja": "祖父",
+   "jp": "sofu",
+   "ko": "할아버지",
+   "kr": "harabeoji"
+  },
+  {
+   "id": 321,
+   "vi": "Bà",
+   "en": "grandmother",
+   "ja": "祖母",
+   "jp": "sobo",
+   "ko": "할머니",
+   "kr": "halmeoni"
+  },
+  {
+   "id": 322,
+   "vi": "Con trai",
+   "en": "son",
+   "ja": "息子",
+   "jp": "musuko",
+   "ko": "아들",
+   "kr": "adeul"
+  },
+  {
+   "id": 323,
+   "vi": "Con gái",
+   "en": "daughter",
+   "ja": "娘",
+   "jp": "musume",
+   "ko": "딸",
+   "kr": "ttal"
+  }
+ ],
+ [
+  {
+   "id": 324,
+   "vi": "Bốn",
+   "en": "four",
+   "ja": "四",
+   "jp": "yon",
+   "ko": "넷",
+   "kr": "net"
+  },
+  {
+   "id": 325,
+   "vi": "Năm",
+   "en": "five",
+   "ja": "五",
+   "jp": "go",
+   "ko": "다섯",
+   "kr": "daseot"
+  },
+  {
+   "id": 326,
+   "vi": "Mười",
+   "en": "ten",
+   "ja": "十",
+   "jp": "jū",
+   "ko": "십",
+   "kr": "sip"
+  },
+  {
+   "id": 327,
+   "vi": "Một trăm",
+   "en": "one hundred",
+   "ja": "百",
+   "jp": "hyaku",
+   "ko": "백",
+   "kr": "baek"
+  },
+  {
+   "id": 328,
+   "vi": "Nhiều",
+   "en": "many",
+   "ja": "たくさん",
+   "jp": "takusan",
+   "ko": "많이",
+   "kr": "mani"
+  },
+  {
+   "id": 329,
+   "vi": "Mấy cái",
+   "en": "how many",
+   "ja": "いくつ",
+   "jp": "ikutsu",
+   "ko": "몇 개",
+   "kr": "myeot gae"
+  }
+ ],
+ [
+  {
+   "id": 330,
+   "vi": "Giờ",
+   "en": "o'clock",
+   "ja": "時",
+   "jp": "ji",
+   "ko": "시",
+   "kr": "si"
+  },
+  {
+   "id": 331,
+   "vi": "Phút",
+   "en": "minute",
+   "ja": "分",
+   "jp": "fun",
+   "ko": "분",
+   "kr": "bun"
+  },
+  {
+   "id": 332,
+   "vi": "Ban ngày",
+   "en": "daytime",
+   "ja": "昼",
+   "jp": "hiru",
+   "ko": "낮",
+   "kr": "nat"
+  },
+  {
+   "id": 333,
+   "vi": "Rưỡi",
+   "en": "half past",
+   "ja": "半",
+   "jp": "han",
+   "ko": "반",
+   "kr": "ban"
+  },
+  {
+   "id": 334,
+   "vi": "Đồng hồ",
+   "en": "clock",
+   "ja": "時計",
+   "jp": "tokei",
+   "ko": "시계",
+   "kr": "sigye"
+  },
+  {
+   "id": 335,
+   "vi": "Sớm",
+   "en": "early",
+   "ja": "早い",
+   "jp": "hayai",
+   "ko": "이르다",
+   "kr": "ireuda"
+  }
+ ],
+ [
+  {
+   "id": 336,
+   "vi": "Nước ép",
+   "en": "juice",
+   "ja": "ジュース",
+   "jp": "jūsu",
+   "ko": "주스",
+   "kr": "juseu"
+  },
+  {
+   "id": 337,
+   "vi": "Bánh ngọt",
+   "en": "cake",
+   "ja": "ケーキ",
+   "jp": "kēki",
+   "ko": "케이크",
+   "kr": "keikeu"
+  },
+  {
+   "id": 338,
+   "vi": "Đá lạnh",
+   "en": "ice",
+   "ja": "氷",
+   "jp": "kōri",
+   "ko": "얼음",
+   "kr": "eoreum"
+  },
+  {
+   "id": 339,
+   "vi": "Cốc",
+   "en": "cup",
+   "ja": "カップ",
+   "jp": "kappu",
+   "ko": "컵",
+   "kr": "keop"
+  },
+  {
+   "id": 340,
+   "vi": "Nóng (đồ uống)",
+   "en": "hot",
+   "ja": "熱い",
+   "jp": "atsui",
+   "ko": "뜨겁다",
+   "kr": "tteugeopda"
+  },
+  {
+   "id": 341,
+   "vi": "Lạnh (đồ uống)",
+   "en": "cold",
+   "ja": "冷たい",
+   "jp": "tsumetai",
+   "ko": "차갑다",
+   "kr": "chagapda"
+  }
+ ],
+ [
+  {
+   "id": 342,
+   "vi": "Cá",
+   "en": "fish",
+   "ja": "魚",
+   "jp": "sakana",
+   "ko": "생선",
+   "kr": "saengseon"
+  },
+  {
+   "id": 343,
+   "vi": "Trứng",
+   "en": "egg",
+   "ja": "卵",
+   "jp": "tamago",
+   "ko": "달걀",
+   "kr": "dalgyal"
+  },
+  {
+   "id": 344,
+   "vi": "Mì",
+   "en": "noodles",
+   "ja": "麺",
+   "jp": "men",
+   "ko": "국수",
+   "kr": "guksu"
+  },
+  {
+   "id": 345,
+   "vi": "Đũa",
+   "en": "chopsticks",
+   "ja": "箸",
+   "jp": "hashi",
+   "ko": "젓가락",
+   "kr": "jeotgarak"
+  },
+  {
+   "id": 346,
+   "vi": "Thìa",
+   "en": "spoon",
+   "ja": "スプーン",
+   "jp": "supūn",
+   "ko": "숟가락",
+   "kr": "sutgarak"
+  },
+  {
+   "id": 347,
+   "vi": "Hóa đơn",
+   "en": "bill",
+   "ja": "お会計",
+   "jp": "okaikei",
+   "ko": "계산서",
+   "kr": "gyesanseo"
+  }
+ ],
+ [
+  {
+   "id": 348,
+   "vi": "Rẻ",
+   "en": "cheap",
+   "ja": "安い",
+   "jp": "yasui",
+   "ko": "싸다",
+   "kr": "ssada"
+  },
+  {
+   "id": 349,
+   "vi": "Đắt",
+   "en": "expensive",
+   "ja": "高い",
+   "jp": "takai",
+   "ko": "비싸다",
+   "kr": "bissada"
+  },
+  {
+   "id": 350,
+   "vi": "Áo sơ mi",
+   "en": "shirt",
+   "ja": "シャツ",
+   "jp": "shatsu",
+   "ko": "셔츠",
+   "kr": "syeocheu"
+  },
+  {
+   "id": 351,
+   "vi": "Giày",
+   "en": "shoes",
+   "ja": "靴",
+   "jp": "kutsu",
+   "ko": "신발",
+   "kr": "sinbal"
+  },
+  {
+   "id": 352,
+   "vi": "Cỡ",
+   "en": "size",
+   "ja": "サイズ",
+   "jp": "saizu",
+   "ko": "사이즈",
+   "kr": "saijeu"
+  },
+  {
+   "id": 353,
+   "vi": "Giảm giá",
+   "en": "discount",
+   "ja": "割引",
+   "jp": "waribiki",
+   "ko": "할인",
+   "kr": "harin"
+  }
+ ],
+ [
+  {
+   "id": 354,
+   "vi": "Đi thẳng",
+   "en": "straight ahead",
+   "ja": "まっすぐ",
+   "jp": "massugu",
+   "ko": "직진",
+   "kr": "jikjin"
+  },
+  {
+   "id": 355,
+   "vi": "Ngã tư",
+   "en": "intersection",
+   "ja": "交差点",
+   "jp": "kōsaten",
+   "ko": "사거리",
+   "kr": "sageori"
+  },
+  {
+   "id": 356,
+   "vi": "Gần",
+   "en": "near",
+   "ja": "近い",
+   "jp": "chikai",
+   "ko": "가깝다",
+   "kr": "gakkapda"
+  },
+  {
+   "id": 357,
+   "vi": "Xa",
+   "en": "far",
+   "ja": "遠い",
+   "jp": "tōi",
+   "ko": "멀다",
+   "kr": "meolda"
+  },
+  {
+   "id": 358,
+   "vi": "Bản đồ",
+   "en": "map",
+   "ja": "地図",
+   "jp": "chizu",
+   "ko": "지도",
+   "kr": "jido"
+  },
+  {
+   "id": 359,
+   "vi": "Đèn giao thông",
+   "en": "traffic light",
+   "ja": "信号",
+   "jp": "shingō",
+   "ko": "신호등",
+   "kr": "sinhodeung"
+  }
+ ],
+ [
+  {
+   "id": 360,
+   "vi": "Taxi",
+   "en": "taxi",
+   "ja": "タクシー",
+   "jp": "takushī",
+   "ko": "택시",
+   "kr": "taeksi"
+  },
+  {
+   "id": 361,
+   "vi": "Xe đạp",
+   "en": "bicycle",
+   "ja": "自転車",
+   "jp": "jitensha",
+   "ko": "자전거",
+   "kr": "jajeongeo"
+  },
+  {
+   "id": 362,
+   "vi": "Bến xe buýt",
+   "en": "bus stop",
+   "ja": "バス停",
+   "jp": "basutei",
+   "ko": "버스 정류장",
+   "kr": "beoseu jeongnyujang"
+  },
+  {
+   "id": 363,
+   "vi": "Đi bộ",
+   "en": "walk",
+   "ja": "歩く",
+   "jp": "aruku",
+   "ko": "걷다",
+   "kr": "geotda"
+  },
+  {
+   "id": 364,
+   "vi": "Lái xe",
+   "en": "drive",
+   "ja": "運転する",
+   "jp": "unten suru",
+   "ko": "운전하다",
+   "kr": "unjeonhada"
+  },
+  {
+   "id": 365,
+   "vi": "Chuyển tàu",
+   "en": "transfer",
+   "ja": "乗り換え",
+   "jp": "norikae",
+   "ko": "환승",
+   "kr": "hwanseung"
+  }
+ ],
+ [
+  {
+   "id": 366,
+   "vi": "Đặt phòng",
+   "en": "reservation",
+   "ja": "予約",
+   "jp": "yoyaku",
+   "ko": "예약",
+   "kr": "yeyak"
+  },
+  {
+   "id": 367,
+   "vi": "Lễ tân",
+   "en": "front desk",
+   "ja": "フロント",
+   "jp": "furonto",
+   "ko": "프런트",
+   "kr": "peureonteu"
+  },
+  {
+   "id": 368,
+   "vi": "Nhận phòng",
+   "en": "check-in",
+   "ja": "チェックイン",
+   "jp": "chekkuin",
+   "ko": "체크인",
+   "kr": "chekeuin"
+  },
+  {
+   "id": 369,
+   "vi": "Trả phòng",
+   "en": "check-out",
+   "ja": "チェックアウト",
+   "jp": "chekkuauto",
+   "ko": "체크아웃",
+   "kr": "chekeuaut"
+  },
+  {
+   "id": 370,
+   "vi": "Bữa sáng",
+   "en": "breakfast",
+   "ja": "朝ご飯",
+   "jp": "asagohan",
+   "ko": "아침 식사",
+   "kr": "achim siksa"
+  },
+  {
+   "id": 371,
+   "vi": "Thang máy",
+   "en": "elevator",
+   "ja": "エレベーター",
+   "jp": "erebētā",
+   "ko": "엘리베이터",
+   "kr": "ellibeiteo"
+  }
+ ],
+ [
+  {
+   "id": 372,
+   "vi": "Nắng",
+   "en": "sunny",
+   "ja": "晴れ",
+   "jp": "hare",
+   "ko": "맑음",
+   "kr": "malgeum"
+  },
+  {
+   "id": 373,
+   "vi": "Nhiều mây",
+   "en": "cloudy",
+   "ja": "曇り",
+   "jp": "kumori",
+   "ko": "흐림",
+   "kr": "heurim"
+  },
+  {
+   "id": 374,
+   "vi": "Oi bức",
+   "en": "hot (weather)",
+   "ja": "暑い",
+   "jp": "atsui",
+   "ko": "덥다",
+   "kr": "deopda"
+  },
+  {
+   "id": 375,
+   "vi": "Rét",
+   "en": "cold (weather)",
+   "ja": "寒い",
+   "jp": "samui",
+   "ko": "춥다",
+   "kr": "chupda"
+  },
+  {
+   "id": 376,
+   "vi": "Ô (dù)",
+   "en": "umbrella",
+   "ja": "傘",
+   "jp": "kasa",
+   "ko": "우산",
+   "kr": "usan"
+  },
+  {
+   "id": 377,
+   "vi": "Dự báo thời tiết",
+   "en": "weather forecast",
+   "ja": "天気予報",
+   "jp": "tenki yohō",
+   "ko": "일기 예보",
+   "kr": "ilgi yebo"
+  }
+ ],
+ [
+  {
+   "id": 378,
+   "vi": "Thể thao",
+   "en": "sports",
+   "ja": "スポーツ",
+   "jp": "supōtsu",
+   "ko": "운동",
+   "kr": "undong"
+  },
+  {
+   "id": 379,
+   "vi": "Bơi lội",
+   "en": "swimming",
+   "ja": "水泳",
+   "jp": "suiei",
+   "ko": "수영",
+   "kr": "suyeong"
+  },
+  {
+   "id": 380,
+   "vi": "Vẽ tranh",
+   "en": "drawing",
+   "ja": "絵を描くこと",
+   "jp": "e o kaku koto",
+   "ko": "그림 그리기",
+   "kr": "geurim geurigi"
+  },
+  {
+   "id": 381,
+   "vi": "Du lịch",
+   "en": "travel",
+   "ja": "旅行",
+   "jp": "ryokō",
+   "ko": "여행",
+   "kr": "yeohaeng"
+  },
+  {
+   "id": 382,
+   "vi": "Trò chơi điện tử",
+   "en": "video games",
+   "ja": "ゲーム",
+   "jp": "gēmu",
+   "ko": "게임",
+   "kr": "geim"
+  },
+  {
+   "id": 383,
+   "vi": "Nhảy múa",
+   "en": "dancing",
+   "ja": "ダンス",
+   "jp": "dansu",
+   "ko": "춤",
+   "kr": "chum"
+  }
+ ],
+ [
+  {
+   "id": 384,
+   "vi": "Lớp học",
+   "en": "classroom",
+   "ja": "教室",
+   "jp": "kyōshitsu",
+   "ko": "교실",
+   "kr": "gyosil"
+  },
+  {
+   "id": 385,
+   "vi": "Bút",
+   "en": "pen",
+   "ja": "ペン",
+   "jp": "pen",
+   "ko": "펜",
+   "kr": "pen"
+  },
+  {
+   "id": 386,
+   "vi": "Vở",
+   "en": "notebook",
+   "ja": "ノート",
+   "jp": "nōto",
+   "ko": "공책",
+   "kr": "gongchaek"
+  },
+  {
+   "id": 387,
+   "vi": "Kỳ thi",
+   "en": "exam",
+   "ja": "試験",
+   "jp": "shiken",
+   "ko": "시험",
+   "kr": "siheom"
+  },
+  {
+   "id": 388,
+   "vi": "Từ điển",
+   "en": "dictionary",
+   "ja": "辞書",
+   "jp": "jisho",
+   "ko": "사전",
+   "kr": "sajeon"
+  },
+  {
+   "id": 389,
+   "vi": "Giờ giải lao",
+   "en": "break time",
+   "ja": "休み時間",
+   "jp": "yasumi jikan",
+   "ko": "쉬는 시간",
+   "kr": "swineun sigan"
+  }
+ ],
+ [
+  {
+   "id": 390,
+   "vi": "Đồng nghiệp",
+   "en": "colleague",
+   "ja": "同僚",
+   "jp": "dōryō",
+   "ko": "동료",
+   "kr": "dongnyo"
+  },
+  {
+   "id": 391,
+   "vi": "Cấp trên",
+   "en": "boss",
+   "ja": "上司",
+   "jp": "jōshi",
+   "ko": "상사",
+   "kr": "sangsa"
+  },
+  {
+   "id": 392,
+   "vi": "Lương",
+   "en": "salary",
+   "ja": "給料",
+   "jp": "kyūryō",
+   "ko": "월급",
+   "kr": "wolgeup"
+  },
+  {
+   "id": 393,
+   "vi": "Làm thêm giờ",
+   "en": "overtime",
+   "ja": "残業",
+   "jp": "zangyō",
+   "ko": "야근",
+   "kr": "yageun"
+  },
+  {
+   "id": 394,
+   "vi": "Kỳ nghỉ phép",
+   "en": "vacation",
+   "ja": "休暇",
+   "jp": "kyūka",
+   "ko": "휴가",
+   "kr": "hyuga"
+  },
+  {
+   "id": 395,
+   "vi": "Máy tính",
+   "en": "computer",
+   "ja": "パソコン",
+   "jp": "pasokon",
+   "ko": "컴퓨터",
+   "kr": "keompyuteo"
+  }
+ ],
+ [
+  {
+   "id": 396,
+   "vi": "Thuốc",
+   "en": "medicine",
+   "ja": "薬",
+   "jp": "kusuri",
+   "ko": "약",
+   "kr": "yak"
+  },
+  {
+   "id": 397,
+   "vi": "Sốt",
+   "en": "fever",
+   "ja": "熱",
+   "jp": "netsu",
+   "ko": "열",
+   "kr": "yeol"
+  },
+  {
+   "id": 398,
+   "vi": "Ho",
+   "en": "cough",
+   "ja": "咳",
+   "jp": "seki",
+   "ko": "기침",
+   "kr": "gichim"
+  },
+  {
+   "id": 399,
+   "vi": "Cảm lạnh",
+   "en": "a cold",
+   "ja": "風邪",
+   "jp": "kaze",
+   "ko": "감기",
+   "kr": "gamgi"
+  },
+  {
+   "id": 400,
+   "vi": "Bụng",
+   "en": "stomach",
+   "ja": "お腹",
+   "jp": "onaka",
+   "ko": "배",
+   "kr": "bae"
+  },
+  {
+   "id": 401,
+   "vi": "Nghỉ ngơi",
+   "en": "rest",
+   "ja": "休む",
+   "jp": "yasumu",
+   "ko": "쉬다",
+   "kr": "swida"
+  }
+ ],
+ [
+  {
+   "id": 402,
+   "vi": "Hôm qua",
+   "en": "yesterday",
+   "ja": "昨日",
+   "jp": "kinō",
+   "ko": "어제",
+   "kr": "eoje"
+  },
+  {
+   "id": 403,
+   "vi": "Tuần sau",
+   "en": "next week",
+   "ja": "来週",
+   "jp": "raishū",
+   "ko": "다음 주",
+   "kr": "daeum ju"
+  },
+  {
+   "id": 404,
+   "vi": "Cuộc hẹn",
+   "en": "appointment",
+   "ja": "約束",
+   "jp": "yakusoku",
+   "ko": "약속",
+   "kr": "yaksok"
+  },
+  {
+   "id": 405,
+   "vi": "Rảnh rỗi",
+   "en": "free (not busy)",
+   "ja": "暇",
+   "jp": "hima",
+   "ko": "한가하다",
+   "kr": "hangahada"
+  },
+  {
+   "id": 406,
+   "vi": "Bận",
+   "en": "busy",
+   "ja": "忙しい",
+   "jp": "isogashii",
+   "ko": "바쁘다",
+   "kr": "bappeuda"
+  },
+  {
+   "id": 407,
+   "vi": "Đến muộn",
+   "en": "be late",
+   "ja": "遅れる",
+   "jp": "okureru",
+   "ko": "늦다",
+   "kr": "neutda"
+  }
+ ],
+ [
+  {
+   "id": 408,
+   "vi": "Phòng ngủ",
+   "en": "bedroom",
+   "ja": "寝室",
+   "jp": "shinshitsu",
+   "ko": "침실",
+   "kr": "chimsil"
+  },
+  {
+   "id": 409,
+   "vi": "Nhà bếp",
+   "en": "kitchen",
+   "ja": "台所",
+   "jp": "daidokoro",
+   "ko": "부엌",
+   "kr": "bueok"
+  },
+  {
+   "id": 410,
+   "vi": "Phòng tắm",
+   "en": "bathroom",
+   "ja": "お風呂",
+   "jp": "ofuro",
+   "ko": "욕실",
+   "kr": "yoksil"
+  },
+  {
+   "id": 411,
+   "vi": "Chủ nhà",
+   "en": "landlord",
+   "ja": "大家さん",
+   "jp": "ōya-san",
+   "ko": "집주인",
+   "kr": "jipjuin"
+  },
+  {
+   "id": 412,
+   "vi": "Hợp đồng",
+   "en": "contract",
+   "ja": "契約",
+   "jp": "keiyaku",
+   "ko": "계약",
+   "kr": "gyeyak"
+  },
+  {
+   "id": 413,
+   "vi": "Tiền đặt cọc",
+   "en": "deposit",
+   "ja": "敷金",
+   "jp": "shikikin",
+   "ko": "보증금",
+   "kr": "bojeunggeum"
+  }
+ ],
+ [
+  {
+   "id": 414,
+   "vi": "Giặt quần áo",
+   "en": "do laundry",
+   "ja": "洗濯する",
+   "jp": "sentaku suru",
+   "ko": "빨래하다",
+   "kr": "ppallaehada"
+  },
+  {
+   "id": 415,
+   "vi": "Rửa bát",
+   "en": "wash the dishes",
+   "ja": "皿を洗う",
+   "jp": "sara o arau",
+   "ko": "설거지하다",
+   "kr": "seolgeojihada"
+  },
+  {
+   "id": 416,
+   "vi": "Đổ rác",
+   "en": "take out the trash",
+   "ja": "ゴミを出す",
+   "jp": "gomi o dasu",
+   "ko": "쓰레기를 버리다",
+   "kr": "sseuregireul beorida"
+  },
+  {
+   "id": 417,
+   "vi": "Máy hút bụi",
+   "en": "vacuum cleaner",
+   "ja": "掃除機",
+   "jp": "sōjiki",
+   "ko": "청소기",
+   "kr": "cheongsogi"
+  },
+  {
+   "id": 418,
+   "vi": "Giường",
+   "en": "bed",
+   "ja": "ベッド",
+   "jp": "beddo",
+   "ko": "침대",
+   "kr": "chimdae"
+  },
+  {
+   "id": 419,
+   "vi": "Quần áo",
+   "en": "clothes",
+   "ja": "服",
+   "jp": "fuku",
+   "ko": "옷",
+   "kr": "ot"
+  }
+ ],
+ [
+  {
+   "id": 420,
+   "vi": "Nồi",
+   "en": "pot",
+   "ja": "鍋",
+   "jp": "nabe",
+   "ko": "냄비",
+   "kr": "naembi"
+  },
+  {
+   "id": 421,
+   "vi": "Dao",
+   "en": "knife",
+   "ja": "包丁",
+   "jp": "hōchō",
+   "ko": "칼",
+   "kr": "kal"
+  },
+  {
+   "id": 422,
+   "vi": "Dầu ăn",
+   "en": "cooking oil",
+   "ja": "油",
+   "jp": "abura",
+   "ko": "기름",
+   "kr": "gireum"
+  },
+  {
+   "id": 423,
+   "vi": "Nước tương",
+   "en": "soy sauce",
+   "ja": "醤油",
+   "jp": "shōyu",
+   "ko": "간장",
+   "kr": "ganjang"
+  },
+  {
+   "id": 424,
+   "vi": "Cắt",
+   "en": "cut",
+   "ja": "切る",
+   "jp": "kiru",
+   "ko": "자르다",
+   "kr": "jareuda"
+  },
+  {
+   "id": 425,
+   "vi": "Luộc",
+   "en": "boil",
+   "ja": "ゆでる",
+   "jp": "yuderu",
+   "ko": "삶다",
+   "kr": "samda"
+  }
+ ],
+ [
+  {
+   "id": 426,
+   "vi": "Trái cây",
+   "en": "fruit",
+   "ja": "果物",
+   "jp": "kudamono",
+   "ko": "과일",
+   "kr": "gwail"
+  },
+  {
+   "id": 427,
+   "vi": "Bánh mì",
+   "en": "bread",
+   "ja": "パン",
+   "jp": "pan",
+   "ko": "빵",
+   "kr": "ppang"
+  },
+  {
+   "id": 428,
+   "vi": "Thịt bò",
+   "en": "beef",
+   "ja": "牛肉",
+   "jp": "gyūniku",
+   "ko": "소고기",
+   "kr": "sogogi"
+  },
+  {
+   "id": 429,
+   "vi": "Táo",
+   "en": "apple",
+   "ja": "りんご",
+   "jp": "ringo",
+   "ko": "사과",
+   "kr": "sagwa"
+  },
+  {
+   "id": 430,
+   "vi": "Biên lai",
+   "en": "receipt",
+   "ja": "レシート",
+   "jp": "reshīto",
+   "ko": "영수증",
+   "kr": "yeongsujeung"
+  },
+  {
+   "id": 431,
+   "vi": "Khuyến mãi",
+   "en": "sale",
+   "ja": "セール",
+   "jp": "sēru",
+   "ko": "세일",
+   "kr": "seil"
+  }
+ ],
+ [
+  {
+   "id": 432,
+   "vi": "Thư",
+   "en": "letter",
+   "ja": "手紙",
+   "jp": "tegami",
+   "ko": "편지",
+   "kr": "pyeonji"
+  },
+  {
+   "id": 433,
+   "vi": "Tem",
+   "en": "stamp",
+   "ja": "切手",
+   "jp": "kitte",
+   "ko": "우표",
+   "kr": "upyo"
+  },
+  {
+   "id": 434,
+   "vi": "Phong bì",
+   "en": "envelope",
+   "ja": "封筒",
+   "jp": "fūtō",
+   "ko": "봉투",
+   "kr": "bongtu"
+  },
+  {
+   "id": 435,
+   "vi": "Gửi",
+   "en": "send",
+   "ja": "送る",
+   "jp": "okuru",
+   "ko": "보내다",
+   "kr": "bonaeda"
+  },
+  {
+   "id": 436,
+   "vi": "Mã bưu chính",
+   "en": "postal code",
+   "ja": "郵便番号",
+   "jp": "yūbin bangō",
+   "ko": "우편번호",
+   "kr": "upyeonbeonho"
+  },
+  {
+   "id": 437,
+   "vi": "Chuyển phát nhanh",
+   "en": "express mail",
+   "ja": "速達",
+   "jp": "sokutatsu",
+   "ko": "빠른우편",
+   "kr": "ppareunupyeon"
+  }
+ ],
+ [
+  {
+   "id": 438,
+   "vi": "Số điện thoại",
+   "en": "phone number",
+   "ja": "電話番号",
+   "jp": "denwa bangō",
+   "ko": "전화번호",
+   "kr": "jeonhwabeonho"
+  },
+  {
+   "id": 439,
+   "vi": "A lô",
+   "en": "Hello? (on the phone)",
+   "ja": "もしもし",
+   "jp": "moshimoshi",
+   "ko": "여보세요",
+   "kr": "yeoboseyo"
+  },
+  {
+   "id": 440,
+   "vi": "Điện thoại di động",
+   "en": "mobile phone",
+   "ja": "携帯電話",
+   "jp": "keitai denwa",
+   "ko": "휴대폰",
+   "kr": "hyudaepon"
+  },
+  {
+   "id": 441,
+   "vi": "Nghe máy",
+   "en": "answer the phone",
+   "ja": "電話に出る",
+   "jp": "denwa ni deru",
+   "ko": "전화를 받다",
+   "kr": "jeonhwareul batda"
+  },
+  {
+   "id": 442,
+   "vi": "Pin",
+   "en": "battery",
+   "ja": "バッテリー",
+   "jp": "batterī",
+   "ko": "배터리",
+   "kr": "baeteori"
+  },
+  {
+   "id": 443,
+   "vi": "Cúp máy",
+   "en": "hang up",
+   "ja": "電話を切る",
+   "jp": "denwa o kiru",
+   "ko": "전화를 끊다",
+   "kr": "jeonhwareul kkeunta"
+  }
+ ],
+ [
+  {
+   "id": 444,
+   "vi": "Chuyến bay",
+   "en": "flight",
+   "ja": "フライト",
+   "jp": "furaito",
+   "ko": "항공편",
+   "kr": "hanggongpyeon"
+  },
+  {
+   "id": 445,
+   "vi": "Máy bay",
+   "en": "airplane",
+   "ja": "飛行機",
+   "jp": "hikōki",
+   "ko": "비행기",
+   "kr": "bihaenggi"
+  },
+  {
+   "id": 446,
+   "vi": "Thẻ lên máy bay",
+   "en": "boarding pass",
+   "ja": "搭乗券",
+   "jp": "tōjōken",
+   "ko": "탑승권",
+   "kr": "tapseunggwon"
+  },
+  {
+   "id": 447,
+   "vi": "Khởi hành",
+   "en": "departure",
+   "ja": "出発",
+   "jp": "shuppatsu",
+   "ko": "출발",
+   "kr": "chulbal"
+  },
+  {
+   "id": 448,
+   "vi": "Đến nơi",
+   "en": "arrival",
+   "ja": "到着",
+   "jp": "tōchaku",
+   "ko": "도착",
+   "kr": "dochak"
+  },
+  {
+   "id": 449,
+   "vi": "Hải quan",
+   "en": "customs",
+   "ja": "税関",
+   "jp": "zeikan",
+   "ko": "세관",
+   "kr": "segwan"
+  }
+ ],
+ [
+  {
+   "id": 450,
+   "vi": "Quầy bán vé",
+   "en": "ticket office",
+   "ja": "切符売り場",
+   "jp": "kippu uriba",
+   "ko": "매표소",
+   "kr": "maepyoso"
+  },
+  {
+   "id": 451,
+   "vi": "Sân ga",
+   "en": "platform",
+   "ja": "ホーム",
+   "jp": "hōmu",
+   "ko": "승강장",
+   "kr": "seunggangjang"
+  },
+  {
+   "id": 452,
+   "vi": "Tàu tốc hành",
+   "en": "express train",
+   "ja": "特急",
+   "jp": "tokkyū",
+   "ko": "급행열차",
+   "kr": "geuphaengyeolcha"
+  },
+  {
+   "id": 453,
+   "vi": "Lịch tàu chạy",
+   "en": "timetable",
+   "ja": "時刻表",
+   "jp": "jikokuhyō",
+   "ko": "시간표",
+   "kr": "siganpyo"
+  },
+  {
+   "id": 454,
+   "vi": "Ghế đặt trước",
+   "en": "reserved seat",
+   "ja": "指定席",
+   "jp": "shiteiseki",
+   "ko": "지정석",
+   "kr": "jijeongseok"
+  },
+  {
+   "id": 455,
+   "vi": "Toa tàu",
+   "en": "train car",
+   "ja": "車両",
+   "jp": "sharyō",
+   "ko": "객차",
+   "kr": "gaekcha"
+  }
+ ],
+ [
+  {
+   "id": 456,
+   "vi": "Lối ra",
+   "en": "exit",
+   "ja": "出口",
+   "jp": "deguchi",
+   "ko": "출구",
+   "kr": "chulgu"
+  },
+  {
+   "id": 457,
+   "vi": "Vé vào cửa",
+   "en": "admission ticket",
+   "ja": "入場券",
+   "jp": "nyūjōken",
+   "ko": "입장권",
+   "kr": "ipjanggwon"
+  },
+  {
+   "id": 458,
+   "vi": "Chùa",
+   "en": "temple",
+   "ja": "お寺",
+   "jp": "otera",
+   "ko": "절",
+   "kr": "jeol"
+  },
+  {
+   "id": 459,
+   "vi": "Hướng dẫn viên",
+   "en": "tour guide",
+   "ja": "ガイド",
+   "jp": "gaido",
+   "ko": "가이드",
+   "kr": "gaideu"
+  },
+  {
+   "id": 460,
+   "vi": "Quà lưu niệm",
+   "en": "souvenir",
+   "ja": "お土産",
+   "jp": "omiyage",
+   "ko": "기념품",
+   "kr": "ginyeompum"
+  },
+  {
+   "id": 461,
+   "vi": "Cung điện",
+   "en": "palace",
+   "ja": "宮殿",
+   "jp": "kyūden",
+   "ko": "궁전",
+   "kr": "gungjeon"
+  }
+ ],
+ [
+  {
+   "id": 462,
+   "vi": "Ba lô",
+   "en": "backpack",
+   "ja": "リュック",
+   "jp": "ryukku",
+   "ko": "배낭",
+   "kr": "baenang"
+  },
+  {
+   "id": 463,
+   "vi": "Màu đỏ",
+   "en": "red",
+   "ja": "赤",
+   "jp": "aka",
+   "ko": "빨간색",
+   "kr": "ppalgansaek"
+  },
+  {
+   "id": 464,
+   "vi": "Màu trắng",
+   "en": "white",
+   "ja": "白",
+   "jp": "shiro",
+   "ko": "흰색",
+   "kr": "huinsaek"
+  },
+  {
+   "id": 465,
+   "vi": "Cảnh sát",
+   "en": "police",
+   "ja": "警察",
+   "jp": "keisatsu",
+   "ko": "경찰",
+   "kr": "gyeongchal"
+  },
+  {
+   "id": 466,
+   "vi": "Đánh rơi",
+   "en": "drop",
+   "ja": "落とす",
+   "jp": "otosu",
+   "ko": "떨어뜨리다",
+   "kr": "tteoreotteurida"
+  },
+  {
+   "id": 467,
+   "vi": "Tìm kiếm",
+   "en": "look for",
+   "ja": "探す",
+   "jp": "sagasu",
+   "ko": "찾다",
+   "kr": "chatda"
+  }
+ ],
+ [
+  {
+   "id": 468,
+   "vi": "Nội dung họp",
+   "en": "agenda",
+   "ja": "議題",
+   "jp": "gidai",
+   "ko": "안건",
+   "kr": "angeon"
+  },
+  {
+   "id": 469,
+   "vi": "Ý kiến",
+   "en": "opinion",
+   "ja": "意見",
+   "jp": "iken",
+   "ko": "의견",
+   "kr": "uigyeon"
+  },
+  {
+   "id": 470,
+   "vi": "Báo cáo",
+   "en": "report",
+   "ja": "報告",
+   "jp": "hōkoku",
+   "ko": "보고",
+   "kr": "bogo"
+  },
+  {
+   "id": 471,
+   "vi": "Lịch làm việc",
+   "en": "schedule",
+   "ja": "スケジュール",
+   "jp": "sukejūru",
+   "ko": "일정",
+   "kr": "iljeong"
+  },
+  {
+   "id": 472,
+   "vi": "Khách hàng",
+   "en": "client",
+   "ja": "お客様",
+   "jp": "okyakusama",
+   "ko": "고객",
+   "kr": "gogaek"
+  },
+  {
+   "id": 473,
+   "vi": "Hạn chót",
+   "en": "deadline",
+   "ja": "締め切り",
+   "jp": "shimekiri",
+   "ko": "마감",
+   "kr": "magam"
+  }
+ ],
+ [
+  {
+   "id": 474,
+   "vi": "Dã ngoại",
+   "en": "picnic",
+   "ja": "ピクニック",
+   "jp": "pikunikku",
+   "ko": "소풍",
+   "kr": "sopung"
+  },
+  {
+   "id": 475,
+   "vi": "Leo núi",
+   "en": "hiking",
+   "ja": "ハイキング",
+   "jp": "haikingu",
+   "ko": "등산",
+   "kr": "deungsan"
+  },
+  {
+   "id": 476,
+   "vi": "Rạp chiếu phim",
+   "en": "movie theater",
+   "ja": "映画館",
+   "jp": "eigakan",
+   "ko": "영화관",
+   "kr": "yeonghwagwan"
+  },
+  {
+   "id": 477,
+   "vi": "Trung tâm thương mại",
+   "en": "shopping mall",
+   "ja": "ショッピングモール",
+   "jp": "shoppingu mōru",
+   "ko": "쇼핑몰",
+   "kr": "syopingmol"
+  },
+  {
+   "id": 478,
+   "vi": "Bữa tiệc",
+   "en": "party",
+   "ja": "パーティー",
+   "jp": "pātī",
+   "ko": "파티",
+   "kr": "pati"
+  },
+  {
+   "id": 479,
+   "vi": "Kế hoạch",
+   "en": "plan",
+   "ja": "予定",
+   "jp": "yotei",
+   "ko": "계획",
+   "kr": "gyehoek"
+  }
+ ],
+ [
+  {
+   "id": 600,
+   "vi": "tắm vòi sen",
+   "en": "take a shower",
+   "ja": "シャワーを浴びる",
+   "jp": "shawā o abiru",
+   "ko": "샤워하다",
+   "kr": "syawohada"
+  },
+  {
+   "id": 601,
+   "vi": "rửa mặt",
+   "en": "wash one's face",
+   "ja": "顔を洗う",
+   "jp": "kao o arau",
+   "ko": "세수하다",
+   "kr": "sesuhada"
+  },
+  {
+   "id": 602,
+   "vi": "thay quần áo",
+   "en": "get dressed",
+   "ja": "着替える",
+   "jp": "kigaeru",
+   "ko": "옷을 갈아입다",
+   "kr": "oseul garaipda"
+  },
+  {
+   "id": 603,
+   "vi": "đi làm",
+   "en": "go to work",
+   "ja": "仕事に行く",
+   "jp": "shigoto ni iku",
+   "ko": "출근하다",
+   "kr": "chulgeunhada"
+  },
+  {
+   "id": 604,
+   "vi": "về nhà",
+   "en": "go home",
+   "ja": "帰る",
+   "jp": "kaeru",
+   "ko": "집에 가다",
+   "kr": "jibe gada"
+  },
+  {
+   "id": 605,
+   "vi": "mỗi ngày",
+   "en": "every day",
+   "ja": "毎日",
+   "jp": "mainichi",
+   "ko": "매일",
+   "kr": "maeil"
+  }
+ ],
+ [
+  {
+   "id": 606,
+   "vi": "thứ Ba",
+   "en": "Tuesday",
+   "ja": "火曜日",
+   "jp": "kayōbi",
+   "ko": "화요일",
+   "kr": "hwayoil"
+  },
+  {
+   "id": 607,
+   "vi": "thứ Tư",
+   "en": "Wednesday",
+   "ja": "水曜日",
+   "jp": "suiyōbi",
+   "ko": "수요일",
+   "kr": "suyoil"
+  },
+  {
+   "id": 608,
+   "vi": "thứ Năm",
+   "en": "Thursday",
+   "ja": "木曜日",
+   "jp": "mokuyōbi",
+   "ko": "목요일",
+   "kr": "mogyoil"
+  },
+  {
+   "id": 609,
+   "vi": "thứ Sáu",
+   "en": "Friday",
+   "ja": "金曜日",
+   "jp": "kin'yōbi",
+   "ko": "금요일",
+   "kr": "geumyoil"
+  },
+  {
+   "id": 610,
+   "vi": "thứ Bảy",
+   "en": "Saturday",
+   "ja": "土曜日",
+   "jp": "doyōbi",
+   "ko": "토요일",
+   "kr": "toyoil"
+  },
+  {
+   "id": 611,
+   "vi": "Chủ nhật",
+   "en": "Sunday",
+   "ja": "日曜日",
+   "jp": "nichiyōbi",
+   "ko": "일요일",
+   "kr": "iryoil"
+  }
+ ],
+ [
+  {
+   "id": 612,
+   "vi": "mùa thu",
+   "en": "autumn",
+   "ja": "秋",
+   "jp": "aki",
+   "ko": "가을",
+   "kr": "gaeul"
+  },
+  {
+   "id": 613,
+   "vi": "mùa (trong năm)",
+   "en": "season",
+   "ja": "季節",
+   "jp": "kisetsu",
+   "ko": "계절",
+   "kr": "gyejeol"
+  },
+  {
+   "id": 614,
+   "vi": "lá cây",
+   "en": "leaf",
+   "ja": "葉っぱ",
+   "jp": "happa",
+   "ko": "나뭇잎",
+   "kr": "namunnip"
+  },
+  {
+   "id": 615,
+   "vi": "hoa anh đào",
+   "en": "cherry blossom",
+   "ja": "桜",
+   "jp": "sakura",
+   "ko": "벚꽃",
+   "kr": "beotkkot"
+  },
+  {
+   "id": 616,
+   "vi": "năm nay",
+   "en": "this year",
+   "ja": "今年",
+   "jp": "kotoshi",
+   "ko": "올해",
+   "kr": "olhae"
+  },
+  {
+   "id": 617,
+   "vi": "năm sau",
+   "en": "next year",
+   "ja": "来年",
+   "jp": "rainen",
+   "ko": "내년",
+   "kr": "naenyeon"
+  }
+ ],
+ [
+  {
+   "id": 618,
+   "vi": "màu xanh lá",
+   "en": "green",
+   "ja": "緑",
+   "jp": "midori",
+   "ko": "초록색",
+   "kr": "choroksaek"
+  },
+  {
+   "id": 619,
+   "vi": "màu hồng",
+   "en": "pink",
+   "ja": "ピンク",
+   "jp": "pinku",
+   "ko": "분홍색",
+   "kr": "bunhongsaek"
+  },
+  {
+   "id": 620,
+   "vi": "quần dài",
+   "en": "trousers",
+   "ja": "ズボン",
+   "jp": "zubon",
+   "ko": "바지",
+   "kr": "baji"
+  },
+  {
+   "id": 621,
+   "vi": "mũ",
+   "en": "hat",
+   "ja": "帽子",
+   "jp": "bōshi",
+   "ko": "모자",
+   "kr": "moja"
+  },
+  {
+   "id": 622,
+   "vi": "áo khoác",
+   "en": "jacket",
+   "ja": "ジャケット",
+   "jp": "jaketto",
+   "ko": "재킷",
+   "kr": "jaekit"
+  },
+  {
+   "id": 623,
+   "vi": "màu sắc",
+   "en": "color",
+   "ja": "色",
+   "jp": "iro",
+   "ko": "색깔",
+   "kr": "saekkkal"
+  }
+ ],
+ [
+  {
+   "id": 624,
+   "vi": "mũi",
+   "en": "nose",
+   "ja": "鼻",
+   "jp": "hana",
+   "ko": "코",
+   "kr": "ko"
+  },
+  {
+   "id": 625,
+   "vi": "tai",
+   "en": "ear",
+   "ja": "耳",
+   "jp": "mimi",
+   "ko": "귀",
+   "kr": "gwi"
+  },
+  {
+   "id": 626,
+   "vi": "miệng",
+   "en": "mouth",
+   "ja": "口",
+   "jp": "kuchi",
+   "ko": "입",
+   "kr": "ip"
+  },
+  {
+   "id": 627,
+   "vi": "răng",
+   "en": "tooth",
+   "ja": "歯",
+   "jp": "ha",
+   "ko": "치아",
+   "kr": "chia"
+  },
+  {
+   "id": 628,
+   "vi": "lưng",
+   "en": "back",
+   "ja": "背中",
+   "jp": "senaka",
+   "ko": "등",
+   "kr": "deung"
+  },
+  {
+   "id": 629,
+   "vi": "cổ họng",
+   "en": "throat",
+   "ja": "喉",
+   "jp": "nodo",
+   "ko": "목",
+   "kr": "mok"
+  }
+ ],
+ [
+  {
+   "id": 630,
+   "vi": "tức giận",
+   "en": "angry",
+   "ja": "怒っている",
+   "jp": "okotte iru",
+   "ko": "화가 나다",
+   "kr": "hwaga nada"
+  },
+  {
+   "id": 631,
+   "vi": "lo lắng",
+   "en": "worried",
+   "ja": "心配",
+   "jp": "shinpai",
+   "ko": "걱정되다",
+   "kr": "geokjeongdoeda"
+  },
+  {
+   "id": 632,
+   "vi": "ngạc nhiên",
+   "en": "surprised",
+   "ja": "驚いた",
+   "jp": "odoroita",
+   "ko": "놀라다",
+   "kr": "nollada"
+  },
+  {
+   "id": 633,
+   "vi": "cô đơn",
+   "en": "lonely",
+   "ja": "寂しい",
+   "jp": "sabishii",
+   "ko": "외롭다",
+   "kr": "oeropda"
+  },
+  {
+   "id": 634,
+   "vi": "hạnh phúc",
+   "en": "happy (content)",
+   "ja": "幸せ",
+   "jp": "shiawase",
+   "ko": "행복하다",
+   "kr": "haengbokhada"
+  },
+  {
+   "id": 635,
+   "vi": "căng thẳng",
+   "en": "stress",
+   "ja": "ストレス",
+   "jp": "sutoresu",
+   "ko": "스트레스",
+   "kr": "seuteureseu"
+  }
+ ],
+ [
+  {
+   "id": 636,
+   "vi": "đổi ngoại tệ",
+   "en": "currency exchange",
+   "ja": "両替",
+   "jp": "ryōgae",
+   "ko": "환전",
+   "kr": "hwanjeon"
+  },
+  {
+   "id": 637,
+   "vi": "rút tiền",
+   "en": "withdraw money",
+   "ja": "お金を下ろす",
+   "jp": "okane o orosu",
+   "ko": "돈을 찾다",
+   "kr": "doneul chatda"
+  },
+  {
+   "id": 638,
+   "vi": "chuyển khoản",
+   "en": "bank transfer",
+   "ja": "振り込み",
+   "jp": "furikomi",
+   "ko": "송금",
+   "kr": "songgeum"
+  },
+  {
+   "id": 639,
+   "vi": "mã PIN",
+   "en": "PIN number",
+   "ja": "暗証番号",
+   "jp": "anshō bangō",
+   "ko": "핀 번호",
+   "kr": "pin beonho"
+  },
+  {
+   "id": 640,
+   "vi": "tiền mặt",
+   "en": "cash",
+   "ja": "現金",
+   "jp": "genkin",
+   "ko": "현금",
+   "kr": "hyeongeum"
+  },
+  {
+   "id": 641,
+   "vi": "tiền xu",
+   "en": "coin",
+   "ja": "硬貨",
+   "jp": "kōka",
+   "ko": "동전",
+   "kr": "dongjeon"
+  }
+ ],
+ [
+  {
+   "id": 642,
+   "vi": "dài",
+   "en": "long",
+   "ja": "長い",
+   "jp": "nagai",
+   "ko": "길다",
+   "kr": "gilda"
+  },
+  {
+   "id": 643,
+   "vi": "dầu gội",
+   "en": "shampoo",
+   "ja": "シャンプー",
+   "jp": "shanpū",
+   "ko": "샴푸",
+   "kr": "syampu"
+  },
+  {
+   "id": 644,
+   "vi": "nhuộm tóc",
+   "en": "hair coloring",
+   "ja": "カラー",
+   "jp": "karā",
+   "ko": "염색",
+   "kr": "yeomsaek"
+  },
+  {
+   "id": 645,
+   "vi": "gương",
+   "en": "mirror",
+   "ja": "鏡",
+   "jp": "kagami",
+   "ko": "거울",
+   "kr": "geoul"
+  },
+  {
+   "id": 646,
+   "vi": "tóc mái",
+   "en": "bangs",
+   "ja": "前髪",
+   "jp": "maegami",
+   "ko": "앞머리",
+   "kr": "ammeori"
+  },
+  {
+   "id": 647,
+   "vi": "kiểu tóc",
+   "en": "hairstyle",
+   "ja": "髪型",
+   "jp": "kamigata",
+   "ko": "헤어스타일",
+   "kr": "heeoseutail"
+  }
+ ],
+ [
+  {
+   "id": 648,
+   "vi": "bóng rổ",
+   "en": "basketball",
+   "ja": "バスケットボール",
+   "jp": "basukettobōru",
+   "ko": "농구",
+   "kr": "nonggu"
+  },
+  {
+   "id": 649,
+   "vi": "quần vợt",
+   "en": "tennis",
+   "ja": "テニス",
+   "jp": "tenisu",
+   "ko": "테니스",
+   "kr": "teniseu"
+  },
+  {
+   "id": 650,
+   "vi": "yoga",
+   "en": "yoga",
+   "ja": "ヨガ",
+   "jp": "yoga",
+   "ko": "요가",
+   "kr": "yoga"
+  },
+  {
+   "id": 651,
+   "vi": "trận đấu",
+   "en": "match",
+   "ja": "試合",
+   "jp": "shiai",
+   "ko": "경기",
+   "kr": "gyeonggi"
+  },
+  {
+   "id": 652,
+   "vi": "đội",
+   "en": "team",
+   "ja": "チーム",
+   "jp": "chīmu",
+   "ko": "팀",
+   "kr": "tim"
+  },
+  {
+   "id": 653,
+   "vi": "thắng",
+   "en": "win",
+   "ja": "勝つ",
+   "jp": "katsu",
+   "ko": "이기다",
+   "kr": "igida"
+  }
+ ],
+ [
+  {
+   "id": 654,
+   "vi": "chim",
+   "en": "bird",
+   "ja": "鳥",
+   "jp": "tori",
+   "ko": "새",
+   "kr": "sae"
+  },
+  {
+   "id": 655,
+   "vi": "cá vàng",
+   "en": "goldfish",
+   "ja": "金魚",
+   "jp": "kingyo",
+   "ko": "금붕어",
+   "kr": "geumbungeo"
+  },
+  {
+   "id": 656,
+   "vi": "thỏ",
+   "en": "rabbit",
+   "ja": "うさぎ",
+   "jp": "usagi",
+   "ko": "토끼",
+   "kr": "tokki"
+  },
+  {
+   "id": 657,
+   "vi": "cho ăn",
+   "en": "feed",
+   "ja": "えさをやる",
+   "jp": "esa o yaru",
+   "ko": "먹이를 주다",
+   "kr": "meogireul juda"
+  },
+  {
+   "id": 658,
+   "vi": "dắt đi dạo",
+   "en": "walk (a dog)",
+   "ja": "散歩させる",
+   "jp": "sanpo saseru",
+   "ko": "산책시키다",
+   "kr": "sanchaeksikida"
+  },
+  {
+   "id": 659,
+   "vi": "dễ thương",
+   "en": "cute",
+   "ja": "かわいい",
+   "jp": "kawaii",
+   "ko": "귀엽다",
+   "kr": "gwiyeopda"
+  }
+ ],
+ [
+  {
+   "id": 660,
+   "vi": "Giáng sinh",
+   "en": "Christmas",
+   "ja": "クリスマス",
+   "jp": "kurisumasu",
+   "ko": "크리스마스",
+   "kr": "keuriseumaseu"
+  },
+  {
+   "id": 661,
+   "vi": "xin chúc mừng",
+   "en": "congratulations",
+   "ja": "おめでとう",
+   "jp": "omedetō",
+   "ko": "축하해요",
+   "kr": "chukahaeyo"
+  },
+  {
+   "id": 662,
+   "vi": "trang phục truyền thống",
+   "en": "traditional clothes",
+   "ja": "伝統衣装",
+   "jp": "dentō ishō",
+   "ko": "전통 의상",
+   "kr": "jeontong uisang"
+  },
+  {
+   "id": 663,
+   "vi": "quầy ăn vặt",
+   "en": "food stall",
+   "ja": "屋台",
+   "jp": "yatai",
+   "ko": "포장마차",
+   "kr": "pojangmacha"
+  },
+  {
+   "id": 664,
+   "vi": "đèn lồng",
+   "en": "lantern",
+   "ja": "提灯",
+   "jp": "chōchin",
+   "ko": "등불",
+   "kr": "deungbul"
+  },
+  {
+   "id": 665,
+   "vi": "ngày nghỉ lễ",
+   "en": "public holiday",
+   "ja": "祝日",
+   "jp": "shukujitsu",
+   "ko": "공휴일",
+   "kr": "gonghyuil"
+  }
+ ],
+ [
+  {
+   "id": 666,
+   "vi": "tặng",
+   "en": "give (a gift)",
+   "ja": "あげる",
+   "jp": "ageru",
+   "ko": "주다",
+   "kr": "juda"
+  },
+  {
+   "id": 667,
+   "vi": "nhận",
+   "en": "receive",
+   "ja": "もらう",
+   "jp": "morau",
+   "ko": "받다",
+   "kr": "batda"
+  },
+  {
+   "id": 668,
+   "vi": "ruy băng",
+   "en": "ribbon",
+   "ja": "リボン",
+   "jp": "ribon",
+   "ko": "리본",
+   "kr": "ribon"
+  },
+  {
+   "id": 669,
+   "vi": "bất ngờ",
+   "en": "surprise",
+   "ja": "サプライズ",
+   "jp": "sapuraizu",
+   "ko": "서프라이즈",
+   "kr": "seopeuraijeu"
+  },
+  {
+   "id": 670,
+   "vi": "ngày kỷ niệm",
+   "en": "anniversary",
+   "ja": "記念日",
+   "jp": "kinenbi",
+   "ko": "기념일",
+   "kr": "ginyeomil"
+  },
+  {
+   "id": 671,
+   "vi": "lời cảm ơn",
+   "en": "thank-you note",
+   "ja": "お礼",
+   "jp": "orei",
+   "ko": "감사 인사",
+   "kr": "gamsa insa"
+  }
+ ],
+ [
+  {
+   "id": 672,
+   "vi": "điểm mạnh",
+   "en": "strength",
+   "ja": "長所",
+   "jp": "chōsho",
+   "ko": "장점",
+   "kr": "jangjeom"
+  },
+  {
+   "id": 673,
+   "vi": "điểm yếu",
+   "en": "weakness",
+   "ja": "短所",
+   "jp": "tansho",
+   "ko": "단점",
+   "kr": "danjeom"
+  },
+  {
+   "id": 674,
+   "vi": "tuyển dụng",
+   "en": "hiring",
+   "ja": "採用",
+   "jp": "saiyō",
+   "ko": "채용",
+   "kr": "chaeyong"
+  },
+  {
+   "id": 675,
+   "vi": "ứng tuyển",
+   "en": "apply",
+   "ja": "応募する",
+   "jp": "ōbo suru",
+   "ko": "지원하다",
+   "kr": "jiwonhada"
+  },
+  {
+   "id": 676,
+   "vi": "chứng chỉ",
+   "en": "certificate",
+   "ja": "資格",
+   "jp": "shikaku",
+   "ko": "자격증",
+   "kr": "jagyeokjeung"
+  },
+  {
+   "id": 677,
+   "vi": "tốt nghiệp",
+   "en": "graduation",
+   "ja": "卒業",
+   "jp": "sotsugyō",
+   "ko": "졸업",
+   "kr": "joreop"
+  }
+ ],
+ [
+  {
+   "id": 678,
+   "vi": "tiêu đề",
+   "en": "subject line",
+   "ja": "件名",
+   "jp": "kenmei",
+   "ko": "제목",
+   "kr": "jemok"
+  },
+  {
+   "id": 679,
+   "vi": "người nhận",
+   "en": "recipient",
+   "ja": "宛先",
+   "jp": "atesaki",
+   "ko": "받는 사람",
+   "kr": "banneun saram"
+  },
+  {
+   "id": 680,
+   "vi": "chuyển tiếp",
+   "en": "forward",
+   "ja": "転送",
+   "jp": "tensō",
+   "ko": "전달",
+   "kr": "jeondal"
+  },
+  {
+   "id": 681,
+   "vi": "kiểm tra lại",
+   "en": "check",
+   "ja": "確認する",
+   "jp": "kakunin suru",
+   "ko": "확인하다",
+   "kr": "hwaginhada"
+  },
+  {
+   "id": 682,
+   "vi": "lời chào cuối thư",
+   "en": "closing line",
+   "ja": "結びの言葉",
+   "jp": "musubi no kotoba",
+   "ko": "맺음말",
+   "kr": "maejeummal"
+  },
+  {
+   "id": 683,
+   "vi": "gấp",
+   "en": "urgent",
+   "ja": "至急",
+   "jp": "shikyū",
+   "ko": "긴급",
+   "kr": "gingeup"
+  }
+ ],
+ [
+  {
+   "id": 684,
+   "vi": "khởi động lại",
+   "en": "restart",
+   "ja": "再起動",
+   "jp": "saikidō",
+   "ko": "재부팅",
+   "kr": "jaebuting"
+  },
+  {
+   "id": 685,
+   "vi": "lưu tệp",
+   "en": "save a file",
+   "ja": "保存する",
+   "jp": "hozon suru",
+   "ko": "저장하다",
+   "kr": "jeojanghada"
+  },
+  {
+   "id": 686,
+   "vi": "tải xuống",
+   "en": "download",
+   "ja": "ダウンロード",
+   "jp": "daunrōdo",
+   "ko": "다운로드",
+   "kr": "daunlodeu"
+  },
+  {
+   "id": 687,
+   "vi": "màn hình",
+   "en": "screen",
+   "ja": "画面",
+   "jp": "gamen",
+   "ko": "화면",
+   "kr": "hwamyeon"
+  },
+  {
+   "id": 688,
+   "vi": "bàn phím",
+   "en": "keyboard",
+   "ja": "キーボード",
+   "jp": "kībōdo",
+   "ko": "키보드",
+   "kr": "kibodeu"
+  },
+  {
+   "id": 689,
+   "vi": "bị hỏng",
+   "en": "break down",
+   "ja": "壊れる",
+   "jp": "kowareru",
+   "ko": "고장 나다",
+   "kr": "gojang nada"
+  }
+ ],
+ [
+  {
+   "id": 690,
+   "vi": "nhận lời",
+   "en": "accept",
+   "ja": "受ける",
+   "jp": "ukeru",
+   "ko": "수락하다",
+   "kr": "surakada"
+  },
+  {
+   "id": 691,
+   "vi": "từ chối",
+   "en": "decline",
+   "ja": "断る",
+   "jp": "kotowaru",
+   "ko": "거절하다",
+   "kr": "geojeolhada"
+  },
+  {
+   "id": 692,
+   "vi": "dời lịch",
+   "en": "reschedule",
+   "ja": "日程を変える",
+   "jp": "nittei o kaeru",
+   "ko": "일정을 바꾸다",
+   "kr": "iljeongeul bakkuda"
+  },
+  {
+   "id": 693,
+   "vi": "ăn tối",
+   "en": "have dinner",
+   "ja": "晩ご飯を食べる",
+   "jp": "bangohan o taberu",
+   "ko": "저녁을 먹다",
+   "kr": "jeonyeogeul meokda"
+  },
+  {
+   "id": 694,
+   "vi": "rất tiếc là",
+   "en": "I'm afraid",
+   "ja": "あいにく",
+   "jp": "ainiku",
+   "ko": "유감스럽게도",
+   "kr": "yugamseureopgedo"
+  },
+  {
+   "id": 695,
+   "vi": "tham gia",
+   "en": "join",
+   "ja": "参加する",
+   "jp": "sanka suru",
+   "ko": "참가하다",
+   "kr": "chamgahada"
+  }
+ ],
+ [
+  {
+   "id": 696,
+   "vi": "nguy hiểm",
+   "en": "dangerous",
+   "ja": "危ない",
+   "jp": "abunai",
+   "ko": "위험하다",
+   "kr": "wiheomhada"
+  },
+  {
+   "id": 697,
+   "vi": "tai nạn",
+   "en": "accident",
+   "ja": "事故",
+   "jp": "jiko",
+   "ko": "사고",
+   "kr": "sago"
+  },
+  {
+   "id": 698,
+   "vi": "bị thương",
+   "en": "get injured",
+   "ja": "けがをする",
+   "jp": "kega o suru",
+   "ko": "다치다",
+   "kr": "dachida"
+  },
+  {
+   "id": 699,
+   "vi": "đại sứ quán",
+   "en": "embassy",
+   "ja": "大使館",
+   "jp": "taishikan",
+   "ko": "대사관",
+   "kr": "daesagwan"
+  },
+  {
+   "id": 700,
+   "vi": "kẻ trộm",
+   "en": "thief",
+   "ja": "泥棒",
+   "jp": "dorobō",
+   "ko": "도둑",
+   "kr": "doduk"
+  },
+  {
+   "id": 701,
+   "vi": "số điện thoại khẩn cấp",
+   "en": "emergency number",
+   "ja": "緊急番号",
+   "jp": "kinkyū bangō",
+   "ko": "긴급 전화번호",
+   "kr": "gingeup jeonhwabeonho"
+  }
+ ],
+ [
+  {
+   "id": 702,
+   "vi": "du học",
+   "en": "study abroad",
+   "ja": "留学",
+   "jp": "ryūgaku",
+   "ko": "유학",
+   "kr": "yuhak"
+  },
+  {
+   "id": 703,
+   "vi": "thành công",
+   "en": "success",
+   "ja": "成功",
+   "jp": "seikō",
+   "ko": "성공",
+   "kr": "seonggong"
+  },
+  {
+   "id": 704,
+   "vi": "cố gắng",
+   "en": "do one's best",
+   "ja": "頑張る",
+   "jp": "ganbaru",
+   "ko": "열심히 하다",
+   "kr": "yeolsimhi hada"
+  },
+  {
+   "id": 705,
+   "vi": "kỹ sư",
+   "en": "engineer",
+   "ja": "エンジニア",
+   "jp": "enjinia",
+   "ko": "엔지니어",
+   "kr": "enjinieo"
+  },
+  {
+   "id": 706,
+   "vi": "kinh doanh",
+   "en": "business",
+   "ja": "ビジネス",
+   "jp": "bijinesu",
+   "ko": "사업",
+   "kr": "saeop"
+  },
+  {
+   "id": 707,
+   "vi": "học ngoại ngữ",
+   "en": "learn a foreign language",
+   "ja": "外国語を勉強する",
+   "jp": "gaikokugo o benkyō suru",
+   "ko": "외국어를 공부하다",
+   "kr": "oegugeoreul gongbuhada"
+  }
+ ]
+]

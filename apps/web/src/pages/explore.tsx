@@ -5,16 +5,18 @@ import { SiteHeader } from '../components/navigation';
 import { icons, paths, labels, Pic, scenes, StudyFooter } from '../components/study';
 import { Examples } from '../components/examples';
 import { useMaterials, type Materials } from '../materials';
-import { starts } from '../courseData';
+import { levels, starts } from '../courseData';
 import pictures from '../pictures.json';
 import { useAuthStore } from '../stores/auth.store';
 import { Sound } from './practice';
+import { Listen } from '../components/Listen';
+import { Translator } from './translate';
 import './academy.css';
 
 const pages: Record<string, [string, string]> = {
   '/ky-nang': ['Luyện kỹ năng', 'Chọn một bài để luyện nghe, nói, đọc hoặc viết.'],
   '/chu-de': ['Học theo chủ đề', 'Tìm mẫu câu theo tình huống bạn thường gặp.'],
-  '/tra-tu': ['Tra từ tiếng Trung', 'Tìm theo chữ Hán, pinyin hoặc nghĩa tiếng Việt.'],
+  '/tra-tu': ['Tra từ tiếng Trung', 'Tra chữ Hán, pinyin, nghĩa tiếng Việt hoặc dịch câu hai chiều.'],
   '/hoi-thoai': ['Hội thoại', 'Thử trả lời từng câu rồi luyện nghe đoạn hội thoại dài hơn.'],
 };
 const levelOf = (i: number) => starts.findIndex((n) => n > i);
@@ -37,7 +39,7 @@ function Skills({ data }: Data) {
   return (
     <>
       <div className="ex-filter">
-        {[1, 2, 3, 4].map((n) => (
+        {levels.map((n) => (
           <button
             key={n}
             aria-pressed={level === n}
@@ -133,6 +135,27 @@ function Topics({ data }: Data) {
   );
 }
 function Dictionary({ data }: Data) {
+  const [params, go] = useSearchParams();
+  const translating = params.get('mode') === 'translate';
+  const q = params.get('q') || '';
+  return (
+    <>
+      <div className="ex-filter">
+        <button aria-pressed={!translating} onClick={() => go(q ? { q } : {})}>
+          Tra từ
+        </button>
+        <button
+          aria-pressed={translating}
+          onClick={() => go(q ? { mode: 'translate', q } : { mode: 'translate' })}
+        >
+          Dịch câu
+        </button>
+      </div>
+      {translating ? <Translator initial={q} /> : <WordList data={data} />}
+    </>
+  );
+}
+function WordList({ data }: Data) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -231,40 +254,33 @@ function Dictionary({ data }: Data) {
         ))}
         {q && <button onClick={() => change('')}>Xóa tìm kiếm</button>}
       </div>
-      <p role="status">
-        {current?.error ? (
-          <>
-            Không tải được thêm kết quả.{' '}
-            <button
-              onClick={() => {
-                setResult((prev) => prev && { ...prev, error: false });
-                retry((n) => n + 1);
-              }}
-            >
-              Tải lại từ điển
-            </button>
-          </>
-        ) : !current ? (
-          'Đang tra từ…'
-        ) : needle ? (
-          count.toLocaleString('vi-VN') + ' kết quả'
-        ) : (
-          current.total.toLocaleString('vi-VN') +
-          ' mục từ Trung–Việt · ' +
-          lessons.length.toLocaleString('vi-VN') +
-          ' thẻ bài học'
-        )}
-      </p>
-      <small className="dictionary-credit">
-        Dữ liệu JSON chuyển từ <a href="https://github.com/ph0ngp/CVDICT">CVDICT</a> của Phong Phan, dựa trên{' '}
-        <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a> ·{' '}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-      </small>
+      {(needle || current?.error) && (
+        <p role="status">
+          {current?.error ? (
+            <>
+              Không tải được thêm kết quả.{' '}
+              <button
+                onClick={() => {
+                  setResult((prev) => prev && { ...prev, error: false });
+                  retry((n) => n + 1);
+                }}
+              >
+                Tải lại từ điển
+              </button>
+            </>
+          ) : !current ? (
+            'Đang tra từ…'
+          ) : needle ? (
+            count.toLocaleString('vi-VN') + ' kết quả'
+          ) : null}
+        </p>
+      )}
       <div className="ex-grid ex-words">
         {matches.slice(0, limit).map(({ w, i }) => {
           if (i < 0)
             return (
               <article className="dictionary-entry" key={i}>
+                <Listen text={w.z} pinyin={w.p} compact />
                 <strong lang="zh-CN">
                   {w.z}
                   {w.t !== w.z && <span lang="zh-TW">{w.t}</span>}
@@ -299,10 +315,10 @@ function Dictionary({ data }: Data) {
                 </div>
                 <ChevronRight size={17} />
               </summary>
-              {opened === i && w.a && <Sound src={w.a} />}
+              {opened === i && w.a && <Sound text={w.z} src={w.a} />}
               {example && (
                 <div className="ex-usage">
-                  <b lang="zh-CN">{example.z}</b>
+                  <b lang="zh-CN">{example.z}</b> <Listen text={example.z} compact />
                   <em>{example.p.replace(/ ([，。？！、])/g, '$1')}</em>
                   <span>{example.v}</span>
                 </div>
@@ -325,7 +341,7 @@ function Dictionary({ data }: Data) {
       )}
       {data.deck.length === 30 && (
         <Link className="ex-open" to={'/login?next=' + encodeURIComponent('/tra-tu?' + params)}>
-          Đăng nhập để học 1.200 từ HSK có âm thanh <ArrowRight size={16} />
+          Đăng nhập để học 1.500 từ HSK có âm thanh <ArrowRight size={16} />
         </Link>
       )}
     </>

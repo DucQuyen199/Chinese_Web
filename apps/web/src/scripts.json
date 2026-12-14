@@ -1,0 +1,680 @@
+{
+ "en": [
+  {
+   "id": 200,
+   "letter": "A",
+   "sound": "eɪ",
+   "example": "apple",
+   "vi": "quả táo"
+  },
+  {
+   "id": 201,
+   "letter": "B",
+   "sound": "biː",
+   "example": "book",
+   "vi": "quyển sách"
+  },
+  {
+   "id": 202,
+   "letter": "C",
+   "sound": "siː",
+   "example": "cat",
+   "vi": "con mèo"
+  },
+  {
+   "id": 203,
+   "letter": "D",
+   "sound": "diː",
+   "example": "dog",
+   "vi": "con chó"
+  },
+  {
+   "id": 204,
+   "letter": "E",
+   "sound": "iː",
+   "example": "egg",
+   "vi": "quả trứng"
+  },
+  {
+   "id": 205,
+   "letter": "F",
+   "sound": "ɛf",
+   "example": "fish",
+   "vi": "con cá"
+  },
+  {
+   "id": 206,
+   "letter": "G",
+   "sound": "dʒiː",
+   "example": "garden",
+   "vi": "khu vườn"
+  },
+  {
+   "id": 207,
+   "letter": "H",
+   "sound": "eɪtʃ",
+   "example": "house",
+   "vi": "ngôi nhà"
+  },
+  {
+   "id": 208,
+   "letter": "I",
+   "sound": "aɪ",
+   "example": "ice",
+   "vi": "nước đá"
+  },
+  {
+   "id": 209,
+   "letter": "J",
+   "sound": "dʒeɪ",
+   "example": "juice",
+   "vi": "nước ép"
+  },
+  {
+   "id": 210,
+   "letter": "K",
+   "sound": "keɪ",
+   "example": "kite",
+   "vi": "con diều"
+  },
+  {
+   "id": 211,
+   "letter": "L",
+   "sound": "ɛl",
+   "example": "lemon",
+   "vi": "quả chanh"
+  },
+  {
+   "id": 212,
+   "letter": "M",
+   "sound": "ɛm",
+   "example": "milk",
+   "vi": "sữa"
+  },
+  {
+   "id": 213,
+   "letter": "N",
+   "sound": "ɛn",
+   "example": "nose",
+   "vi": "mũi"
+  },
+  {
+   "id": 214,
+   "letter": "O",
+   "sound": "oʊ",
+   "example": "orange",
+   "vi": "quả cam"
+  },
+  {
+   "id": 215,
+   "letter": "P",
+   "sound": "piː",
+   "example": "pen",
+   "vi": "bút"
+  },
+  {
+   "id": 216,
+   "letter": "Q",
+   "sound": "kjuː",
+   "example": "queen",
+   "vi": "nữ hoàng"
+  },
+  {
+   "id": 217,
+   "letter": "R",
+   "sound": "ɑr",
+   "example": "rain",
+   "vi": "mưa"
+  },
+  {
+   "id": 218,
+   "letter": "S",
+   "sound": "ɛs",
+   "example": "sun",
+   "vi": "mặt trời"
+  },
+  {
+   "id": 219,
+   "letter": "T",
+   "sound": "tiː",
+   "example": "tree",
+   "vi": "cây"
+  },
+  {
+   "id": 220,
+   "letter": "U",
+   "sound": "juː",
+   "example": "umbrella",
+   "vi": "ô che mưa"
+  },
+  {
+   "id": 221,
+   "letter": "V",
+   "sound": "viː",
+   "example": "violin",
+   "vi": "đàn vĩ cầm"
+  },
+  {
+   "id": 222,
+   "letter": "W",
+   "sound": "ˈdʌbəljuː",
+   "example": "water",
+   "vi": "nước"
+  },
+  {
+   "id": 223,
+   "letter": "X",
+   "sound": "ɛks",
+   "example": "xylophone",
+   "vi": "đàn mộc cầm"
+  },
+  {
+   "id": 224,
+   "letter": "Y",
+   "sound": "waɪ",
+   "example": "yellow",
+   "vi": "màu vàng"
+  },
+  {
+   "id": 225,
+   "letter": "Z",
+   "sound": "ziː",
+   "example": "zebra",
+   "vi": "ngựa vằn"
+  }
+ ],
+ "ko": [
+  {
+   "id": 200,
+   "letter": "ㄱ",
+   "sound": "g/k",
+   "example": "가방",
+   "vi": "túi xách"
+  },
+  {
+   "id": 201,
+   "letter": "ㄴ",
+   "sound": "n",
+   "example": "나무",
+   "vi": "cây"
+  },
+  {
+   "id": 202,
+   "letter": "ㄷ",
+   "sound": "d/t",
+   "example": "다리",
+   "vi": "cây cầu"
+  },
+  {
+   "id": 203,
+   "letter": "ㄹ",
+   "sound": "r/l",
+   "example": "라디오",
+   "vi": "đài phát thanh"
+  },
+  {
+   "id": 204,
+   "letter": "ㅁ",
+   "sound": "m",
+   "example": "모자",
+   "vi": "mũ"
+  },
+  {
+   "id": 205,
+   "letter": "ㅂ",
+   "sound": "b/p",
+   "example": "바다",
+   "vi": "biển"
+  },
+  {
+   "id": 206,
+   "letter": "ㅅ",
+   "sound": "s",
+   "example": "사과",
+   "vi": "quả táo"
+  },
+  {
+   "id": 207,
+   "letter": "ㅇ",
+   "sound": "∅/ng",
+   "example": "아이",
+   "vi": "đứa trẻ"
+  },
+  {
+   "id": 208,
+   "letter": "ㅈ",
+   "sound": "j",
+   "example": "지도",
+   "vi": "bản đồ"
+  },
+  {
+   "id": 209,
+   "letter": "ㅊ",
+   "sound": "ch",
+   "example": "친구",
+   "vi": "bạn bè"
+  },
+  {
+   "id": 210,
+   "letter": "ㅋ",
+   "sound": "k",
+   "example": "커피",
+   "vi": "cà phê"
+  },
+  {
+   "id": 211,
+   "letter": "ㅌ",
+   "sound": "t",
+   "example": "토끼",
+   "vi": "con thỏ"
+  },
+  {
+   "id": 212,
+   "letter": "ㅍ",
+   "sound": "p",
+   "example": "포도",
+   "vi": "nho"
+  },
+  {
+   "id": 213,
+   "letter": "ㅎ",
+   "sound": "h",
+   "example": "하늘",
+   "vi": "bầu trời"
+  },
+  {
+   "id": 214,
+   "letter": "ㅏ",
+   "sound": "a",
+   "example": "아기",
+   "vi": "em bé"
+  },
+  {
+   "id": 215,
+   "letter": "ㅑ",
+   "sound": "ya",
+   "example": "야구",
+   "vi": "bóng chày"
+  },
+  {
+   "id": 216,
+   "letter": "ㅓ",
+   "sound": "eo",
+   "example": "어머니",
+   "vi": "mẹ"
+  },
+  {
+   "id": 217,
+   "letter": "ㅕ",
+   "sound": "yeo",
+   "example": "여름",
+   "vi": "mùa hè"
+  },
+  {
+   "id": 218,
+   "letter": "ㅗ",
+   "sound": "o",
+   "example": "오리",
+   "vi": "con vịt"
+  },
+  {
+   "id": 219,
+   "letter": "ㅛ",
+   "sound": "yo",
+   "example": "요리",
+   "vi": "nấu ăn"
+  },
+  {
+   "id": 220,
+   "letter": "ㅜ",
+   "sound": "u",
+   "example": "우유",
+   "vi": "sữa"
+  },
+  {
+   "id": 221,
+   "letter": "ㅠ",
+   "sound": "yu",
+   "example": "유리",
+   "vi": "thủy tinh"
+  },
+  {
+   "id": 222,
+   "letter": "ㅡ",
+   "sound": "eu",
+   "example": "으뜸",
+   "vi": "đứng đầu"
+  },
+  {
+   "id": 223,
+   "letter": "ㅣ",
+   "sound": "i",
+   "example": "이름",
+   "vi": "tên"
+  }
+ ],
+ "ja": [
+  {
+   "id": 200,
+   "letter": "あ",
+   "sound": "a",
+   "example": "あめ",
+   "vi": "mưa"
+  },
+  {
+   "id": 201,
+   "letter": "い",
+   "sound": "i",
+   "example": "いぬ",
+   "vi": "con chó"
+  },
+  {
+   "id": 202,
+   "letter": "う",
+   "sound": "u",
+   "example": "うみ",
+   "vi": "biển"
+  },
+  {
+   "id": 203,
+   "letter": "え",
+   "sound": "e",
+   "example": "えき",
+   "vi": "nhà ga"
+  },
+  {
+   "id": 204,
+   "letter": "お",
+   "sound": "o",
+   "example": "おと",
+   "vi": "âm thanh"
+  },
+  {
+   "id": 205,
+   "letter": "か",
+   "sound": "ka",
+   "example": "かさ",
+   "vi": "ô che mưa"
+  },
+  {
+   "id": 206,
+   "letter": "き",
+   "sound": "ki",
+   "example": "きのこ",
+   "vi": "nấm"
+  },
+  {
+   "id": 207,
+   "letter": "く",
+   "sound": "ku",
+   "example": "くるま",
+   "vi": "xe hơi"
+  },
+  {
+   "id": 208,
+   "letter": "け",
+   "sound": "ke",
+   "example": "けむり",
+   "vi": "khói"
+  },
+  {
+   "id": 209,
+   "letter": "こ",
+   "sound": "ko",
+   "example": "こども",
+   "vi": "trẻ em"
+  },
+  {
+   "id": 210,
+   "letter": "さ",
+   "sound": "sa",
+   "example": "さかな",
+   "vi": "cá"
+  },
+  {
+   "id": 211,
+   "letter": "し",
+   "sound": "shi",
+   "example": "しお",
+   "vi": "muối"
+  },
+  {
+   "id": 212,
+   "letter": "す",
+   "sound": "su",
+   "example": "すし",
+   "vi": "sushi"
+  },
+  {
+   "id": 213,
+   "letter": "せ",
+   "sound": "se",
+   "example": "せかい",
+   "vi": "thế giới"
+  },
+  {
+   "id": 214,
+   "letter": "そ",
+   "sound": "so",
+   "example": "そら",
+   "vi": "bầu trời"
+  },
+  {
+   "id": 215,
+   "letter": "た",
+   "sound": "ta",
+   "example": "たまご",
+   "vi": "trứng"
+  },
+  {
+   "id": 216,
+   "letter": "ち",
+   "sound": "chi",
+   "example": "ちず",
+   "vi": "bản đồ"
+  },
+  {
+   "id": 217,
+   "letter": "つ",
+   "sound": "tsu",
+   "example": "つき",
+   "vi": "mặt trăng"
+  },
+  {
+   "id": 218,
+   "letter": "て",
+   "sound": "te",
+   "example": "てがみ",
+   "vi": "lá thư"
+  },
+  {
+   "id": 219,
+   "letter": "と",
+   "sound": "to",
+   "example": "とり",
+   "vi": "con chim"
+  },
+  {
+   "id": 220,
+   "letter": "な",
+   "sound": "na",
+   "example": "なつ",
+   "vi": "mùa hè"
+  },
+  {
+   "id": 221,
+   "letter": "に",
+   "sound": "ni",
+   "example": "にく",
+   "vi": "thịt"
+  },
+  {
+   "id": 222,
+   "letter": "ぬ",
+   "sound": "nu",
+   "example": "ぬの",
+   "vi": "vải"
+  },
+  {
+   "id": 223,
+   "letter": "ね",
+   "sound": "ne",
+   "example": "ねこ",
+   "vi": "con mèo"
+  },
+  {
+   "id": 224,
+   "letter": "の",
+   "sound": "no",
+   "example": "のり",
+   "vi": "rong biển"
+  },
+  {
+   "id": 225,
+   "letter": "は",
+   "sound": "ha",
+   "example": "はな",
+   "vi": "hoa"
+  },
+  {
+   "id": 226,
+   "letter": "ひ",
+   "sound": "hi",
+   "example": "ひる",
+   "vi": "buổi trưa"
+  },
+  {
+   "id": 227,
+   "letter": "ふ",
+   "sound": "fu",
+   "example": "ふね",
+   "vi": "con thuyền"
+  },
+  {
+   "id": 228,
+   "letter": "へ",
+   "sound": "he",
+   "example": "へや",
+   "vi": "phòng"
+  },
+  {
+   "id": 229,
+   "letter": "ほ",
+   "sound": "ho",
+   "example": "ほし",
+   "vi": "ngôi sao"
+  },
+  {
+   "id": 230,
+   "letter": "ま",
+   "sound": "ma",
+   "example": "まど",
+   "vi": "cửa sổ"
+  },
+  {
+   "id": 231,
+   "letter": "み",
+   "sound": "mi",
+   "example": "みず",
+   "vi": "nước"
+  },
+  {
+   "id": 232,
+   "letter": "む",
+   "sound": "mu",
+   "example": "むし",
+   "vi": "côn trùng"
+  },
+  {
+   "id": 233,
+   "letter": "め",
+   "sound": "me",
+   "example": "めがね",
+   "vi": "kính mắt"
+  },
+  {
+   "id": 234,
+   "letter": "も",
+   "sound": "mo",
+   "example": "もり",
+   "vi": "rừng"
+  },
+  {
+   "id": 235,
+   "letter": "や",
+   "sound": "ya",
+   "example": "やま",
+   "vi": "núi"
+  },
+  {
+   "id": 236,
+   "letter": "ゆ",
+   "sound": "yu",
+   "example": "ゆき",
+   "vi": "tuyết"
+  },
+  {
+   "id": 237,
+   "letter": "よ",
+   "sound": "yo",
+   "example": "よる",
+   "vi": "ban đêm"
+  },
+  {
+   "id": 238,
+   "letter": "ら",
+   "sound": "ra",
+   "example": "らいねん",
+   "vi": "năm sau"
+  },
+  {
+   "id": 239,
+   "letter": "り",
+   "sound": "ri",
+   "example": "りんご",
+   "vi": "quả táo"
+  },
+  {
+   "id": 240,
+   "letter": "る",
+   "sound": "ru",
+   "example": "るす",
+   "vi": "vắng nhà"
+  },
+  {
+   "id": 241,
+   "letter": "れ",
+   "sound": "re",
+   "example": "れきし",
+   "vi": "lịch sử"
+  },
+  {
+   "id": 242,
+   "letter": "ろ",
+   "sound": "ro",
+   "example": "ろく",
+   "vi": "sáu"
+  },
+  {
+   "id": 243,
+   "letter": "わ",
+   "sound": "wa",
+   "example": "わたし",
+   "vi": "tôi"
+  },
+  {
+   "id": 244,
+   "letter": "を",
+   "sound": "o (wo)",
+   "example": "みずをのむ",
+   "vi": "uống nước"
+  },
+  {
+   "id": 245,
+   "letter": "ん",
+   "sound": "n",
+   "example": "ほん",
+   "vi": "quyển sách"
+  }
+ ]
+}

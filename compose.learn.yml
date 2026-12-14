@@ -40,4 +40,21 @@ services:
       PGPASSWORD: ${DICT_PASSWORD:?required}
     volumes:
       - ./apps/web/public/cvdict.json:/data/cvdict.json:ro
+      - ./apps/dictionary/data:/data/world:ro
     command: python ingest.py
+  translate:
+    build: ./apps/translate
+    restart: unless-stopped
+    mem_limit: 2304m
+    cpus: 1.8
+    volumes:
+      - mt_models:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+volumes:
+  mt_models:
+    external: true
+    name: hanlearn_mt

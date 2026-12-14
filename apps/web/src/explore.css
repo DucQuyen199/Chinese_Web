@@ -1016,8 +1016,6 @@ body:has(.hn-drawer[open]) {
   .hn-drawer[open] {animation: hn-slide-in 180ms ease-out}
   @keyframes hn-slide-in {from{transform:translateX(-100%)}to{transform:translateX(0)}}
 }
-.ex-page .dictionary-credit { display:block; margin-bottom:16px; text-transform:none; letter-spacing:normal; }
-.dictionary-credit a { text-decoration:underline; }
 .dictionary-entry { padding:18px; background:var(--paper,#fff); border:1px solid var(--border,#dbe6e3); border-radius:18px; overflow-wrap:anywhere; }
 .ex-words .dictionary-entry strong { font-size:24px; }
 .dictionary-entry strong span { display:inline; margin-left:10px; font-size:18px; }

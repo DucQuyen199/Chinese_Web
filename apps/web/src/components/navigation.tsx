@@ -34,8 +34,15 @@ import { Brand } from './brand';
 import { useAuthStore } from '../stores/auth.store';
 import { useUiStore } from '../stores/ui.store';
 
-const publicTabs = [
+const globalTabs = [
   ['Trang chủ', '/', House],
+  ['Tiếng Trung', '/tieng-trung', BookOpen],
+  ['Tiếng Nhật', '/tieng-nhat', BookOpen],
+  ['Tiếng Anh', '/tieng-anh', BookOpen],
+  ['Tiếng Hàn', '/tieng-han', BookOpen],
+] as const;
+const publicTabs = [
+  ['Ngôn ngữ', '/', Languages],
   ['Lộ trình HSK', '/hoc', GraduationCap],
   ['Kỹ năng', '/ky-nang', Headphones],
   ['Chủ đề', '/chu-de', Library],
@@ -72,13 +79,31 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
   const nav = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
   const current = pathname.startsWith('/lessons/') ? '/courses' : pathname;
-  const selected = (to: string) => current === to || (to !== '/' && current.startsWith(to + '/'));
+  const base = '/' + pathname.split('/')[1];
+  const school = globalTabs.slice(2).find(([, to]) => to === base);
+  const localTabs = [
+    ['Ngôn ngữ', '/', Languages],
+    ['Lộ trình', base, GraduationCap],
+    ['Tổng quan', base + '/tong-quan', LayoutDashboard],
+    ['Kỹ năng', base + '/ky-nang', Headphones],
+    ['Chủ đề', base + '/chu-de', Library],
+    ['Tra từ', base + '/tu-dien', Search],
+    ['Hội thoại', base + '/hoi-thoai', MessagesSquare],
+  ] as const;
+  const active = school
+    ? localTabs.slice(2).find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || base
+    : '';
+  const selected = (to: string) =>
+    school ? active === to : current === to || (to !== '/' && current.startsWith(to + '/'));
   const secondary = extraTabs.find(([, url]) => selected(url));
   const more = useRef<HTMLDetailsElement>(null);
   const drawer = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
-  const tabs = member ? mainTabs : publicTabs;
-  const next = pathname === '/' ? '' : '?next=' + encodeURIComponent(pathname + search);
+  const world =
+    globalTabs.some(([, url]) => pathname === url || pathname.startsWith(url + '/')) &&
+    pathname !== '/tieng-trung';
+  const tabs = member ? mainTabs : school ? localTabs : world ? globalTabs : publicTabs;
+  const next = '?next=' + encodeURIComponent(pathname + search);
 
   function openDrawer() {
     const panel = drawer.current;
@@ -88,7 +113,7 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
     setOpen(true);
     const list = panel.querySelector('nav');
     if (list) list.scrollTop = 0;
-    list?.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    list?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
   }
 
   useEffect(() => {
@@ -176,7 +201,7 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
               {!member && (
                 <Link to="/dashboard" className="hn-cta">
                   <LayoutDashboard size={16} />
-                  Góc học tập
+                  {world ? 'Góc HSK' : 'Góc học tập'}
                 </Link>
               )}
               <details
@@ -254,7 +279,8 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
             <h2>{member ? 'Góc học tập' : 'Khám phá'}</h2>
             {tabs.map(([label, to, Icon]) => (
               <Link key={to} to={to} aria-current={selected(to) ? 'page' : undefined}>
-                <Icon size={20} />{label}
+                <Icon size={20} />
+                {label}
               </Link>
             ))}
             {member && (
@@ -262,7 +288,8 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
                 <h2>Luyện tập và học liệu</h2>
                 {extraTabs.map(([label, to, Icon]) => (
                   <Link key={to} to={to} aria-current={selected(to) ? 'page' : undefined}>
-                    <Icon size={20} />{label}
+                    <Icon size={20} />
+                    {label}
                   </Link>
                 ))}
               </>
@@ -271,11 +298,16 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
           {!member && (
             <div className="hn-drawer-actions">
               {user ? (
-                <Link className="hn-cta" to="/dashboard"><LayoutDashboard size={18} />Góc học tập</Link>
+                <Link className="hn-cta" to="/dashboard">
+                  <LayoutDashboard size={18} />
+                  Góc học tập
+                </Link>
               ) : (
                 <>
                   <Link to={'/login' + next}>Đăng nhập</Link>
-                  <Link className="hn-cta" to={'/register' + next}>Đăng ký</Link>
+                  <Link className="hn-cta" to={'/register' + next}>
+                    Đăng ký
+                  </Link>
                 </>
               )}
             </div>

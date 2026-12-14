@@ -1,5 +1,7 @@
 import type words from './hsk.json';
-export const starts = [0, 15, 30, 60, 120];
+export const starts = [0, 15, 30, 60, 120, 135, 150];
+/** Published HSK levels; lesson ranges come from `starts`. */
+export const levels = [1, 2, 3, 4, 5, 6];
 export function makeDeck(rows: typeof words, member = true) {
   const deck = rows
     .map((w, i) => ({ ...w, a: (member ? '/members/audio/w' : '/trial/w') + i + '.mp3' }))

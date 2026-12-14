@@ -5,6 +5,7 @@ mod auth;
 mod course;
 mod learning;
 mod media;
+mod progress;
 
 use axum::Router;
 
@@ -14,6 +15,7 @@ pub fn api_router(state: &AppState) -> Router<AppState> {
     Router::new()
         .nest("/courses", course::router())
         .merge(learning::router())
+        .route("/language-progress", axum::routing::get(progress::get_all).post(progress::save))
         .route_layer(axum::middleware::from_fn_with_state(
             state.clone(),
             crate::middleware::auth::require_student,

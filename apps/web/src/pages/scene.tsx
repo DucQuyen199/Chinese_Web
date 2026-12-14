@@ -1,3 +1,5 @@
+import {queueProgress} from '../accountProgress';
+import { Listen } from '../components/Listen';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RecordVoice, Sound } from './practice';
@@ -34,6 +36,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
     setShow(true);
     try {
       localStorage.setItem(key, JSON.stringify(next));
+      queueProgress('zh',{['scene-'+level+'-'+step]:true},storage);
     } catch {
       setError(true);
     }
@@ -60,7 +63,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
         ))}
       </div>
       <section key={step} className="hl-card">
-        {step === 0 && <Sound src={'/members/audio/d' + (level - 1) + '.mp3'} />}
+        {step === 0 && <Sound text={s.talk} src={'/members/audio/d' + (level - 1) + '.mp3'} />}
         {step === 1 && (
           <p lang="zh" style={{ fontSize: 22, lineHeight: 2, textAlign: 'left' }}>
             {s.text}
@@ -101,6 +104,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
         ) : (
           <>
             <h2 lang="zh">{s.say}</h2>
+            <Listen text={s.say} />
             <p>{s.prompt}</p>
             {step === 2 ? (
               <RecordVoice done={pass} />
@@ -139,6 +143,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
               <aside className="hl-note">
                 <strong>Gợi ý trả lời</strong>
                 <p lang="zh">{s.sample}</p>
+                <Listen text={s.sample} />
                 {step === 3 && <button onClick={pass}>Tôi đã tự kiểm tra bài viết</button>}
               </aside>
             )}

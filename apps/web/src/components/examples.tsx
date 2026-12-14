@@ -1,3 +1,4 @@
+import { Listen } from './Listen';
 import type { Example } from '../materials';
 import { useState } from 'react';
 
@@ -21,7 +22,7 @@ export function Examples({ rows, practice = false }: { rows: Example[]; practice
           <div className="ex-line" key={row.z}>
             <span>{i === 0 ? 'A' : 'B'}</span>
             <div>
-              <strong lang="zh-CN">{row.z}</strong>
+              <strong lang="zh-CN">{row.z}</strong> <Listen text={row.z} compact />
               <em>{row.p}</em>
               {showVi && <div>{row.v}</div>}
             </div>

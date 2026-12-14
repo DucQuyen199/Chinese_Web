@@ -13,13 +13,13 @@ it('restricts trial audio to HSK 1 lessons 1 to 3', () => {
   expect(trial).toHaveLength(30);
   expect(trial.every((word, i) => word.a === '/trial/w' + i + '.mp3' && word.l === 1)).toBe(true);
 });
-it('covers all HSK 1–4 entries and distinct readings', () => {
-  expect(new Set(deck.map((w) => JSON.stringify([w.z, w.p, w.v]))).size).toBe(1200);
-  expect(new Set(deck.map((w) => w.a)).size).toBe(1200);
-  expect(units).toHaveLength(120);
-  expect(notes).toHaveLength(120);
-  expect(scenes).toHaveLength(4);
-  for (const [index, size] of [150, 150, 300, 600].entries()) {
+it('covers all HSK 1–6 entries and distinct readings', () => {
+  expect(new Set(deck.map((w) => JSON.stringify([w.z, w.p, w.v]))).size).toBe(1500);
+  expect(new Set(deck.map((w) => w.a)).size).toBe(1500);
+  expect(units).toHaveLength(150);
+  expect(notes).toHaveLength(150);
+  expect(scenes).toHaveLength(6);
+  for (const [index, size] of [150, 150, 300, 600, 150, 150].entries()) {
     const words = deck.slice(starts[index] * 10, starts[index + 1] * 10);
     expect(words).toHaveLength(size);
     expect(words.every((w) => w.l === index + 1 && w.p && w.v && w.z)).toBe(true);

@@ -1,10 +1,12 @@
+import { claimAudio, playVoice } from '../mandarin';
 import { useEffect, useRef, useState } from 'react';
 import { getMaterial } from '../materials';
 import HanziWriter from 'hanzi-writer';
 import { Mic, Volume2 } from 'lucide-react';
 
-export function Sound({ src }: { src: string }) {
+export function Sound({ src, text }: { src: string; text: string }) {
   const player = useRef<HTMLAudioElement>(null);
+  const cancel = useRef<() => void>();
   const [error, setError] = useState(false);
   const [audio, setAudio] = useState('');
   const [attempt, retry] = useState(0);
@@ -24,23 +26,45 @@ export function Sound({ src }: { src: string }) {
       });
     return () => {
       disposed = true;
+      cancel.current?.();
       if (url) URL.revokeObjectURL(url);
     };
   }, [src, attempt]);
   function play(speed: number) {
     const a = player.current!;
+    cancel.current?.();
+    function fallback() {
+      cancel.current = playVoice(text, 'zh', speed, (state) => setError(!audio || state === 'error'));
+    }
+    if (!audio) {
+      fallback();
+      return;
+    }
+    let active = true;
+    function stop() {
+      active = false;
+      a.pause();
+    }
+    const release = claimAudio(stop);
+    cancel.current = () => {
+      stop();
+      release();
+    };
+    a.onended = release;
     a.currentTime = 0;
     a.playbackRate = speed;
     setError(false);
-    a.play().catch(() => setError(true));
+    a.play().catch(() => {
+      if (active) fallback();
+    });
   }
   return (
     <div className="hl-row hl-audio">
-      <audio ref={player} src={audio || undefined} preload="auto" />
-      <button disabled={!audio} onClick={() => play(1)}>
+      <audio lang="zh-CN" ref={player} src={audio || undefined} preload="auto" />
+      <button disabled={!audio && !error} title="Tiếng Trung phổ thông (普通话)" onClick={() => play(1)}>
         <Volume2 size={18} /> Nghe mẫu
       </button>
-      <button disabled={!audio} onClick={() => play(0.75)}>
+      <button disabled={!audio && !error} onClick={() => play(0.75)}>
         Chậm ×0,75
       </button>
       {error && <button onClick={() => retry(attempt + 1)}>Thử tải lại âm thanh</button>}
@@ -112,7 +136,7 @@ export function RecordVoice({ done }: { done: () => void }) {
   return (
     <>
       <p>
-        Nghe mẫu, đọc theo rồi nghe lại để so thanh điệu và nhịp. Bản ghi chỉ ở trên thiết bị và sẽ mất khi
+        Nghe mẫu, đọc theo rồi nghe lại để so cách phát âm và nhịp. Bản ghi chỉ ở trên thiết bị và sẽ mất khi
         chuyển câu.
       </p>
       <button className="hl-main" disabled={busy} onClick={start}>

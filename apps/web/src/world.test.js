@@ -1,0 +1,69 @@
+import { it, expect } from 'vitest';
+import lessons from './world.json';
+import { readFileSync } from 'node:fs';
+
+it('keeps unique multilingual cards and matching audio for every lesson', () => {
+  expect(lessons).toHaveLength(48);
+  const ids = lessons.flatMap((l) => l.cards.map((c) => c.id));
+  expect(new Set(ids).size).toBe(lessons.length * 6);
+  expect(ids.slice(0, 180)).toEqual(Array.from({ length: 180 }, (_, i) => i));
+  for (const lesson of lessons) {
+    expect(lesson.cards).toHaveLength(6);
+    expect(new Set(lesson.cards.map((c) => c.vi)).size).toBe(6);
+    for (const lang of ['en', 'ja', 'ko']) {
+      expect(lesson.tips[lang]).toBeTruthy();
+      expect(new Set(lesson.cards.map((c) => c[lang])).size).toBe(6);
+      for (const card of lesson.cards) {
+        expect(Object.values(card).every((v) => String(v).trim().length > 0)).toBe(true);
+        expect(readFileSync('public/voices/' + lang + '/' + card.id + '.mp3').length).toBeGreaterThan(1000);
+      }
+    }
+  }
+});
+import scripts from './scripts.json';
+it('covers all basic letters and example recordings', () => {
+  for (const [lang, n] of Object.entries({ ja: 46, en: 26, ko: 24 })) {
+    expect(new Set(scripts[lang].map((c) => c.letter)).size).toBe(n);
+    for (const c of scripts[lang]) {
+      expect(c.example && c.vi && c.sound).toBeTruthy();
+      expect(readFileSync('public/voices/' + lang + '/' + c.id + '.mp3').length).toBeGreaterThan(1000);
+    }
+  }
+});
+
+import dialogs from './dialogs.json';
+it('provides a voiced exchange per topic in each course', () => {
+  const bank = Object.fromEntries([...lessons.flatMap((l) => l.cards), ...dialogs.extra].map((c) => [c.id, c]));
+  expect(dialogs.pairs).toHaveLength(lessons.length);
+  for (const pair of dialogs.pairs) {
+    expect(pair).toHaveLength(2);
+    for (const id of pair) {
+      expect(bank[id].id).toBe(id);
+      for (const lang of ['ja', 'en', 'ko']) {
+        expect(bank[id][lang]).toBeTruthy();
+        expect(readFileSync('public/voices/' + lang + '/' + id + '.mp3').length).toBeGreaterThan(500);
+      }
+    }
+  }
+});
+
+import extra from './worldExtra.json';
+it('adds six voiced extra words to every lesson', () => {
+  expect(extra).toHaveLength(lessons.length);
+  const ids = extra.flatMap((g) => g.map((c) => c.id));
+  const core = lessons.flatMap((l) => l.cards.map((c) => c.id));
+  expect(new Set([...ids, ...core, ...dialogs.extra.map((c) => c.id)]).size).toBe(ids.length + core.length + dialogs.extra.length);
+  for (const id of ids) expect(id >= 300 && !(id >= 200 && id < 246)).toBe(true);
+  extra.forEach((group, i) => {
+    expect(group).toHaveLength(6);
+    const core = new Set(lessons[i].cards.map((c) => c.vi));
+    for (const card of group) {
+      expect(core.has(card.vi)).toBe(false);
+      for (const lang of ['en', 'ja', 'ko']) {
+        expect(card[lang]).toBeTruthy();
+        expect(readFileSync('public/voices/' + lang + '/' + card.id + '.mp3').length).toBeGreaterThan(500);
+      }
+      expect(card.jp && card.kr).toBeTruthy();
+    }
+  });
+});

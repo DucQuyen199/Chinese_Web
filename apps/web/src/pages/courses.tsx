@@ -29,7 +29,7 @@ export function CoursesPage() {
         description="Chọn cấp độ hoặc tìm khóa học theo tên và chủ đề."
         action={
           <Link className="button button-secondary button-md" to="/hoc">
-            Lộ trình 120 bài HSK <ArrowRight size={16} />
+            Lộ trình 150 bài HSK <ArrowRight size={16} />
           </Link>
         }
       />

@@ -1,9 +1,11 @@
+import { claimAudio, playVoice } from '../mandarin';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Volume2 } from 'lucide-react';
 import { SiteHeader } from '../components/navigation';
 import { StudyFooter, Pic, levelLabels } from '../components/study';
+import { starts } from '../courseData';
 import { useAuthStore } from '../stores/auth.store';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const samples = [
   ['爱', 'ài', 'Yêu', '2764', 0],
@@ -24,6 +26,8 @@ export function LandingPage() {
   const [playing, setPlaying] = useState(-1);
   const [daily, setDaily] = useState(Math.floor(Date.now() / 86400000) % samples.length);
   const [attempt, setAttempt] = useState('');
+  const cancel = useRef<() => void>();
+  useEffect(() => () => cancel.current?.(), []);
   const player = useRef<HTMLAudioElement>(null);
   return (
     <div className="study-home">
@@ -40,7 +44,7 @@ export function LandingPage() {
             <p>
               {user
                 ? 'Mỗi bài có 10 mục từ và 3 câu ví dụ. Nghe cách đọc, nói theo và tập viết từng nét.'
-                : 'Học thử 3 bài đầu HSK 1 với đủ 4 kỹ năng. Đăng nhập miễn phí để mở cả 120 bài.'}
+                : 'Học thử 3 bài đầu HSK 1 với đủ 4 kỹ năng. Đăng nhập miễn phí để mở cả 150 bài.'}
             </p>
             <div>
               <Link className="study-btn" to={resume ? last : '/hoc?level=1&lesson=1'}>
@@ -62,7 +66,7 @@ export function LandingPage() {
           <h2>
             Chọn trình độ{' '}
             <Link to="/hoc">
-              Tất cả 120 bài <ChevronRight size={16} />
+              Tất cả 150 bài <ChevronRight size={16} />
             </Link>
           </h2>
           <div className="hl-covers">
@@ -78,7 +82,7 @@ export function LandingPage() {
                 <div>
                   <strong>HSK {i + 1}</strong>
                   <span>
-                    {title} · {[15, 15, 30, 60][i]} bài
+                    {title} · {starts[i + 1] - starts[i]} bài
                   </span>
                 </div>
                 <ChevronRight size={18} />
@@ -90,10 +94,10 @@ export function LandingPage() {
           <h2>
             Chạm để nghe{' '}
             <Link to="/tra-tu">
-              {user ? 'Tra 1.200 mục từ' : 'Tra 30 từ học thử'} <ChevronRight size={16} />
+              Tra từ tiếng Trung <ChevronRight size={16} />
             </Link>
           </h2>
-          <audio ref={player} onEnded={() => setPlaying(-1)} onError={() => setPlaying(-1)} />
+          <audio lang="zh-CN" ref={player} />
           <div className="study-samples">
             {samples.map(([z, p, v, id, n]) => (
               <button
@@ -102,9 +106,30 @@ export function LandingPage() {
                 key={z}
                 onClick={() => {
                   const a = player.current!;
+                  let active = true;
+                  function stop() {
+                    active = false;
+                    a.pause();
+                    setPlaying(-1);
+                  }
+                  const release = claimAudio(stop);
+                  cancel.current = () => {
+                    stop();
+                    release();
+                  };
+                  a.onended = cancel.current;
                   a.src = '/trial/w' + n + '.mp3';
                   setPlaying(n);
-                  void a.play().catch(() => setPlaying(-1));
+                  void a.play().catch(() => {
+                    if (active)
+                      cancel.current = playVoice(
+                        z,
+                        'zh',
+                        1,
+                        (state) => setPlaying(state === 'idle' || state === 'error' ? -1 : n),
+                        p,
+                      );
+                  });
                 }}
               >
                 <Pic id={id} size={47} />

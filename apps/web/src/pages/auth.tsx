@@ -1,8 +1,8 @@
+import {StudyFooter} from '../components/study';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Eye,
   EyeOff,
   KeyRound,
@@ -53,6 +53,7 @@ function AccountFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
     };
   }, [mode]);
   return (
+    <>
     <div className="passport">
       <header>
         <Brand />
@@ -70,22 +71,17 @@ function AccountFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
           </div>
           <img src="/panda.webp" width="840" height="560" alt="Gấu trúc HanLearn đang luyện nghe và đọc sách" />
           <div className="pass-summary">
-            <span>HSK 1–4</span>
+            <span>4 ngôn ngữ</span>
             <i />
-            120 bài học
+            174 bài học
             <i />4 kỹ năng
           </div>
         </aside>
         <section>{children}</section>
       </main>
-      <footer>
-        <span>© {new Date().getFullYear()} HanLearn</span>
-        <Link to="/hoc">
-          <BookOpen size={16} />
-          Học thử 3 bài đầu HSK 1 <ArrowRight size={15} />
-        </Link>
-      </footer>
     </div>
+    <StudyFooter/>
+    </>
   );
 }
 
@@ -158,7 +154,7 @@ function AccountForm({ signup }: { signup: boolean }) {
       <p>
         {signup
           ? 'Đăng ký miễn phí để lưu từ vựng và theo dõi tiến độ khóa học.'
-          : next.startsWith('/hoc')?'Đăng nhập để mở đủ 120 bài và tiếp tục bài bạn vừa chọn.':'Mở góc học tập và tiếp tục bài học của bạn.'}
+          : next.startsWith('/hoc')?'Đăng nhập để mở đủ 150 bài và tiếp tục bài bạn vừa chọn.':'Mở góc học tập và tiếp tục bài học của bạn.'}
       </p>
       <form noValidate onSubmit={handleSubmit(submit)} onChange={() => setServer('')}>
         {signup && (
