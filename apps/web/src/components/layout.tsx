@@ -1,26 +1,13 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/auth.store';
-import { useUiStore } from '../stores/ui.store';
 import { Brand } from './brand';
 import { SiteHeader } from './navigation';
 import { StudyFooter } from './study';
 
 export function AppShell() {
-  const { theme } = useUiStore();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const sync = () =>
-      document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches));
-    sync();
-    media.addEventListener('change', sync);
-    return () => {
-      media.removeEventListener('change', sync);
-      document.documentElement.classList.remove('dark');
-    };
-  }, [theme]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -34,7 +21,7 @@ export function AppShell() {
   const admin = pathname.startsWith('/admin');
   return (
     <div className="hn-space">
-      <SiteHeader member />
+      <SiteHeader />
       <main className={admin ? 'hn-admin' : 'hn-body'}>
         <Outlet />
       </main>

@@ -51,8 +51,9 @@ const clean = (s: string) =>
     .toLowerCase()
     .replace(/[\p{P}\s]/gu, '');
 const fold = (s: string) => clean(s).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
+const darkAccent = { zh: '#e0735f', ja: '#d9689a', en: '#5f94dc', ko: '#2f9d89' } as const;
 const style = (c: keyof typeof courses) =>
-  ({ '--accent': courses[c][3], '--tint': courses[c][4] }) as CSSProperties;
+  ({ '--accent': courses[c][3], '--tint': courses[c][4], '--accent-dark': darkAccent[c] }) as CSSProperties;
 function Art({ lang }: { lang: keyof typeof courses }) {
   return (
     <svg className="wl-art" viewBox="0 0 280 140" aria-hidden="true">

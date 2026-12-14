@@ -314,15 +314,18 @@
     isolation: isolate;
     overflow: hidden;
   }
+  /* Phones: the panda sits in its own rounded frame beside the greeting instead of fading behind it. */
   .passport aside img {
     position: absolute;
-    right: 0;
-    width: 46%;
-    height: 100%;
+    top: 10px;
+    right: 10px;
+    width: 40%;
+    height: calc(100% - 20px);
     object-fit: cover;
-    object-position: center 55%;
+    object-position: center 40%;
+    border-radius: 14px;
     z-index: -1;
-    mask-image: linear-gradient(90deg, transparent, #000 25%);
+    mask-image: none;
   }
   .pass-summary {
     display: none;

@@ -672,3 +672,14 @@
     font-size: 36px;
   }
 }
+/* HSK 1–6 level buttons: an even 3 × 2 grid on phones instead of 4 + 2. */
+@media (max-width: 600px) {
+  .hl-cover-intro > .hl-row:has(> button:nth-child(6):last-child) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hl-cover-intro > .hl-row:has(> button:nth-child(6):last-child) > button {
+    justify-content: center;
+  }
+}

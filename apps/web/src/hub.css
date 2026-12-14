@@ -11,15 +11,15 @@
   font-size: 15px;
   line-height: 1.5;
 }
-.dark .hn-space,
-.dark .hn-space .hn-head {
-  --paper: #192e35;
-  --ink: #eff9f7;
-  --muted: #bbcccd;
-  --soft: #233e43;
-  --accent: #ffab93;
-  --border: #3a5259;
-  --wash: #482e29;
+html.dark .hn-space,
+html.dark .hn-head {
+  --paper: #172a30;
+  --ink: #e9f3f1;
+  --muted: #a9bebe;
+  --soft: #203a40;
+  --accent: #ff9f86;
+  --border: #2e4950;
+  --wash: #3d2a26;
 }
 .hn-head {
   background: var(--paper);

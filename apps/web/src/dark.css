@@ -1,0 +1,93 @@
+/*
+ * Dark theme. Literal colours in every stylesheet are converted at build time (see darkTheme.ts);
+ * this file sets the colour variables and the few places that need a hand-picked value.
+ * Palette: page #0f1d21, cards #172a30, raised #203a40, lines #2e4950, text #e9f3f1, muted #a9bebe.
+ */
+html.dark {
+  color-scheme: dark;
+  --ink: #e9f3f1;
+  --navy: #e9f3f1;
+  --muted: #a9bebe;
+  --muted-2: #7f9798;
+  --line: #2e4950;
+  --canvas: #0f1d21;
+  --paper: #172a30;
+  --primary-soft: #3a2326;
+  --orange-soft: #382c22;
+  --purple-soft: #2c2843;
+  --success-soft: #1b362d;
+  --danger-soft: #3b2228;
+  --shadow-xs: none;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Page backgrounds sit below the cards. */
+html.dark body,
+html.dark .world,
+html.dark .study-home,
+html.dark .hn-space,
+html.dark .auth-page,
+html.dark .landing-page {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* Language courses: lighter accents and soft tints made from them. */
+html.dark .world {
+  --accent: #e0735f;
+  --tint: #33221f;
+}
+html.dark .world [style*='--accent-dark'] {
+  --accent: var(--accent-dark) !important;
+  --tint: color-mix(in srgb, var(--accent-dark) 17%, #172a30) !important;
+}
+
+/* Header: the theme button and the logo shadow. */
+.hn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.hn-theme:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+html.dark .brand-mark {
+  box-shadow: none;
+}
+
+/* Illustrations and photos: slightly dimmed so they do not glare on a dark page. */
+html.dark main img:not([src$='.svg']):not(.study-pic) {
+  filter: brightness(0.9);
+}
+
+/* Progress bars and native controls. */
+html.dark progress {
+  background: #2a434a;
+}
+html.dark progress::-webkit-progress-bar {
+  background: #2a434a;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7f9798;
+}
+
+/* Sign-in and sign-up pages keep their own colour variables. */
+html.dark .passport {
+  --text: #e9f3f1;
+  --faded: #a9bebe;
+  --red: #ff8a73;
+  --line: #2e4950;
+  background: var(--canvas);
+}

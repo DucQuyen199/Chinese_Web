@@ -20,6 +20,17 @@
     <meta name="apple-mobile-web-app-title" content="HanLearn" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>HanLearn — Học tiếng Trung, Nhật, Anh và Hàn</title>
+    <script>
+      // Apply the saved or system theme before the first paint, so dark mode never flashes white.
+      try {
+        var theme = localStorage.getItem('hanlearn-theme');
+        if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#172a30');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

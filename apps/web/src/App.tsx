@@ -1,3 +1,4 @@
+import { ThemeSync } from './components/theme';
 import {useAccountProgress} from './accountProgress';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
@@ -168,6 +169,7 @@ export default function App() {
           <Bootstrap />
         </Suspense>
         <InstallPrompt />
+        <ThemeSync />
       </BrowserRouter>
     </QueryClientProvider>
   );

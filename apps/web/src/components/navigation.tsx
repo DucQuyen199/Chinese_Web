@@ -12,8 +12,6 @@ import {
   LayoutDashboard,
   ChartColumn,
   Bell,
-  Moon,
-  Sun,
   LogOut,
   Settings,
   Star,
@@ -33,7 +31,7 @@ import { codes, courses, key, read, worldLessons } from '../worldProgress';
 import { CourseMenu } from './courseMenu';
 import { Brand } from './brand';
 import { useAuthStore } from '../stores/auth.store';
-import { useUiStore } from '../stores/ui.store';
+import { ThemeToggle } from './theme';
 
 const chinese = [
   ['Lộ trình HSK', '/hoc', GraduationCap],
@@ -81,10 +79,9 @@ function GuestLanguages() {
   );
 }
 
-export function SiteHeader({ member = false }: { member?: boolean }) {
+export function SiteHeader() {
   const { pathname, hash, search } = useLocation();
   const { user, logout } = useAuthStore();
-  const { theme, setTheme } = useUiStore();
   const navigate = useNavigate();
   const studyMenu = useRef<HTMLDetailsElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
@@ -224,6 +221,7 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
         </div>
         <CourseMenu />
         <div className="hn-actions">
+          <ThemeToggle />
           {user && (
             <>
               <Link aria-label="Tìm kiếm" to="/search">
@@ -254,12 +252,6 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
                     <Settings size={16} />
                     Cài đặt
                   </Link>
-                  {member && (
-                    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-                      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}Giao diện{' '}
-                      {theme === 'dark' ? 'sáng' : 'tối'}
-                    </button>
-                  )}
                   {user.roles.includes('admin') && <Link to="/admin">Quản trị</Link>}
                   <button
                     onClick={async () => {

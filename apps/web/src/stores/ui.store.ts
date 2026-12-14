@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-type Theme = 'light' | 'dark' | 'system';
+export type Theme = 'light' | 'dark' | 'system';
 
 interface UiState {
   theme: Theme;
@@ -9,11 +9,25 @@ interface UiState {
   toggleSidebar: () => void;
 }
 
-const initialTheme = (localStorage.getItem('hanlearn-theme') as Theme | null) ?? 'light';
+function storedTheme(): Theme {
+  try {
+    const value = localStorage.getItem('hanlearn-theme');
+    return value === 'light' || value === 'dark' || value === 'system' ? value : 'system';
+  } catch {
+    return 'system';
+  }
+}
 
 export const useUiStore = create<UiState>((set) => ({
-  theme: initialTheme,
+  theme: storedTheme(),
   sidebarCollapsed: false,
-  setTheme: (theme) => { localStorage.setItem('hanlearn-theme', theme); set({ theme }); },
+  setTheme: (theme) => {
+    try {
+      localStorage.setItem('hanlearn-theme', theme);
+    } catch {
+      // Private browsing: the choice lasts until the tab closes.
+    }
+    set({ theme });
+  },
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
 }));

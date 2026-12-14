@@ -4,7 +4,7 @@ ARG VITE_API_URL=http://localhost:5000/api/v1
 ENV VITE_API_URL=$VITE_API_URL
 COPY package.json ./
 RUN npm install
-COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts eslint.config.js index.html ./
+COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts darkTheme.ts eslint.config.js index.html ./
 COPY materials.mjs ./
 COPY src ./src
 COPY public ./public
