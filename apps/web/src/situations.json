@@ -1,0 +1,722 @@
+[
+  [
+    {
+      "vi": "Tôi muốn đổi vé.",
+      "zh": "我想换票。",
+      "ja": "切符を変更したいです。",
+      "en": "I'd like to change my ticket.",
+      "ko": "표를 바꾸고 싶어요."
+    },
+    {
+      "vi": "Bạn muốn đi lúc mấy giờ?",
+      "zh": "您想几点出发？",
+      "ja": "何時に出発したいですか。",
+      "en": "What time would you like to leave?",
+      "ko": "몇 시에 출발하고 싶으세요?"
+    },
+    {
+      "vi": "Còn chỗ lúc ba giờ không?",
+      "zh": "三点还有座位吗？",
+      "ja": "三時の便に空席はありますか。",
+      "en": "Are there any seats left at three?",
+      "ko": "세 시에 자리가 남아 있나요?"
+    },
+    {
+      "vi": "Chỉ còn một chỗ.",
+      "zh": "只剩一个座位了。",
+      "ja": "あと一席だけです。",
+      "en": "There's only one seat left.",
+      "ko": "한 자리만 남았어요."
+    }
+  ],
+  [
+    {
+      "vi": "Tôi có thể gửi hành lý ở đây không?",
+      "zh": "我可以把行李寄存在这里吗？",
+      "ja": "ここに荷物を預けられますか。",
+      "en": "Can I leave my luggage here?",
+      "ko": "여기에 짐을 맡겨도 될까요?"
+    },
+    {
+      "vi": "Vâng, bạn có mấy kiện?",
+      "zh": "可以，您有几件行李？",
+      "ja": "はい、お荷物は何個ですか。",
+      "en": "Yes, how many bags do you have?",
+      "ko": "네, 짐이 몇 개예요?"
+    },
+    {
+      "vi": "Tôi có hai va li.",
+      "zh": "我有两个行李箱。",
+      "ja": "スーツケースが二つあります。",
+      "en": "I have two suitcases.",
+      "ko": "여행 가방이 두 개 있어요."
+    },
+    {
+      "vi": "Vui lòng lấy trước sáu giờ.",
+      "zh": "请在六点前取走。",
+      "ja": "六時までにお引き取りください。",
+      "en": "Please pick them up before six.",
+      "ko": "여섯 시 전에 찾아가세요."
+    }
+  ],
+  [
+    {
+      "vi": "Xe này có đến bảo tàng không?",
+      "zh": "这辆车去博物馆吗？",
+      "ja": "このバスは博物館に行きますか。",
+      "en": "Does this bus go to the museum?",
+      "ko": "이 버스는 박물관에 가나요?"
+    },
+    {
+      "vi": "Không, bạn cần sang bên kia đường.",
+      "zh": "不去，您得去马路对面。",
+      "ja": "いいえ、道の向こう側に行ってください。",
+      "en": "No, you need to cross the street.",
+      "ko": "아니요, 길 건너편으로 가셔야 해요."
+    },
+    {
+      "vi": "Tôi nên đi xe số mấy?",
+      "zh": "我应该坐几路车？",
+      "ja": "何番のバスに乗ればいいですか。",
+      "en": "Which bus should I take?",
+      "ko": "몇 번 버스를 타야 해요?"
+    },
+    {
+      "vi": "Hãy đi xe số tám.",
+      "zh": "请坐八路车。",
+      "ja": "八番のバスに乗ってください。",
+      "en": "Take bus number eight.",
+      "ko": "팔 번 버스를 타세요."
+    }
+  ],
+  [
+    {
+      "vi": "Tôi có thể trả phòng muộn không?",
+      "zh": "我可以晚点退房吗？",
+      "ja": "チェックアウトを遅らせてもいいですか。",
+      "en": "Can I check out late?",
+      "ko": "체크아웃을 늦출 수 있나요?"
+    },
+    {
+      "vi": "Bạn muốn ở đến mấy giờ?",
+      "zh": "您想住到几点？",
+      "ja": "何時までご希望ですか。",
+      "en": "What time would you like to stay until?",
+      "ko": "몇 시까지 계실 건가요?"
+    },
+    {
+      "vi": "Đến hai giờ chiều được không?",
+      "zh": "到下午两点可以吗？",
+      "ja": "午後二時まででいいですか。",
+      "en": "Would two in the afternoon be OK?",
+      "ko": "오후 두 시까지 괜찮을까요?"
+    },
+    {
+      "vi": "Sau một giờ sẽ tính thêm phí.",
+      "zh": "一点以后要加收费用。",
+      "ja": "一時以降は追加料金がかかります。",
+      "en": "There's an extra charge after one.",
+      "ko": "한 시 이후에는 추가 요금이 있어요."
+    }
+  ],
+  [
+    {
+      "vi": "Tối nay còn bàn không?",
+      "zh": "今晚还有空桌吗？",
+      "ja": "今夜はまだ席がありますか。",
+      "en": "Do you have a table for tonight?",
+      "ko": "오늘 저녁에 자리가 있나요?"
+    },
+    {
+      "vi": "Có, bạn đi mấy người?",
+      "zh": "有，请问几位？",
+      "ja": "はい、何名様ですか。",
+      "en": "Yes, for how many people?",
+      "ko": "네, 몇 분이세요?"
+    },
+    {
+      "vi": "Hai người, gần cửa sổ nhé.",
+      "zh": "两位，请安排靠窗的座位。",
+      "ja": "二人です。窓際でお願いします。",
+      "en": "Two, by the window please.",
+      "ko": "두 명이요. 창가로 부탁해요."
+    },
+    {
+      "vi": "Tôi sẽ giữ bàn cho bạn.",
+      "zh": "我会为您留桌。",
+      "ja": "お席をお取りします。",
+      "en": "I'll reserve a table for you.",
+      "ko": "자리를 예약해 드릴게요."
+    }
+  ],
+  [
+    {
+      "vi": "Bạn muốn uống gì?",
+      "zh": "您想喝什么？",
+      "ja": "何を飲みますか。",
+      "en": "What would you like to drink?",
+      "ko": "무엇을 드시겠어요?"
+    },
+    {
+      "vi": "Cho tôi một trà đào.",
+      "zh": "请给我一杯桃子茶。",
+      "ja": "ピーチティーを一つください。",
+      "en": "I'd like a peach tea.",
+      "ko": "복숭아차 한 잔 주세요."
+    },
+    {
+      "vi": "Bạn có muốn thêm đá không?",
+      "zh": "您要加冰吗？",
+      "ja": "氷を入れますか。",
+      "en": "Would you like ice?",
+      "ko": "얼음을 넣어 드릴까요?"
+    },
+    {
+      "vi": "Ít đá và không đường nhé.",
+      "zh": "少冰，不加糖。",
+      "ja": "氷は少なめで、砂糖は抜いてください。",
+      "en": "Less ice and no sugar, please.",
+      "ko": "얼음은 조금만 넣고 설탕은 빼 주세요."
+    }
+  ],
+  [
+    {
+      "vi": "Món này có thịt không?",
+      "zh": "这道菜有肉吗？",
+      "ja": "この料理に肉は入っていますか。",
+      "en": "Does this dish contain meat?",
+      "ko": "이 요리에 고기가 들어가나요?"
+    },
+    {
+      "vi": "Có một ít thịt bò.",
+      "zh": "有一点牛肉。",
+      "ja": "牛肉が少し入っています。",
+      "en": "There's a little beef.",
+      "ko": "소고기가 조금 들어가요."
+    },
+    {
+      "vi": "Có thể thay bằng đậu phụ không?",
+      "zh": "可以换成豆腐吗？",
+      "ja": "豆腐に替えられますか。",
+      "en": "Can I have tofu instead?",
+      "ko": "두부로 바꿀 수 있나요?"
+    },
+    {
+      "vi": "Để tôi hỏi đầu bếp.",
+      "zh": "我去问一下厨师。",
+      "ja": "料理長に聞いてみます。",
+      "en": "Let me ask the chef.",
+      "ko": "주방장님께 물어볼게요."
+    }
+  ],
+  [
+    {
+      "vi": "Cho tôi xin hóa đơn.",
+      "zh": "请给我账单。",
+      "ja": "お会計をお願いします。",
+      "en": "Could we have the bill, please?",
+      "ko": "계산서 주세요."
+    },
+    {
+      "vi": "Các bạn thanh toán chung à?",
+      "zh": "你们一起付款吗？",
+      "ja": "お支払いはご一緒ですか。",
+      "en": "Are you paying together?",
+      "ko": "같이 계산하시나요?"
+    },
+    {
+      "vi": "Chúng tôi muốn trả riêng.",
+      "zh": "我们想分开付。",
+      "ja": "別々に払いたいです。",
+      "en": "We'd like to pay separately.",
+      "ko": "따로 계산하고 싶어요."
+    },
+    {
+      "vi": "Vậy mời từng người thanh toán.",
+      "zh": "那请依次付款。",
+      "ja": "では、お一人ずつお願いします。",
+      "en": "Please pay one at a time, then.",
+      "ko": "그럼 한 분씩 계산해 주세요."
+    }
+  ],
+  [
+    {
+      "vi": "Tôi có thể thử áo này không?",
+      "zh": "我可以试穿这件衣服吗？",
+      "ja": "この服を試着してもいいですか。",
+      "en": "Can I try this on?",
+      "ko": "이 옷을 입어 봐도 될까요?"
+    },
+    {
+      "vi": "Phòng thử đồ ở bên trái.",
+      "zh": "试衣间在左边。",
+      "ja": "試着室は左側です。",
+      "en": "The fitting room is on the left.",
+      "ko": "탈의실은 왼쪽에 있어요."
+    },
+    {
+      "vi": "Có cỡ nhỏ hơn không?",
+      "zh": "有小一号的吗？",
+      "ja": "もう一つ小さいサイズはありますか。",
+      "en": "Do you have a smaller size?",
+      "ko": "더 작은 사이즈가 있나요?"
+    },
+    {
+      "vi": "Cỡ nhỏ chỉ còn màu xanh lam.",
+      "zh": "小号只剩蓝色了。",
+      "ja": "小さいサイズは青だけです。",
+      "en": "The small size only comes in blue now.",
+      "ko": "작은 사이즈는 파란색만 남았어요."
+    }
+  ],
+  [
+    {
+      "vi": "Hai chiếc túi này khác nhau ở đâu?",
+      "zh": "这两个包有什么区别？",
+      "ja": "この二つのバッグは何が違いますか。",
+      "en": "How are these two bags different?",
+      "ko": "이 두 가방은 뭐가 달라요?"
+    },
+    {
+      "vi": "Chiếc này nhẹ hơn.",
+      "zh": "这个更轻。",
+      "ja": "こちらのほうが軽いです。",
+      "en": "This one is lighter.",
+      "ko": "이게 더 가벼워요."
+    },
+    {
+      "vi": "Chiếc nào rẻ hơn?",
+      "zh": "哪个更便宜？",
+      "ja": "どちらが安いですか。",
+      "en": "Which one is cheaper?",
+      "ko": "어느 게 더 싸요?"
+    },
+    {
+      "vi": "Chiếc màu đen đang giảm giá.",
+      "zh": "黑色的正在打折。",
+      "ja": "黒いほうはセール中です。",
+      "en": "The black one is on sale.",
+      "ko": "검은색은 할인 중이에요."
+    }
+  ],
+  [
+    {
+      "vi": "Tôi muốn đổi đôi giày này.",
+      "zh": "我想换这双鞋。",
+      "ja": "この靴を交換したいです。",
+      "en": "I'd like to exchange these shoes.",
+      "ko": "이 신발을 교환하고 싶어요."
+    },
+    {
+      "vi": "Bạn còn giữ hóa đơn không?",
+      "zh": "您还留着收据吗？",
+      "ja": "レシートはお持ちですか。",
+      "en": "Do you still have the receipt?",
+      "ko": "영수증이 있으세요?"
+    },
+    {
+      "vi": "Đây, tôi mua hôm qua.",
+      "zh": "在这里，我昨天买的。",
+      "ja": "はい、昨日買いました。",
+      "en": "Here it is. I bought them yesterday.",
+      "ko": "여기 있어요. 어제 샀어요."
+    },
+    {
+      "vi": "Bạn muốn đổi màu nào?",
+      "zh": "您想换什么颜色？",
+      "ja": "何色に交換しますか。",
+      "en": "Which color would you like instead?",
+      "ko": "어떤 색으로 바꾸시겠어요?"
+    }
+  ],
+  [
+    {
+      "vi": "Bưu kiện của tôi đến chưa?",
+      "zh": "我的包裹到了吗？",
+      "ja": "私の荷物は届きましたか。",
+      "en": "Has my package arrived?",
+      "ko": "제 택배가 도착했나요?"
+    },
+    {
+      "vi": "Vui lòng cho tôi xem mã nhận hàng.",
+      "zh": "请出示取件码。",
+      "ja": "受け取りコードを見せてください。",
+      "en": "Please show me your pickup code.",
+      "ko": "수령 코드를 보여 주세요."
+    },
+    {
+      "vi": "Mã ở trong tin nhắn này.",
+      "zh": "取件码在这条短信里。",
+      "ja": "コードはこのメッセージにあります。",
+      "en": "The code is in this message.",
+      "ko": "이 문자에 코드가 있어요."
+    },
+    {
+      "vi": "Cảm ơn, mời ký ở đây.",
+      "zh": "谢谢，请在这里签名。",
+      "ja": "ありがとうございます。ここに署名してください。",
+      "en": "Thank you. Please sign here.",
+      "ko": "감사합니다. 여기에 서명해 주세요."
+    }
+  ],
+  [
+    {
+      "vi": "Chúng ta có thể dời cuộc họp không?",
+      "zh": "我们能改一下会议时间吗？",
+      "ja": "会議の時間を変更できますか。",
+      "en": "Can we reschedule the meeting?",
+      "ko": "회의 시간을 바꿀 수 있을까요?"
+    },
+    {
+      "vi": "Chiều mai bạn rảnh không?",
+      "zh": "你明天下午有空吗？",
+      "ja": "明日の午後は空いていますか。",
+      "en": "Are you free tomorrow afternoon?",
+      "ko": "내일 오후에 시간 있으세요?"
+    },
+    {
+      "vi": "Sau ba giờ thì được.",
+      "zh": "三点以后可以。",
+      "ja": "三時以降なら大丈夫です。",
+      "en": "Any time after three works.",
+      "ko": "세 시 이후면 괜찮아요."
+    },
+    {
+      "vi": "Vậy hẹn lúc bốn giờ nhé.",
+      "zh": "那就四点见吧。",
+      "ja": "では、四時に会いましょう。",
+      "en": "Let's meet at four, then.",
+      "ko": "그럼 네 시에 만나요."
+    }
+  ],
+  [
+    {
+      "vi": "Bạn nhận được tài liệu chưa?",
+      "zh": "你收到文件了吗？",
+      "ja": "資料は届きましたか。",
+      "en": "Did you get the document?",
+      "ko": "자료를 받으셨나요?"
+    },
+    {
+      "vi": "Tôi không mở được tệp.",
+      "zh": "我打不开文件。",
+      "ja": "ファイルが開けません。",
+      "en": "I can't open the file.",
+      "ko": "파일이 열리지 않아요."
+    },
+    {
+      "vi": "Tôi sẽ gửi một đường dẫn.",
+      "zh": "我会发一个链接。",
+      "ja": "リンクを送ります。",
+      "en": "I'll send a link.",
+      "ko": "링크를 보낼게요."
+    },
+    {
+      "vi": "Bây giờ tôi xem được rồi.",
+      "zh": "现在我能看到了。",
+      "ja": "今は見られます。",
+      "en": "I can see it now.",
+      "ko": "이제 볼 수 있어요."
+    }
+  ],
+  [
+    {
+      "vi": "Báo cáo đã xong chưa?",
+      "zh": "报告写完了吗？",
+      "ja": "報告書はできましたか。",
+      "en": "Is the report ready?",
+      "ko": "보고서가 완성됐나요?"
+    },
+    {
+      "vi": "Tôi đang kiểm tra số liệu.",
+      "zh": "我正在核对数据。",
+      "ja": "データを確認しています。",
+      "en": "I'm checking the figures.",
+      "ko": "수치를 확인하고 있어요."
+    },
+    {
+      "vi": "Bạn cần thêm bao lâu?",
+      "zh": "你还需要多长时间？",
+      "ja": "あとどのくらいかかりますか。",
+      "en": "How much more time do you need?",
+      "ko": "시간이 얼마나 더 필요하세요?"
+    },
+    {
+      "vi": "Khoảng ba mươi phút nữa.",
+      "zh": "还要大约三十分钟。",
+      "ja": "あと三十分くらいです。",
+      "en": "About thirty more minutes.",
+      "ko": "삼십 분 정도 더 걸려요."
+    }
+  ],
+  [
+    {
+      "vi": "Bạn thấy bản đề xuất thế nào?",
+      "zh": "你觉得这份提案怎么样？",
+      "ja": "この提案をどう思いますか。",
+      "en": "What do you think of the proposal?",
+      "ko": "이 제안은 어떻게 생각하세요?"
+    },
+    {
+      "vi": "Mục tiêu rất rõ ràng.",
+      "zh": "目标很明确。",
+      "ja": "目標がとても明確です。",
+      "en": "The goal is very clear.",
+      "ko": "목표가 아주 명확해요."
+    },
+    {
+      "vi": "Có điểm nào cần sửa không?",
+      "zh": "有什么需要修改的吗？",
+      "ja": "修正するところはありますか。",
+      "en": "Does anything need changing?",
+      "ko": "수정할 부분이 있나요?"
+    },
+    {
+      "vi": "Hãy thêm một ví dụ cụ thể.",
+      "zh": "请加一个具体的例子。",
+      "ja": "具体例を一つ加えてください。",
+      "en": "Please add a specific example.",
+      "ko": "구체적인 예를 하나 추가해 주세요."
+    }
+  ],
+  [
+    {
+      "vi": "Căn hộ này còn trống không?",
+      "zh": "这套公寓还空着吗？",
+      "ja": "この部屋はまだ空いていますか。",
+      "en": "Is this apartment still available?",
+      "ko": "이 집은 아직 비어 있나요?"
+    },
+    {
+      "vi": "Có, bạn muốn xem khi nào?",
+      "zh": "还空着，您想什么时候看房？",
+      "ja": "はい、いつ見に来ますか。",
+      "en": "Yes, when would you like to see it?",
+      "ko": "네, 언제 보러 오시겠어요?"
+    },
+    {
+      "vi": "Sáng thứ bảy được không?",
+      "zh": "星期六上午可以吗？",
+      "ja": "土曜日の午前中でもいいですか。",
+      "en": "Would Saturday morning work?",
+      "ko": "토요일 오전은 괜찮을까요?"
+    },
+    {
+      "vi": "Mười giờ gặp ở cổng nhé.",
+      "zh": "十点在门口见吧。",
+      "ja": "十時に入口で会いましょう。",
+      "en": "Let's meet at the entrance at ten.",
+      "ko": "열 시에 입구에서 만나요."
+    }
+  ],
+  [
+    {
+      "vi": "Tiền thuê có bao gồm tiền nước không?",
+      "zh": "房租包括水费吗？",
+      "ja": "家賃に水道代は含まれていますか。",
+      "en": "Is water included in the rent?",
+      "ko": "월세에 수도 요금이 포함돼 있나요?"
+    },
+    {
+      "vi": "Có, nhưng tiền điện tính riêng.",
+      "zh": "包括，但电费另算。",
+      "ja": "はい、でも電気代は別です。",
+      "en": "Yes, but electricity is extra.",
+      "ko": "네, 하지만 전기 요금은 별도예요."
+    },
+    {
+      "vi": "Khi nào phải trả tiền thuê?",
+      "zh": "什么时候交房租？",
+      "ja": "家賃はいつ払いますか。",
+      "en": "When is the rent due?",
+      "ko": "월세는 언제 내나요?"
+    },
+    {
+      "vi": "Vào ngày đầu tiên mỗi tháng.",
+      "zh": "每月一号。",
+      "ja": "毎月一日です。",
+      "en": "On the first of every month.",
+      "ko": "매달 1일이에요."
+    }
+  ],
+  [
+    {
+      "vi": "Vòi nước trong bếp bị rò.",
+      "zh": "厨房的水龙头漏水了。",
+      "ja": "台所の蛇口から水が漏れています。",
+      "en": "The kitchen faucet is leaking.",
+      "ko": "부엌 수도꼭지에서 물이 새요."
+    },
+    {
+      "vi": "Sáng mai tôi đến được không?",
+      "zh": "我明天上午可以过去吗？",
+      "ja": "明日の午前中に伺ってもいいですか。",
+      "en": "Can I come tomorrow morning?",
+      "ko": "내일 오전에 가도 될까요?"
+    },
+    {
+      "vi": "Tôi chỉ ở nhà buổi chiều.",
+      "zh": "我只有下午在家。",
+      "ja": "午後しか家にいません。",
+      "en": "I'm only home in the afternoon.",
+      "ko": "오후에만 집에 있어요."
+    },
+    {
+      "vi": "Vậy tôi sẽ đến lúc hai giờ.",
+      "zh": "那我两点过去。",
+      "ja": "では、二時に伺います。",
+      "en": "I'll come at two, then.",
+      "ko": "그럼 두 시에 갈게요."
+    }
+  ],
+  [
+    {
+      "vi": "Chúng tôi đến giao bàn.",
+      "zh": "我们来送桌子。",
+      "ja": "テーブルを届けに来ました。",
+      "en": "We're here to deliver the table.",
+      "ko": "탁자를 배달하러 왔어요."
+    },
+    {
+      "vi": "Mời vào, lối này nhé.",
+      "zh": "请进，这边走。",
+      "ja": "どうぞ、こちらです。",
+      "en": "Come in, this way please.",
+      "ko": "들어오세요. 이쪽이에요."
+    },
+    {
+      "vi": "Bạn muốn đặt ở đâu?",
+      "zh": "您想放在哪里？",
+      "ja": "どこに置きますか。",
+      "en": "Where would you like it?",
+      "ko": "어디에 놓을까요?"
+    },
+    {
+      "vi": "Đặt cạnh cửa sổ giúp tôi.",
+      "zh": "请放在窗户旁边。",
+      "ja": "窓のそばに置いてください。",
+      "en": "Please put it by the window.",
+      "ko": "창문 옆에 놓아 주세요."
+    }
+  ],
+  [
+    {
+      "vi": "Chủ nhật đi dã ngoại nhé?",
+      "zh": "星期天去野餐好吗？",
+      "ja": "日曜日にピクニックに行きませんか。",
+      "en": "Shall we have a picnic on Sunday?",
+      "ko": "일요일에 소풍 갈까요?"
+    },
+    {
+      "vi": "Ý hay đấy, đi đâu nhỉ?",
+      "zh": "好主意，去哪儿呢？",
+      "ja": "いいですね。どこに行きますか。",
+      "en": "Good idea. Where shall we go?",
+      "ko": "좋아요. 어디로 갈까요?"
+    },
+    {
+      "vi": "Công viên bên sông thì sao?",
+      "zh": "河边的公园怎么样？",
+      "ja": "川沿いの公園はどうですか。",
+      "en": "How about the park by the river?",
+      "ko": "강변 공원은 어때요?"
+    },
+    {
+      "vi": "Tôi sẽ mang bánh mì.",
+      "zh": "我会带面包。",
+      "ja": "パンを持っていきます。",
+      "en": "I'll bring some bread.",
+      "ko": "제가 빵을 가져갈게요."
+    }
+  ],
+  [
+    {
+      "vi": "Bạn đang ở đâu?",
+      "zh": "你现在在哪儿？",
+      "ja": "今どこにいますか。",
+      "en": "Where are you now?",
+      "ko": "지금 어디예요?"
+    },
+    {
+      "vi": "Xin lỗi, tôi lỡ xe buýt.",
+      "zh": "对不起，我没赶上公交车。",
+      "ja": "すみません、バスに乗り遅れました。",
+      "en": "Sorry, I missed the bus.",
+      "ko": "미안해요. 버스를 놓쳤어요."
+    },
+    {
+      "vi": "Bạn còn bao lâu nữa mới đến?",
+      "zh": "你还要多久才能到？",
+      "ja": "あとどのくらいで着きますか。",
+      "en": "How long until you get here?",
+      "ko": "도착하려면 얼마나 더 걸려요?"
+    },
+    {
+      "vi": "Tôi sẽ đến sau mười phút.",
+      "zh": "我十分钟后到。",
+      "ja": "あと十分で着きます。",
+      "en": "I'll be there in ten minutes.",
+      "ko": "십 분 후에 도착해요."
+    }
+  ],
+  [
+    {
+      "vi": "Tối nay đi xem phim nhé?",
+      "zh": "今晚去看电影好吗？",
+      "ja": "今夜映画を見に行きませんか。",
+      "en": "Want to see a movie tonight?",
+      "ko": "오늘 저녁에 영화 보러 갈까요?"
+    },
+    {
+      "vi": "Tiếc quá, tôi có hẹn rồi.",
+      "zh": "真可惜，我已经有约了。",
+      "ja": "残念ですが、もう予定があります。",
+      "en": "Sorry, I already have plans.",
+      "ko": "아쉽지만 이미 약속이 있어요."
+    },
+    {
+      "vi": "Vậy cuối tuần sau thì sao?",
+      "zh": "那下个周末怎么样？",
+      "ja": "では、来週末はどうですか。",
+      "en": "How about next weekend, then?",
+      "ko": "그럼 다음 주말은 어때요?"
+    },
+    {
+      "vi": "Thứ bảy tuần sau tôi rảnh.",
+      "zh": "下周六我有空。",
+      "ja": "来週の土曜日は空いています。",
+      "en": "I'm free next Saturday.",
+      "ko": "다음 주 토요일에는 시간이 있어요."
+    }
+  ],
+  [
+    {
+      "vi": "Hôm nay rất vui được gặp bạn.",
+      "zh": "今天很高兴见到你。",
+      "ja": "今日は会えてうれしかったです。",
+      "en": "It was nice meeting you today.",
+      "ko": "오늘 만나서 반가웠어요."
+    },
+    {
+      "vi": "Tôi cũng vậy, giữ liên lạc nhé.",
+      "zh": "我也是，保持联系吧。",
+      "ja": "私もです。連絡を取り合いましょう。",
+      "en": "Likewise. Let's keep in touch.",
+      "ko": "저도요. 계속 연락해요."
+    },
+    {
+      "vi": "Bạn có thể gửi ảnh cho tôi không?",
+      "zh": "你能把照片发给我吗？",
+      "ja": "写真を送ってもらえますか。",
+      "en": "Could you send me the photos?",
+      "ko": "사진을 보내 주실 수 있나요?"
+    },
+    {
+      "vi": "Tôi sẽ gửi vào tối nay.",
+      "zh": "我今晚发给你。",
+      "ja": "今夜送ります。",
+      "en": "I'll send them tonight.",
+      "ko": "오늘 밤에 보낼게요."
+    }
+  ]
+]

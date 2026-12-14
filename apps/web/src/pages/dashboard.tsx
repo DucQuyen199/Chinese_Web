@@ -1,4 +1,3 @@
-import { courses as tracks, read, key as trackKey, worldLessons } from '../worldProgress';
 import { levels } from '../courseData';
 import { CourseArt } from '../components/courseArt';
 import { useQuery } from '@tanstack/react-query';
@@ -80,14 +79,6 @@ export function DashboardPage() {
           <Settings size={17} /> Cài đặt
         </Link>
       </div>
-      <nav aria-label="Lộ trình ngôn ngữ" className="track-links">
-        <Link to="/tieng-trung">Tiếng Trung · HSK</Link>
-        {(['ja','en','ko'] as const).map(lang=>{
-          const track=read(trackKey(user?.id||'guest',lang));
-          const done=Object.values(track.scores).filter(n=>n===6).length;
-          return <Link key={lang} to={tracks[lang][2]}>{tracks[lang][0]} · {done}/{worldLessons}</Link>
-        })}
-      </nav>
       <div className="hn-split">
         <section className="hn-hero">
           <div>

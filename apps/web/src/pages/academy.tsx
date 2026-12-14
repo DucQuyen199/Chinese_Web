@@ -104,7 +104,7 @@ export function Academy() {
     starts[level] - starts[level - 1],
     Math.max(0, parseInt(params.get('lesson') || '0') || 0),
   );
-  const locked = !user && (params.get('scene') === '1' || (lesson > 0 && (level !== 1 || lesson > 3)));
+  const locked = !user;
   const { data, isError, refetch } = useMaterials(!locked);
   if (isBootstrapping) return <p role="status">Đang mở bài học…</p>;
   if (locked) return <Navigate replace to={'/login?next=' + encodeURIComponent(pathname + search)} />;
@@ -119,12 +119,11 @@ export function Academy() {
         </main>
       ) : data ? (
         <Course
-          key={user?.id || 'guest'}
+          key={user.id}
           level={level}
           lesson={lesson}
           materials={data}
-          guest={!user}
-          storage={'hanlearn-hsk-v1-' + (user?.id || 'guest')}
+          storage={'hanlearn-hsk-v1-' + (user.id)}
         />
       ) : (
         <main className="hl-school" role="status">
@@ -138,13 +137,11 @@ export function Academy() {
 function Course({
   storage,
   materials,
-  guest,
   level,
   lesson,
 }: {
   storage: string;
   materials: Materials;
-  guest: boolean;
   level: number;
   lesson: number;
 }) {
@@ -211,7 +208,7 @@ function Course({
   const u = units[unit];
   const items = deck.slice(unit * 10, unit * 10 + 10);
   const sentence = pos === 10;
-  const w = sentence ? { ...u, a: (guest ? '/trial/s' : '/members/audio/s') + unit + '.mp3' } : items[pos];
+  const w = sentence ? { ...u, a: '/members/audio/s' + unit + '.mp3' } : items[pos];
   const context = w && contexts[w.z + w.v];
   const answers = sentence ? units.slice(start, end) : items;
   const [passed, setPassed] = useState('');
@@ -225,7 +222,7 @@ function Course({
 
   return (
     <main className={lesson ? 'hl-school hl-session' : 'hl-school'}>
-      {!guest&&<small role="status">{sync}</small>}
+      <small role="status">{sync}</small>
       {error && <p role="alert">Không lưu được tiến độ. Kiểm tra bộ nhớ trình duyệt.</p>}
       {!lesson ? (
         <>
@@ -233,16 +230,7 @@ function Course({
             <img alt="" width="800" height="400" src={'/course-media/level-' + level + '.webp'} />
             <small>TIẾNG TRUNG • HSK 1–6</small>
             <h1>Chọn bài học</h1>
-            {guest ? (
-              <div className="hl-trial">
-                <p>Học thử miễn phí 3 bài đầu HSK 1 với đủ 4 kỹ năng.</p>
-                <Link to={'/login?next=' + encodeURIComponent('/hoc' + (params.size ? '?' + params : ''))}>
-                  Đăng nhập để mở 150 bài <ArrowRight size={16} />
-                </Link>
-              </div>
-            ) : (
-              <p>Chọn cấp độ và kỹ năng, rồi mở bài bạn muốn học.</p>
-            )}
+            <p>Chọn cấp độ và kỹ năng, rồi mở bài bạn muốn học.</p>
             {resume.startsWith('/hoc?') && (
               <Link to={resume}>
                 Tiếp tục bài gần nhất <ArrowRight size={17} />
@@ -266,7 +254,7 @@ function Course({
           </div>
           <Link className="hl-note" to={'/hoc?scene=1&level=' + level}>
             <Pic id={scenes[level - 1]} size={26} /> Bài tổng hợp HSK {level} · Hội thoại và đọc hiểu{' '}
-            {guest ? <LockKeyhole aria-label="Cần đăng nhập" size={18} /> : <ArrowRight size={17} />}
+            <ArrowRight size={17} />
           </Link>
           <h2 id="hl-list">
             HSK {level} · {end - start} bài
@@ -289,7 +277,7 @@ function Course({
                   <Pic id={pictures.lessons[start + i]} size={45} />
                   <small>
                     BÀI {i + 1} ·{' '}
-                    {!units[start + i] ? 'ĐÃ KHÓA' : guest ? 'HỌC THỬ' : total(start + i) + '/44 hoạt động'}
+                    {!units[start + i] ? 'ĐÃ KHÓA' : total(start + i) + '/44 hoạt động'}
                   </small>
                   <strong>{title}</strong>
                   {units[start + i] ? (
@@ -310,11 +298,6 @@ function Course({
       ) : (
         <>
           <div className="hl-title">
-            {guest && (
-              <Link className="hl-unlock" to={'/login?next=' + encodeURIComponent('/hoc?' + params)}>
-                Học thử {lesson}/3 · Đăng nhập
-              </Link>
-            )}
             <button
               onClick={() => {
                 jump(level);
@@ -442,9 +425,7 @@ function Course({
                 : skill < 4
                   ? 'Luyện ' + skills[skill + 1].toLowerCase()
                   : lesson < end - start
-                    ? guest && lesson === 3
-                      ? 'Đăng nhập học bài 4'
-                      : 'Bài tiếp theo'
+                    ? 'Bài tiếp theo'
                     : 'Bài tổng hợp'}{' '}
               <ArrowRight size={16} />
             </button>

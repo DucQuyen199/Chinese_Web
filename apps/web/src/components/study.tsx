@@ -96,8 +96,7 @@ export function StudyFooter({ status }: { status?: string }) {
           <details>
             <summary>Lưu tiến độ học</summary>
             <p>
-              Đăng nhập cùng một tài khoản trên các thiết bị để đồng bộ tiến độ. Khi học với tư cách khách,
-              tiến độ chỉ lưu trên trình duyệt đang dùng.
+              Đăng nhập cùng một tài khoản trên các thiết bị để đồng bộ tiến độ.
             </p>
             <Link to="/dashboard">Mở góc học tập</Link>
           </details>

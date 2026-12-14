@@ -58,7 +58,18 @@ function local(id: string, lang: Code): Patch {
   if (url?.startsWith('/hoc?') && url.length <= 512) p.last = url;
   return p;
 }
+export function situationMarks(id: string, lang: Code) {
+  return get<Record<string, boolean>>('situ-v1-' + id + '-' + lang, {});
+}
+export function saveSituation(id: string, lang: Code, mark: string) {
+  const marks = { ...situationMarks(id, lang), [mark]: true };
+  localStorage.setItem('situ-v1-' + id + '-' + lang, JSON.stringify(marks));
+  queueProgress(lang, { [mark]: true }, lang === 'zh' ? prefix(id) : key(id, lang));
+}
 function hydrate(id: string, lang: Code, p: Patch) {
+  const marks = situationMarks(id, lang);
+  for (const k of Object.keys(p)) if (k.startsWith('situ-') && p[k]) marks[k] = true;
+  localStorage.setItem('situ-v1-' + id + '-' + lang, JSON.stringify(marks));
   if (lang === 'zh') {
     const base = prefix(id);
     const completed: Patch = {};

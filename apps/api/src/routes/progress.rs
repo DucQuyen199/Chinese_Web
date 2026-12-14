@@ -11,6 +11,11 @@ fn below(s:&str,n:u32)->bool {
     s.parse::<u32>().is_ok_and(|i| i<n && i.to_string()==s)
 }
 fn valid(lang:&str,k:&str,v:&Value)->bool {
+    // 24 situational lessons, four skills and four lines of dialogue per language.
+    if let Some(rest) = k.strip_prefix("situ-") {
+        return v == true && matches!(rest.split('-').collect::<Vec<_>>().as_slice(),
+            [lesson, skill, line] if below(lesson, 24) && below(skill, 4) && below(line, 4));
+    }
     if lang=="zh" {
         if k=="last" {return v.as_str().is_some_and(|s|s.starts_with("/hoc?") && s.len()<=512 && !s.contains('\\'))}
         let parts:Vec<_>=k.split('-').collect();
@@ -21,7 +26,7 @@ fn valid(lang:&str,k:&str,v:&Value)->bool {
     }
     if let Some(id)=k.strip_prefix("score-"){return below(id,48)&&v.as_u64().is_some_and(|i|i<=6)}
     if let Some(id)=k.strip_prefix("save-"){return below(id,708)&&v.is_boolean()}
-    if let Some(rest)=k.strip_prefix("drill-"){return matches!(rest.split('-').collect::<Vec<_>>().as_slice(),[id,kind] if below(id,48)&&matches!(*kind,"quiz"|"match"|"order"|"read"))&&v.as_u64().is_some_and(|i|i<=100)}
+    if let Some(rest)=k.strip_prefix("drill-"){return matches!(rest.split('-').collect::<Vec<_>>().as_slice(),[id,kind] if below(id,48)&&matches!(*kind,"quiz"|"match"|"order"|"read"|"listening"|"reading"))&&v.as_u64().is_some_and(|i|i<=100)}
     matches!(k.split('-').collect::<Vec<_>>().as_slice(),[mode,id] if matches!(*mode,"noi"|"viet"|"hoc") && below(id,708) && v==true)
 }
 pub async fn save(State(app): State<AppState>,user:CurrentUser,JsonBody(body):JsonBody)->AppResult<ApiResponse<Value>>{

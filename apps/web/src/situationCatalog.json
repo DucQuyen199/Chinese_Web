@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "du-lich",
+    "title": "Du lịch tự túc",
+    "goal": "Chủ động đặt chỗ, tìm đường và thay đổi kế hoạch.",
+    "icon": "1f686",
+    "units": [
+      "Đổi vé tàu",
+      "Gửi hành lý",
+      "Tìm đúng bến xe",
+      "Trả phòng muộn"
+    ]
+  },
+  {
+    "slug": "am-thuc",
+    "title": "Ăn uống và gọi món",
+    "goal": "Đặt bàn, tùy chỉnh món và thanh toán tại quán.",
+    "icon": "1f35c",
+    "units": [
+      "Đặt bàn gần cửa sổ",
+      "Chọn đồ uống",
+      "Hỏi về nguyên liệu",
+      "Chia hóa đơn"
+    ]
+  },
+  {
+    "slug": "mua-sam",
+    "title": "Mua sắm thông minh",
+    "goal": "Thử đồ, so sánh giá, đổi hàng và nhận bưu kiện.",
+    "icon": "1f6cd",
+    "units": [
+      "Chọn kích cỡ",
+      "So sánh giá",
+      "Đổi sản phẩm",
+      "Nhận hàng"
+    ]
+  },
+  {
+    "slug": "cong-viec",
+    "title": "Giao tiếp công sở",
+    "goal": "Trao đổi lịch, tài liệu và tiến độ với đồng nghiệp.",
+    "icon": "1f4bc",
+    "units": [
+      "Dời cuộc họp",
+      "Gửi lại tài liệu",
+      "Cập nhật tiến độ",
+      "Góp ý cho đồng nghiệp"
+    ]
+  },
+  {
+    "slug": "nha-o",
+    "title": "Nhà ở và dịch vụ",
+    "goal": "Xem nhà, sắp xếp lịch sửa chữa và giao nhận.",
+    "icon": "1f3e0",
+    "units": [
+      "Hẹn xem nhà",
+      "Hỏi chi phí",
+      "Hẹn thợ sửa",
+      "Nhận đồ nội thất"
+    ]
+  },
+  {
+    "slug": "ban-be",
+    "title": "Kết nối bạn bè",
+    "goal": "Mời bạn, thương lượng thời gian và giữ liên lạc.",
+    "icon": "1f91d",
+    "units": [
+      "Mời đi dã ngoại",
+      "Báo đến muộn",
+      "Từ chối khéo",
+      "Giữ liên lạc"
+    ]
+  }
+]

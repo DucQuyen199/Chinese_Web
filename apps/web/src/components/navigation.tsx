@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu,
   X,
-  House,
+  type LucideIcon,
   GraduationCap,
   Headphones,
   BookOpen,
@@ -19,47 +19,34 @@ import {
   Star,
   ChevronDown,
   NotebookPen,
-  Rows3,
+  RotateCcw,
   Languages,
   PencilLine,
   Mic,
   SpellCheck,
   Bookmark,
   Trophy,
-  BookMarked,
   ListChecks,
   Library,
 } from 'lucide-react';
+import { codes, courses, key, read, worldLessons } from '../worldProgress';
+import { CourseMenu } from './courseMenu';
 import { Brand } from './brand';
 import { useAuthStore } from '../stores/auth.store';
 import { useUiStore } from '../stores/ui.store';
 
-const globalTabs = [
-  ['Trang chủ', '/', House],
-  ['Tiếng Trung', '/tieng-trung', BookOpen],
-  ['Tiếng Nhật', '/tieng-nhat', BookOpen],
-  ['Tiếng Anh', '/tieng-anh', BookOpen],
-  ['Tiếng Hàn', '/tieng-han', BookOpen],
-] as const;
-const publicTabs = [
-  ['Ngôn ngữ', '/', Languages],
+const chinese = [
   ['Lộ trình HSK', '/hoc', GraduationCap],
   ['Kỹ năng', '/ky-nang', Headphones],
   ['Chủ đề', '/chu-de', Library],
   ['Tra từ', '/tra-tu', Search],
   ['Hội thoại', '/hoi-thoai', MessagesSquare],
 ] as const;
-const mainTabs = [
-  ['Trang chủ', '/', House],
-  ['Tổng quan', '/dashboard', LayoutDashboard],
+const study = [
   ['Khóa học', '/courses', GraduationCap],
   ['Luyện thi', '/hsk', ListChecks],
   ['Từ vựng', '/vocabulary', BookOpen],
   ['Ôn tập', '/review', Star],
-  ['Thống kê', '/statistics', ChartColumn],
-] as const;
-const extraTabs = [
-  ['Lộ trình HSK', '/hoc', BookMarked],
   ['Nghe', '/listening', Headphones],
   ['Nói', '/speaking', Mic],
   ['Đọc', '/reading', BookOpen],
@@ -67,43 +54,103 @@ const extraTabs = [
   ['Hán tự', '/characters', Languages],
   ['Bộ thủ', '/radicals', Library],
   ['Ngữ pháp', '/grammar', SpellCheck],
+] as const;
+const personal = [
   ['Sổ tay', '/notebook', NotebookPen],
   ['Từ đã lưu', '/my-vocabulary', Bookmark],
+  ['Thống kê', '/statistics', ChartColumn],
   ['Xếp hạng', '/leaderboard', Trophy],
 ] as const;
+const symbols = { zh: '中', ja: 'あ', en: 'Aa', ko: '한' };
+
+function GuestLanguages() {
+  const { pathname } = useLocation();
+  return (
+    <nav className="guest-languages" aria-label="Chọn ngôn ngữ">
+      {codes.map(code => {
+        const [name, , href] = courses[code];
+        return (
+          <Link key={code} to={href} aria-label={name} title={name}
+            aria-current={pathname === href ? 'page' : undefined}>
+            <span lang={code} aria-hidden="true">{symbols[code]}</span>
+            {name.replace('Tiếng ', '')}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function SiteHeader({ member = false }: { member?: boolean }) {
   const { pathname, hash, search } = useLocation();
   const { user, logout } = useAuthStore();
   const { theme, setTheme } = useUiStore();
   const navigate = useNavigate();
-  const nav = useRef<HTMLElement>(null);
+  const studyMenu = useRef<HTMLDetailsElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
   const current = pathname.startsWith('/lessons/') ? '/courses' : pathname;
-  const base = '/' + pathname.split('/')[1];
-  const school = globalTabs.slice(2).find(([, to]) => to === base);
+  const situation = pathname.startsWith('/chuyen-de/') && codes.find(code => code === pathname.split('/')[2]);
+  const base = situation ? courses[situation][2] : '/' + pathname.split('/')[1];
+  const school = codes.find(code => code !== 'zh' && courses[code][2] === base);
   const localTabs = [
-    ['Ngôn ngữ', '/', Languages],
-    ['Lộ trình', base, GraduationCap],
+    ['Khóa giao tiếp', base + '#chuyen-de', MessagesSquare],
+    ['Lộ trình', base + '?lo-trinh=1', GraduationCap],
     ['Tổng quan', base + '/tong-quan', LayoutDashboard],
+    ['Bảng chữ', base + '/bang-chu', PencilLine],
     ['Kỹ năng', base + '/ky-nang', Headphones],
     ['Chủ đề', base + '/chu-de', Library],
     ['Tra từ', base + '/tu-dien', Search],
     ['Hội thoại', base + '/hoi-thoai', MessagesSquare],
+    ['Sổ từ', base + '/so-tu', Bookmark],
+    ['Ôn tập', base + '/on-tap', RotateCcw],
   ] as const;
-  const active = school
-    ? localTabs.slice(2).find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || base
-    : '';
-  const selected = (to: string) =>
-    school ? active === to : current === to || (to !== '/' && current.startsWith(to + '/'));
-  const secondary = extraTabs.find(([, url]) => selected(url));
-  const more = useRef<HTMLDetailsElement>(null);
+  const active = situation ? base + '#chuyen-de' : school
+    ? localTabs.slice(2).find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || localTabs[1][1]
+    : base;
   const drawer = useRef<HTMLDialogElement>(null);
   const [isOpen, setOpen] = useState(false);
-  const world =
-    globalTabs.some(([, url]) => pathname === url || pathname.startsWith(url + '/')) &&
-    pathname !== '/tieng-trung';
-  const tabs = member ? mainTabs : school ? localTabs : world ? globalTabs : publicTabs;
-  const next = '?next=' + encodeURIComponent(pathname + search);
+  const next = '?next=' + encodeURIComponent(pathname === '/' ? '/dashboard' : pathname + search);
+  const links = (items: readonly (readonly [string, string, LucideIcon])[]) =>
+    items.map(([label, to, Icon]) => (
+      <Link key={to} to={to} aria-current={active === to ? 'page' : undefined}>
+        <Icon size={18} />{label}
+      </Link>
+    ));
+  function progress(code: (typeof codes)[number]) {
+    if (code === 'zh') return 'HSK';
+    const track = read(key(user?.id || 'guest', code));
+    const done = Object.values(track.scores).filter(score => score === 6).length;
+    return done + '/' + worldLessons;
+  }
+  const sections = user && (
+    <>
+      <h2>Góc học tập</h2>
+      {links([['Tổng quan', '/dashboard', LayoutDashboard]])}
+      {school && <>
+        <h2>{courses[school][0]}</h2>
+        {links(localTabs)}
+      </>}
+      <h2>Ngôn ngữ</h2>
+      {codes.map(code => {
+        const [label, , to] = courses[code];
+        if (school && to === courses[school][2]) return null;
+        return (
+          <Link key={to} to={to} aria-current={active === to ? 'page' : undefined}>
+            <BookOpen size={18} />{label}
+            <span className="hn-count">{progress(code)}</span>
+          </Link>
+        );
+      })}
+      {!school && pathname !== '/' && <>
+        <h2>Tiếng Trung</h2>
+        {links([['Khóa giao tiếp', '/tieng-trung#chuyen-de', MessagesSquare]])}
+        {links(chinese)}
+        {links(study)}
+      </>}
+      <h2>Cá nhân</h2>
+      {links(personal)}
+    </>
+  );
 
   function openDrawer() {
     const panel = drawer.current;
@@ -117,26 +164,24 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
   }
 
   useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 820px)');
+    const mobile = window.matchMedia('(max-width: 767px)');
     const resize = () => {
       if (!mobile.matches) drawer.current?.close();
-      if (more.current) more.current.open = false;
+      if (mobile.matches && studyMenu.current) studyMenu.current.open = false;
     };
     mobile.addEventListener('change', resize);
     return () => mobile.removeEventListener('change', resize);
   }, []);
   useEffect(() => {
     if (menu.current) menu.current.open = false;
-    if (more.current) more.current.open = false;
     drawer.current?.close();
-    const target = nav.current?.querySelector<HTMLElement>('[aria-current]');
-    if (target && nav.current) nav.current.scrollLeft = target.offsetLeft - nav.current.offsetLeft - 8;
+    if (studyMenu.current) studyMenu.current.open = false;
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [pathname, hash, search]);
   useEffect(() => {
     const close = (e: Event) => {
-      if (more.current && !more.current.contains(e.target as Node)) more.current.open = false;
       if (menu.current && !menu.current.contains(e.target as Node)) menu.current.open = false;
+      if (studyMenu.current && !studyMenu.current.contains(e.target as Node)) studyMenu.current.open = false;
     };
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
@@ -147,47 +192,40 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
         <button
           type="button"
           className="hn-drawer-toggle"
-          aria-label="Mở menu điều hướng"
+          aria-label={user ? 'Mở menu điều hướng' : 'Chọn ngôn ngữ'}
           aria-haspopup="dialog"
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
           onClick={openDrawer}
         >
-          <Menu size={23} />
+          {user ? <Menu size={23} /> : <Languages size={22} />}
         </button>
-        <Brand />
-        <nav ref={nav} className="hn-tabs" aria-label={member ? 'Không gian học' : 'Điều hướng chính'}>
-          {tabs.map(([title, to, I]) => (
-            <Link key={to} aria-current={selected(to) ? 'page' : undefined} to={to}>
-              <I size={16} />
-              {title}
-            </Link>
-          ))}
-        </nav>
+        <div className="hn-brand-group">
+          <Brand />
+          {user && (
+            <details ref={studyMenu} className="hn-study-menu"
+              onKeyDown={event => {
+                if (event.key === 'Escape') {
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector('summary')?.focus();
+                }
+              }}
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+              }}>
+              <summary aria-label="Góc học tập" title="Góc học tập">
+                <GraduationCap size={19} /><b>Góc học tập</b>
+              </summary>
+              <nav aria-label="Không gian học" onClick={event => {
+                if ((event.target as Element).closest('a') && studyMenu.current) studyMenu.current.open = false;
+              }}>{sections}</nav>
+            </details>
+          )}
+        </div>
+        <CourseMenu />
         <div className="hn-actions">
-          {member && (
+          {user && (
             <>
-              <details
-                ref={more}
-                className="hn-more"
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') e.currentTarget.open = false;
-                }}
-              >
-                <summary aria-label="Thêm mục học" className={secondary ? 'is-extra' : ''}>
-                  <Rows3 size={19} />
-                  <b>{secondary?.[0] || 'Thêm'}</b>
-                  <ChevronDown size={13} />
-                </summary>
-                <div className="hn-menu hn-extra">
-                  {extraTabs.map(([name, to, I]) => (
-                    <Link key={to} to={to} aria-current={selected(to) ? 'page' : undefined}>
-                      <I size={16} />
-                      {name}
-                    </Link>
-                  ))}
-                </div>
-              </details>
               <Link aria-label="Tìm kiếm" to="/search">
                 <Search size={19} />
               </Link>
@@ -198,12 +236,6 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
           )}
           {user ? (
             <>
-              {!member && (
-                <Link to="/dashboard" className="hn-cta">
-                  <LayoutDashboard size={16} />
-                  {world ? 'Góc HSK' : 'Góc học tập'}
-                </Link>
-              )}
               <details
                 ref={menu}
                 onKeyDown={(e) => {
@@ -259,8 +291,8 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
       <dialog
         ref={drawer}
         id="mobile-navigation"
-        className="hn-drawer"
-        aria-label="Menu điều hướng"
+        className={user ? 'hn-drawer' : 'hn-drawer guest-drawer'}
+        aria-label={user ? 'Menu điều hướng' : 'Ngôn ngữ'}
         onClose={() => setOpen(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget || (e.target as Element).closest('a')) {
@@ -270,48 +302,12 @@ export function SiteHeader({ member = false }: { member?: boolean }) {
       >
         <div className="hn-drawer-panel">
           <div className="hn-drawer-top">
-            <Brand />
+            {user && <Brand />}
             <button type="button" aria-label="Đóng menu" onClick={() => drawer.current?.close()}>
               <X size={22} />
             </button>
           </div>
-          <nav aria-label="Điều hướng di động">
-            <h2>{member ? 'Góc học tập' : 'Khám phá'}</h2>
-            {tabs.map(([label, to, Icon]) => (
-              <Link key={to} to={to} aria-current={selected(to) ? 'page' : undefined}>
-                <Icon size={20} />
-                {label}
-              </Link>
-            ))}
-            {member && (
-              <>
-                <h2>Luyện tập và học liệu</h2>
-                {extraTabs.map(([label, to, Icon]) => (
-                  <Link key={to} to={to} aria-current={selected(to) ? 'page' : undefined}>
-                    <Icon size={20} />
-                    {label}
-                  </Link>
-                ))}
-              </>
-            )}
-          </nav>
-          {!member && (
-            <div className="hn-drawer-actions">
-              {user ? (
-                <Link className="hn-cta" to="/dashboard">
-                  <LayoutDashboard size={18} />
-                  Góc học tập
-                </Link>
-              ) : (
-                <>
-                  <Link to={'/login' + next}>Đăng nhập</Link>
-                  <Link className="hn-cta" to={'/register' + next}>
-                    Đăng ký
-                  </Link>
-                </>
-              )}
-            </div>
-          )}
+          {user ? <nav aria-label="Điều hướng di động">{sections}</nav> : <GuestLanguages />}
         </div>
       </dialog>
     </div>

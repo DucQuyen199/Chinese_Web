@@ -1,3 +1,5 @@
+import { SituationList } from '../components/situationList';
+import { CatalogLinks, CatalogSections } from '../components/catalogSections';
 import dialogData from '../dialogs.json';
 import { Translator } from './translate';
 import { StudyFooter, Pic } from '../components/study';
@@ -5,7 +7,7 @@ import { ProgressBar } from '../components/ui';
 import { storeWorld, useSyncStatus } from '../accountProgress';
 import { DictionaryPage } from './worldDictionary';
 import { useEffect, useState, useRef, type CSSProperties } from 'react';
-import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowLeft,
@@ -19,7 +21,6 @@ import {
   CheckCircle2,
   RotateCcw,
   Search,
-  LayoutDashboard,
   Flame,
   Target,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ import lessons from '../world.json';
 import extraData from '../worldExtra.json';
 import scripts from '../scripts.json';
 import './world.css';
+import { HomeIntro, HomeGuide } from './home';
 
 import { courses, codes, read, key, worldLevels, levelOfStage, levelLabel, type Lang, type State } from '../worldProgress';
 const all = lessons.flatMap((l) => l.cards);
@@ -127,15 +129,13 @@ function Art({ lang }: { lang: keyof typeof courses }) {
   );
 }
 function Home({ user }: { user: string }) {
+  const [sample, choose] = useState(1);
+  const chinese = ['你好', '谢谢', '对不起', '早上好', '你好吗？', '我很好。'];
+  const phrase = lessons[0].cards[sample];
   return (
     <main className="wl-home">
-      <div className="wl-intro">
-        <small>HANLEARN · 4 NGÔN NGỮ</small>
-        <h1>
-          Hôm nay bạn muốn học <em>tiếng gì?</em>
-        </h1>
-        <p>Chọn một ngôn ngữ để bắt đầu hoặc tiếp tục bài đang học.</p>
-      </div>
+      <HomeIntro member={user !== 'guest'} />
+      <h2 id="languages">Bạn muốn học tiếng gì?</h2>
       <div className="wl-choices">
         {codes.map((c) => {
           const [name, native, href, , , greeting, summary] = courses[c];
@@ -146,10 +146,10 @@ function Home({ user }: { user: string }) {
               <Art lang={c} />
               <div>
                 <small lang={c}>{native}</small>
-                <h2>{name}</h2>
-                <p>{summary}</p>
+                <h3>{name}</h3>
+                <p>{summary} · 24 bài giao tiếp bổ sung</p>
                 <strong>
-                  {done ? done + ' bài đã xong' : 'Vào học'} <ArrowRight size={18} />
+                  {done ? done + ' bài đã xong' : 'Xem lộ trình'} <ArrowRight size={18} />
                 </strong>
               </div>
               <span lang={c}>{greeting}</span>
@@ -157,26 +157,29 @@ function Home({ user }: { user: string }) {
           );
         })}
       </div>
-      <section className="wl-sample">
+      <section className="wl-sample" id="listen">
         <h2>Một câu, bốn cách nói</h2>
-        <p>“Cảm ơn”</p>
-        <div>
+        <p>Chọn một câu tiếng Việt rồi bấm vào loa để nghe cách nói trong từng ngôn ngữ.</p>
+        <fieldset className="home-samples" aria-label="Chọn câu nghe mẫu">
+          {lessons[0].cards.map((card, i) => (
+            <button key={card.id} aria-pressed={i === sample} onClick={() => choose(i)}>{card.vi}</button>
+          ))}
+        </fieldset>
+        <div key={sample} aria-live="polite">
           {codes.map((c) => (
             <div key={c} style={style(c)}>
               <small>{courses[c][0]}</small>
-              <strong lang={c}>{c === 'zh' ? '谢谢' : all[1][c]}</strong>
-              {c === 'zh' ? <ChinaSample /> : <AudioButton lang={c} card={all[1]} />}
+              <strong lang={c}>{c === 'zh' ? chinese[sample] : phrase[c]}</strong>
+              {c === 'zh' ? <Listen text={chinese[sample]} compact /> : <AudioButton lang={c} card={phrase} />}
             </div>
           ))}
         </div>
       </section>
+      <HomeGuide member={user !== 'guest'} />
     </main>
   );
 }
 
-function ChinaSample() {
-  return <Listen text="谢谢" compact />;
-}
 function AudioButton({ lang, card, slow = false }: { lang: Lang; card: { id: number }; slow?: boolean }) {
   const [status, set] = useState('idle');
   const stop = useRef<() => void>();
@@ -240,21 +243,139 @@ const routes: Record<string, string> = {
   viet: 'luyen-viet',
   thi: 'kiem-tra',
 };
-const tabs = [
-  ['', 'Bài học', BookOpen],
-  ['tq', 'Tổng quan', LayoutDashboard],
-  ['chu', 'Bảng chữ', PenLine],
-  ['dict', 'Từ điển', Search],
-  ['tu', 'Sổ từ', Bookmark],
-  ['on', 'Ôn tập', RotateCcw],
-] as const;
 const skills = [
   ['hoc', 'Học từ', BookOpen],
   ['noi', 'Nói', Mic],
   ['viet', 'Viết', PenLine],
   ['thi', 'Kiểm tra', Headphones],
 ] as const;
-export function World({ lang }: { lang?: Lang }) {
+const introductions = {
+  ja: 'Từ lời chào đầu tiên đến cuộc phỏng vấn bằng tiếng Nhật. Mỗi bài có chữ Nhật, phiên âm Romaji và câu mẫu để bạn nghe rồi nói theo.',
+  en: 'Thực hành tiếng Anh khi gọi món, hỏi đường và trao đổi công việc. Nghe câu mẫu ở hai tốc độ rồi ghi âm để so sánh cách phát âm.',
+  ko: 'Làm quen với Hangul, cách chào hỏi và lời nói lịch sự. Mỗi bài có phiên âm và đoạn hội thoại để bạn luyện nói theo tình huống.',
+};
+
+function LanguageCatalog({ lang, user }: { lang: Lang; user: string }) {
+  const [name, native, href, , , greeting, summary] = courses[lang];
+  const progress = read(key(user, lang));
+  const last = user === 'guest' ? undefined : progress.last;
+  const resume = last !== undefined && lessons[last] && progress.scores[last] !== 6;
+  const [selected, setSelected] = useState(resume ? levelOfStage(lang, Math.floor(last / 6)) : 0);
+  const levels = worldLevels[lang];
+  const active = levels[selected];
+  const media = '/course-media/' + lang + '-';
+  const tools = [
+    ['Bảng chữ', 'bang-chu', '1f524', 'Nghe và đọc từng âm'],
+    ['Từ điển', 'tu-dien', '1f4d5', 'Tra từ và cách đọc'],
+    ['Hội thoại', 'hoi-thoai', '1f4ac', 'Luyện nói theo tình huống'],
+    ['Ôn tập', 'on-tap', '1f4da', 'Ôn lại từ đã học'],
+  ];
+  return (
+    <div className="study-home">
+      <SiteHeader />
+      <main className="language-catalog" style={style(lang)}>
+        <section className="study-welcome">
+          <div>
+            <small>{native} · {summary}</small>
+            <h1>Học {name.replace('Tiếng', 'tiếng')}<br /><em lang={lang}>{greeting}</em></h1>
+            <p>{introductions[lang]}</p>
+            <div>
+              <Link className="study-btn" to={href + '/bai-hoc/' + (resume ? last + 1 : 1)}>
+                {resume ? 'Tiếp tục học' : 'Bắt đầu bài 1'} <ArrowRight size={18} />
+              </Link>
+              <Link className="study-outline" to="#levels">Chọn trình độ</Link>
+            </div>
+          </div>
+          <img src={media + '0.webp'} alt="" width="768" height="512" />
+        </section>
+        <CatalogLinks />
+        <section id="levels">
+          <h2>Chọn trình độ <Link to={href + '?lo-trinh=1'}>Tất cả {lessons.length} bài <ArrowRight size={16} /></Link></h2>
+          <div className="catalog-levels">
+            {levels.map((level, index) => {
+              const first = level.stages[0];
+              const count = level.stages.length * 6;
+              return (
+                <article key={level.code}>
+                  <img src={media + (index + 1) + '.webp'} alt="" width="768" height="512" />
+                  <div>
+                    <h3>{levelLabel(lang, level)} <small>{count} bài</small></h3>
+                    <b>{level.name} · Bài {first * 6 + 1}–{first * 6 + count}</b>
+                    <p>{level.about}</p>
+                    <footer>
+                      <a href="#syllabus" onClick={() => setSelected(index)}>Xem nội dung</a>
+                      <Link to={href + '?chang=' + (first + 1)}>Vào học <ArrowRight size={16} /></Link>
+                    </footer>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+        <SituationList lang={lang} />
+        <section id="syllabus">
+          <h2>Nội dung khóa học</h2>
+          <div className="catalog-picker" role="group" aria-label="Trình độ">
+            {levels.map((level, index) => (
+              <button key={level.code} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+                {levelLabel(lang, level)}
+              </button>
+            ))}
+          </div>
+          <p className="catalog-note">Mỗi bài khoảng 10–15 phút, gồm 3 từ hoặc cụm từ, 3 mẫu câu và một đoạn hội thoại.
+            {user === 'guest' && ' Đăng nhập để học và lưu tiến độ.'}</p>
+          {active.stages.map((stage, index) => (
+            <details className="catalog-stage" key={stage} open={index === 0}>
+              <summary>
+                <Pic id={stageIcons[stage]} size={30} />
+                <span>Chặng {stage + 1} · {stages[stage]}</span>
+                <small>Bài {stage * 6 + 1}–{stage * 6 + 6}</small>
+                <ArrowRight size={17} />
+              </summary>
+              <div>
+                {lessons.slice(stage * 6, stage * 6 + 6).map((lesson, i) => {
+                  const id = stage * 6 + i;
+                  return (
+                    <Link key={id} to={href + '/bai-hoc/' + (id + 1)}>
+                      <Pic id={lessonIcons[id]} size={28} />
+                      <span><b>{id + 1}. {lesson.title}</b><small lang={lang}>{lesson.cards[0][lang]}</small></span>
+                      {progress.scores[id] === 6 ? <CheckCircle2 size={17} /> : <ArrowRight size={16} />}
+                    </Link>
+                  );
+                })}
+              </div>
+            </details>
+          ))}
+        </section>
+        <CatalogSections
+          lang={lang}
+          titles={lessons.map(lesson => lesson.title)}
+          icons={lessonIcons}
+          dialogues={[0, 6, 9].map(id => ({
+            id,
+            lines: dialogData.pairs[id].map(key => {
+              const card = phrases[key];
+              return { text: card[lang], reading: roman(card, lang), vi: card.vi };
+            }),
+          }))}
+        />
+        <section id="tools">
+          <h2>Công cụ học tập</h2>
+          <div className="study-tiles">
+            {tools.map(([title, path, icon, text]) => (
+              <Link key={path} to={href + '/' + path}>
+                <Pic id={icon} size={34} />
+                <div><strong>{title}</strong><span>{text}</span></div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </main>
+      <StudyFooter />
+    </div>
+  );
+}
+export function World({ lang, catalog = false, home = false }: { lang?: Lang; catalog?: boolean; home?: boolean }) {
   const user = useAuthStore((s) => s.user?.id || 'guest');
   const sync = useSyncStatus();
   const booting = useAuthStore((s) => s.isBootstrapping);
@@ -266,6 +387,8 @@ export function World({ lang }: { lang?: Lang }) {
     };
   }, [lang]);
   if (booting) return <p role="status">Đang mở lộ trình…</p>;
+  if (lang && catalog) return <LanguageCatalog key={lang} lang={lang} user={user} />;
+  if (!lang && !home && user !== 'guest') return <Navigate replace to="/dashboard" />;
   return (
     <div className="world">
       <SiteHeader />
@@ -358,20 +481,6 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
         </div>
       </header>
       {error && <p role="alert">Không lưu được tiến độ. Hãy kiểm tra quyền lưu trữ của trình duyệt.</p>}
-      {!lesson && !['practice', 'topics', 'dialogue', 'dict'].includes(page) && (
-        <nav>
-          {tabs.map(([m, t, I]) => (
-            <Link
-              key={m}
-              to={m ? href + '/' + routes[m] : href}
-              aria-current={page === m || (!m && skill) ? 'page' : undefined}
-            >
-              <I size={17} />
-              {t}
-            </Link>
-          ))}
-        </nav>
-      )}
       {lesson && page === 'bai' ? (
         <LessonGuide
           lang={lang}
@@ -401,7 +510,9 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
           <h2>
             {skill?.[1] || 'Học từ'} · Bài {i + 1} · {lesson.title}
           </h2>
-          <nav>
+          <nav className="wl-practice-modes">
+            <Link to={href + '/ky-nang?unit=' + (i + 1) + '&exercise=listen'}><Headphones size={16} /> Nghe</Link>
+            <Link to={href + '/ky-nang?unit=' + (i + 1) + '&exercise=read'}><BookOpen size={16} /> Đọc</Link>
             {skills.map(([m, t, I]) => (
               <button
                 key={m}
@@ -461,7 +572,8 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     className="wl-primary"
                     onClick={() => {
                       if (mode === 'hoc') mark('hoc');
-                      index < 5 ? jump(index + 1) : jump(0, 'thi');
+                      if (index < 5) jump(index + 1);
+                      else jump(0, 'thi');
                     }}
                   >
                     {index < 5 ? 'Tiếp theo' : 'Kiểm tra'}
@@ -480,7 +592,9 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
       ) : page === 'dict' ? (
         <Lookup lang={lang} />
       ) : ['practice', 'topics', 'dialogue'].includes(page) ? (
-        <ExploreWorld key={page} lang={lang} page={page} />
+        <ExploreWorld key={page} lang={lang} page={page} onScore={(id, score) => {
+          set(old => ({ ...old, drills: { ...old.drills, [id]: Math.max(score, old.drills?.[id] ?? 0) } }));
+        }} />
       ) : page === 'chu' ? (
         <Alphabet lang={lang} />
       ) : page === 'tu' ? (
@@ -710,7 +824,9 @@ function LessonGuide({
   const practised = state.skills || [];
   const steps = [
     ['hoc', 'Học từ', 'Nghe, đọc và ghi nhớ 6 thẻ của bài.', BookOpen],
+    ['listening', 'Luyện nghe', 'Nghe từng câu và chọn nghĩa phù hợp.', Headphones],
     ['noi', 'Luyện nói', 'Nghe câu mẫu, ghi âm giọng của bạn và so sánh.', Mic],
+    ['reading', 'Luyện đọc', 'Đọc từ và câu rồi chọn nghĩa tiếng Việt.', BookOpen],
     ['viet', 'Luyện viết', 'Nhìn nghĩa tiếng Việt và viết lại bằng ' + courses[lang][0].toLowerCase() + '.', PenLine],
     ['thi', 'Kiểm tra', 'Trả lời đúng 6/6 câu để hoàn thành bài.', Headphones],
   ] as const;
@@ -796,13 +912,14 @@ function LessonGuide({
         <h3>7. Các bước luyện tập</h3>
         <ol className="wl-steps">
           {steps.map(([m, t, d, I], k) => {
-            const ok =
+            const exercise = m === 'reading' ? 'read' : m === 'listening' ? 'listen' : '';
+            const ok = exercise ? state.drills?.[i + '-' + m] === 100 :
               m === 'thi'
                 ? state.scores[i] === 6
                 : lesson.cards.every((c) => practised.includes(m + '-' + c.id));
             return (
               <li key={m}>
-                <Link to={link(i, m)}>
+                <Link to={exercise ? back + '/ky-nang?unit=' + (i + 1) + '&exercise=' + exercise : link(i, m)}>
                   <I size={20} />
                   <div>
                     <b>
@@ -943,10 +1060,10 @@ function Overview({
             <div className="hn-shortcuts">
               {(
                 [
-                  ['Học từ', 'hoc-tu', '1f4da'],
+                  ['Nghe', 'ky-nang?unit=1&exercise=listen', '1f3a7'],
                   ['Nói', 'luyen-noi', '1f399'],
                   ['Viết', 'luyen-viet', '270d'],
-                  ['Kiểm tra', 'kiem-tra', '1f3a7'],
+                  ['Đọc', 'ky-nang?unit=1&exercise=read', '1f4d6'],
                   ['Bảng chữ', 'bang-chu', '1f524'],
                   ['Từ điển', 'tu-dien', '1f4d6'],
                 ] as const
@@ -987,7 +1104,14 @@ function Overview({
         <div className="hn-stack">
           <section className="hn-panel">
             <h2>Hoạt động {name.toLowerCase()}</h2>
-            <p>Số thẻ đã luyện theo từng kỹ năng</p>
+            <p>Số thẻ đã luyện và số bài đạt điểm tối đa</p>
+            {(['listen', 'read'] as const).map(kind => (
+              <Link className="hn-line" key={kind} to={href + '/ky-nang?unit=1&exercise=' + kind}>
+                <Pic id={kind === 'listen' ? '1f3a7' : '1f4d6'} size={23} />
+                {kind === 'listen' ? 'Luyện nghe' : 'Luyện đọc'}
+                <b>{lessons.filter((_, i) => state.drills?.[i + '-' + kind + 'ing'] === 100).length}/{lessons.length} bài</b>
+              </Link>
+            ))}
             {Object.entries(skillNames).map(([k, t]) => (
               <Link key={k} className="hn-line" to={href + '/' + routes[k]}>
                 <Pic id={{ hoc: '1f4da', noi: '1f399', viet: '270d' }[k]} size={23} />
@@ -1437,7 +1561,7 @@ function Quiz({
         <p>
           {mistakes.length
             ? 'Nghe và ôn lại những câu bạn vừa bỏ lỡ.'
-            : onFinish
+            : onFinish && !exercise
               ? 'Bạn đã hoàn thành bài học!'
               : 'Bạn đã trả lời đúng tất cả!'}
         </p>
@@ -1689,7 +1813,7 @@ function Lookup({ lang }: { lang: Lang }) {
 const phrases: Record<number, Card> = Object.fromEntries([...all, ...dialogData.extra].map((c) => [c.id, c]));
 const groups = ['Tất cả', 'Làm quen', 'Sinh hoạt', 'Du lịch', 'Học tập và công việc'];
 const groupIds = [1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 2, 2, 4, 4, 2, 4, 2, 2, 2, 2, 2, 4, 3, 3, 3, 3, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 4, 4, 4, 1, 3, 4];
-function ExploreWorld({ lang, page }: { lang: Lang; page: string }) {
+function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onScore: (id: string, score: number) => void }) {
   const [params, setParams] = useSearchParams();
   const base = courses[lang][2];
   const raw = Number(params.get('unit')) - 1;
@@ -1702,7 +1826,7 @@ function ExploreWorld({ lang, page }: { lang: Lang; page: string }) {
   const choose = (
     <label className="wl-unit">
       {practice ? 'Chọn bài học' : 'Chọn tình huống'}
-      <select value={unit} onChange={(e) => setParams({ unit: e.target.value })}>
+      <select value={unit} onChange={(e) => setParams({ unit: e.target.value, ...(exercise ? { exercise } : {}) })}>
         {lessons.map((l, i) => (
           <option key={i} value={i + 1}>
             {i + 1}. {l.title}
@@ -1753,10 +1877,12 @@ function ExploreWorld({ lang, page }: { lang: Lang; page: string }) {
             <Link className="wl-back" to={url}>
               ← Chọn kỹ năng
             </Link>
+            <Link className="wl-back" to={base + '/bai-hoc/' + unit}>Xem bài chi tiết</Link>
             <h3>{exercise === 'listen' ? 'Luyện nghe' : 'Luyện đọc'}</h3>
             <Quiz
               key={unit + exercise}
               exercise={exercise}
+              onFinish={score => onScore(u + '-' + (exercise === 'read' ? 'reading' : 'listening'), Math.round(score * 100 / lessons[u].cards.length))}
               lang={lang}
               cards={lessons[u].cards}
               next={url}

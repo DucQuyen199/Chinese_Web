@@ -1,3 +1,5 @@
+import { SituationList } from '../components/situationList';
+import { CatalogLinks, HskCatalog } from '../components/catalogSections';
 import { claimAudio, playVoice } from '../mandarin';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Volume2 } from 'lucide-react';
@@ -32,7 +34,7 @@ export function LandingPage() {
   return (
     <div className="study-home">
       <SiteHeader />
-      <main>
+      <main className="hsk-catalog">
         <section className="study-welcome">
           <div>
             <small>TIẾNG TRUNG • HSK 1–6</small>
@@ -44,14 +46,14 @@ export function LandingPage() {
             <p>
               {user
                 ? 'Mỗi bài có 10 mục từ và 3 câu ví dụ. Nghe cách đọc, nói theo và tập viết từng nét.'
-                : 'Học thử 3 bài đầu HSK 1 với đủ 4 kỹ năng. Đăng nhập miễn phí để mở cả 150 bài.'}
+                : 'Đăng nhập để học 150 bài HSK và luyện đủ 4 kỹ năng.'}
             </p>
             <div>
               <Link className="study-btn" to={resume ? last : '/hoc?level=1&lesson=1'}>
                 {resume ? 'Tiếp tục học' : 'Bắt đầu bài 1'} <ArrowRight size={19} />
               </Link>
-              <Link className="study-outline" to="/hoc">
-                Chọn bài
+              <Link className="study-outline" to="#levels">
+                Chọn trình độ
               </Link>
             </div>
           </div>
@@ -62,6 +64,7 @@ export function LandingPage() {
             height="560"
           />
         </section>
+        <CatalogLinks />
         <section id="levels">
           <h2>
             Chọn trình độ{' '}
@@ -90,6 +93,9 @@ export function LandingPage() {
             ))}
           </div>
         </section>
+        <SituationList lang="zh" />
+        <HskCatalog />
+        {user && <>
         <section>
           <h2>
             Chạm để nghe{' '}
@@ -179,7 +185,8 @@ export function LandingPage() {
             )}
           </div>
         </section>
-        <section>
+        </>}
+        <section id="tools">
           <h2>
             Công cụ học tập{' '}
             <Link to="/courses">

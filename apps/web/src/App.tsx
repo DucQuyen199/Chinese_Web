@@ -1,16 +1,18 @@
 import {useAccountProgress} from './accountProgress';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { AppShell, AuthGate } from './components/layout';
 
 import { lazy, Suspense } from 'react';
+import { courses } from './worldProgress';
 import { LandingPage } from './pages/landing';
 
 import { InstallPrompt } from './components/install';
 import { NotFoundPage } from './components/states';
 import { useAuthStore } from './stores/auth.store';
 
+const SituationPage = lazy(() => import('./pages/situations'));
 const LoginPage = lazy(async () => ({ default: (await import('./pages/auth')).LoginPage }));
 const RegisterPage = lazy(async () => ({ default: (await import('./pages/auth')).RegisterPage }));
 const ForgotPasswordPage = lazy(async () => ({ default: (await import('./pages/auth')).ForgotPasswordPage }));
@@ -86,22 +88,27 @@ function Bootstrap() {
     return <Navigate replace to="/tra-tu" />;
   return (
     <Routes>
-      {['/ky-nang', '/chu-de', '/tra-tu', '/hoi-thoai'].map((path) => (
-        <Route key={path} path={path} element={<Explore />} />
-      ))}
-      <Route
-        path="/hoc"
-        element={
-          <Suspense fallback={<p role="status">Đang mở bài học…</p>}>
-            <Academy />
-          </Suspense>
-        }
-      />
       <Route path="/" element={<World />} />
       <Route path="/tieng-trung" element={<LandingPage />} />
-      <Route path="/tieng-nhat/*" element={<World lang="ja" />} />
-      <Route path="/tieng-anh/*" element={<World lang="en" />} />
-      <Route path="/tieng-han/*" element={<World lang="ko" />} />
+      {!search && (['ja', 'en', 'ko'] as const).map(lang => (
+        <Route key={lang} path={courses[lang][2]} element={<World lang={lang} catalog />} />
+      ))}
+      <Route element={<AuthGate><Outlet /></AuthGate>}>
+        {['/ky-nang', '/chu-de', '/tra-tu', '/hoi-thoai'].map((path) => (
+          <Route key={path} path={path} element={<Explore />} />
+        ))}
+        <Route
+          path="/hoc"
+          element={
+            <Suspense fallback={<p role="status">Đang mở bài học…</p>}>
+              <Academy />
+            </Suspense>
+          }
+        />
+        <Route path="/tieng-nhat/*" element={<World lang="ja" />} />
+        <Route path="/tieng-anh/*" element={<World lang="en" />} />
+        <Route path="/tieng-han/*" element={<World lang="ko" />} />
+      </Route>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -112,6 +119,7 @@ function Bootstrap() {
           </AuthGate>
         }
       >
+        <Route path="/chuyen-de/:lang/:slug/:unit" element={<SituationPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/courses" element={<CoursesPage />} />
         <Route path="/courses/:slug" element={<CourseDetailPage />} />
@@ -146,7 +154,7 @@ function Bootstrap() {
         <Route path="/admin/notifications" element={<AdminNotificationsPage />} />
         <Route path="/admin/statistics" element={<AdminStatisticsPage />} />
       </Route>
-      <Route path="/home" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/home" element={<World home />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

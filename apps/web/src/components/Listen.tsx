@@ -8,12 +8,14 @@ export function Listen({
   slow = false,
   compact = false,
   pinyin,
+  onPlay,
 }: {
   text: string;
   lang?: Lang;
   slow?: boolean;
   compact?: boolean;
   pinyin?: string;
+  onPlay?: () => void;
 }) {
   const [state, set] = useState<'idle' | 'waiting' | 'playing' | 'error'>('idle');
   const cancel = useRef<() => void>();
@@ -28,6 +30,7 @@ export function Listen({
       lang,
       slow ? 0.75 : 1,
       (status) => {
+        if (status === 'playing') onPlay?.();
         if (status === 'idle' || status === 'error') cancel.current = undefined;
         set(status);
       },
