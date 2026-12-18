@@ -1,0 +1,21 @@
+#!/bin/sh
+# Push every commit made on main to GitHub, which runs CI and deploys.
+# Enable once per clone:   git config core.hooksPath .githooks
+# Skip for one commit:     NO_AUTO_PUSH=1 git commit ...
+
+[ -n "$NO_AUTO_PUSH" ] && exit 0
+
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+[ "$branch" = "main" ] || exit 0
+
+# Commits replayed by a rebase or cherry-pick sequence are pushed when it ends.
+git_dir=$(git rev-parse --git-dir)
+for state in rebase-merge rebase-apply sequencer; do
+  [ -e "$git_dir/$state" ] && exit 0
+done
+
+echo "Auto-push: pushing main to origin (deploys when CI passes)..."
+if ! git push --quiet origin main; then
+  echo "Auto-push failed. Pull or fix the problem, then run: git push origin main" >&2
+fi
+exit 0
