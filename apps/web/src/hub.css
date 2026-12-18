@@ -383,6 +383,60 @@ html.dark .hn-head {
   background: var(--soft);
   border-radius: 15px;
 }
+.hn-langs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hn-panel .hn-langs > a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--lang);
+  background: var(--paper);
+  min-width: 0;
+}
+html.dark .hn-langs > a {
+  --lang: var(--lang-dark) !important;
+}
+.hn-langs > a:hover {
+  box-shadow: 0 4px 12px #0001;
+}
+.hn-panel .hn-langs small {
+  color: var(--lang);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.hn-langs strong {
+  font-size: 17px;
+  font-weight: 750;
+}
+.hn-langs p {
+  margin: 0 0 6px;
+  min-height: 2.6em;
+}
+.hn-langs > a > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--lang);
+}
+@media (max-width: 1100px) {
+  .hn-langs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .hn-langs {
+    grid-template-columns: 1fr;
+  }
+}
 .hn-line {
   gap: 14px;
   min-height: 51px;

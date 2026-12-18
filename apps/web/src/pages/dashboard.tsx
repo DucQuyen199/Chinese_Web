@@ -1,4 +1,15 @@
-import { levels } from '../courseData';
+import { levels, starts } from '../courseData';
+import type { CSSProperties } from 'react';
+import {
+  courses,
+  codes,
+  key as worldKey,
+  read,
+  worldLessons,
+  worldLevels,
+  levelOfStage,
+  levelLabel,
+} from '../worldProgress';
 import { CourseArt } from '../components/courseArt';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -9,6 +20,67 @@ import { ErrorState, PageSkeleton } from '../components/states';
 import { ProgressBar } from '../components/ui';
 import type { DashboardData } from '../types';
 import { useAuthStore } from '../stores/auth.store';
+
+const darkAccent = { zh: '#e0735f', ja: '#d9689a', en: '#5f94dc', ko: '#2f9d89' } as const;
+type Code = (typeof codes)[number];
+type Track = {
+  code: Code;
+  level: string;
+  done: number;
+  total: number;
+  started: boolean;
+  lesson: number;
+  to: string;
+  image: string;
+};
+
+/** Progress in each language the account studies, read from the copy synced into this browser. */
+function languageTracks(user: string, saved: Record<string, boolean>, last: string, resume: boolean): Track[] {
+  return codes.map((code) => {
+    if (code === 'zh') {
+      // An HSK lesson is finished once all 44 activities (4 skills × 11 items) are done.
+      const items = new Map<string, number>();
+      for (const k of Object.keys(saved))
+        if (saved[k] && /^\d+-[1-4]-\d+$/.test(k)) {
+          const unit = k.split('-')[0];
+          items.set(unit, (items.get(unit) || 0) + 1);
+        }
+      const q = new URLSearchParams(last.split('?')[1]);
+      const level = levels.find((n) => n === Number(q.get('level'))) || 1;
+      return {
+        code,
+        level: 'HSK ' + level,
+        done: [...items.values()].filter((n) => n >= 44).length,
+        total: starts[starts.length - 1],
+        started: resume || items.size > 0,
+        lesson: resume ? Number(q.get('lesson')) || 1 : 1,
+        to: resume ? last : '/hoc?level=1&lesson=1',
+        image: '/course-media/level-' + level + '.webp',
+      };
+    }
+    const state = read(worldKey(user, code));
+    const done = Object.values(state.scores).filter((n) => n === 6).length;
+    const first = Array.from({ length: worldLessons }, (_, j) => j).find((j) => state.scores[j] !== 6) ?? 0;
+    const next =
+      state.last !== undefined && state.last < worldLessons && state.scores[state.last] !== 6 ? state.last : first;
+    const index = levelOfStage(code, Math.floor(next / 6));
+    return {
+      code,
+      level: levelLabel(code, worldLevels[code][index]),
+      done,
+      total: worldLessons,
+      started:
+        state.last !== undefined ||
+        Object.keys(state.scores).length > 0 ||
+        !!state.skills?.length ||
+        state.saved.length > 0,
+      lesson: next + 1,
+      to: courses[code][2] + '/bai-hoc/' + (next + 1),
+      image: '/course-media/' + code + '-' + (index + 1) + '.webp',
+    };
+  });
+}
+const tint = (code: Code) => ({ '--lang': courses[code][3], '--lang-dark': darkAccent[code] }) as CSSProperties;
 
 export function useMyDashboard() {
   const id = useAuthStore((s) => s.user?.id);
@@ -34,12 +106,20 @@ export function DashboardPage() {
   }
   const resume = last.startsWith('/hoc?') && new URLSearchParams(last.split('?')[1]).get('lesson') !== '0';
   const q = new URLSearchParams(last.split('?')[1]);
+  const tracks = languageTracks(user?.id || 'guest', saved, last, resume);
+  const studying = tracks
+    .filter((t) => t.started)
+    .sort((a, b) => b.done - a.done || Number(a.code !== 'zh') - Number(b.code !== 'zh'));
+  // With no Chinese progress, the hero continues the language this learner actually studies.
+  const other = !resume && !course ? studying.find((t) => t.code !== 'zh') : undefined;
   const next = course?.nextLesson
     ? '/lessons/' + course.nextLesson.id
     : course
       ? '/courses/' + course.course.slug
       : '/hoc?level=1&lesson=1';
-  const title = resume
+  const title = other
+    ? courses[other.code][0] + ' · Bài ' + other.lesson
+    : resume
     ? 'HSK ' + q.get('level') + ' · Bài ' + q.get('lesson')
     : course?.nextLesson?.title || course?.course.title || 'HSK 1 · Bài 1';
   const metrics = [
@@ -82,20 +162,24 @@ export function DashboardPage() {
       <div className="hn-split">
         <section className="hn-hero">
           <div>
-            <small>{resume || course ? 'HỌC TIẾP' : 'BẮT ĐẦU HỌC'}</small>
+            <small>{other || resume || course ? 'HỌC TIẾP' : 'BẮT ĐẦU HỌC'}</small>
             <h2>{title}</h2>
             <p>
-              {resume
-                ? 'Tiếp tục từ lần học trên trình duyệt này.'
-                : course
-                  ? course.course.title
-                  : 'Làm quen với 10 từ đầu tiên và luyện 4 kỹ năng.'}
+              {other
+                ? other.level + ' · ' + other.done + '/' + other.total + ' bài đã hoàn thành'
+                : resume
+                  ? 'Tiếp tục từ lần học gần nhất.'
+                  : course
+                    ? course.course.title
+                    : 'Làm quen với 10 từ đầu tiên và luyện 4 kỹ năng.'}
             </p>
-            <Link className="hn-cta" to={resume ? last : next}>
-              {resume || course ? 'Tiếp tục học' : 'Vào bài đầu tiên'} <ArrowRight size={17} />
+            <Link className="hn-cta" to={other ? other.to : resume ? last : next}>
+              {other || resume || course ? 'Tiếp tục học' : 'Vào bài đầu tiên'} <ArrowRight size={17} />
             </Link>
           </div>
-          {!resume && course ? (
+          {other ? (
+            <img alt="" width="768" height="384" src={other.image} />
+          ) : !resume && course ? (
             <CourseArt course={course.course} />
           ) : (
             <img
@@ -136,6 +220,30 @@ export function DashboardPage() {
           </Link>
         ))}
       </div>
+      <section className="hn-panel">
+        <h2>
+          Ngôn ngữ của bạn{' '}
+          <Link to="/home#languages">
+            Tất cả ngôn ngữ <ArrowRight size={16} />
+          </Link>
+        </h2>
+        <div className="hn-langs">
+          {[...studying, ...tracks.filter((t) => !t.started)].map((t) => {
+            const [name, native, , , , , summary] = courses[t.code];
+            return (
+              <Link key={t.code} to={t.to} style={tint(t.code)}>
+                <small lang={t.code}>{native}</small>
+                <strong>{name}</strong>
+                <p>{t.started ? t.level + ' · ' + t.done + '/' + t.total + ' bài xong' : summary}</p>
+                <ProgressBar value={(t.done * 100) / t.total} color="var(--lang)" />
+                <span>
+                  {t.started ? 'Học tiếp bài ' + t.lesson : 'Bắt đầu học'} <ChevronRight size={16} />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
       <div className="hn-split">
         <div className="hn-stack">
           <section className="hn-panel">
