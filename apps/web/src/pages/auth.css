@@ -28,7 +28,6 @@
 .pass-field,
 .pass-check,
 .pass-submit,
-.pass-summary,
 .pass-alert {
   display: flex;
   align-items: center;
@@ -68,44 +67,6 @@
   gap: 18px;
   padding: 42px 0 32px;
   position: relative;
-}
-.pass-greeting {
-  text-align: center;
-}
-.pass-greeting span {
-  font-size: clamp(40px, 4.4vw, 58px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  display: block;
-  text-indent: 0.75em;
-}
-.pass-greeting div {
-  font-size: 21px;
-  font-weight: 650;
-  color: #ac3826;
-  margin: 4px 0;
-}
-.pass-greeting p {
-  font-size: 16px;
-  color: #6a5345;
-}
-.passport aside img {
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(transparent, black 17%, black 85%, transparent);
-}
-.pass-summary {
-  font-size: 14px;
-  color: #6a4937;
-  font-weight: 600;
-  gap: 15px;
-}
-.pass-summary i {
-  width: 4px;
-  height: 4px;
-  border-radius: 100%;
-  background: #ca775e;
 }
 .passport section {
   padding: 42px clamp(36px, 5vw, 72px);
@@ -306,41 +267,13 @@
     border-radius: 21px;
   }
   .passport aside {
-    height: 105px;
+    height: 204px;
     display: flex;
     align-items: flex-start;
     justify-content: center;
     padding: 0 20px;
     isolation: isolate;
     overflow: hidden;
-  }
-  /* Phones: the panda sits in its own rounded frame beside the greeting instead of fading behind it. */
-  .passport aside img {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 40%;
-    height: calc(100% - 20px);
-    object-fit: cover;
-    object-position: center 40%;
-    border-radius: 14px;
-    z-index: -1;
-    mask-image: none;
-  }
-  .pass-summary {
-    display: none;
-  }
-  .pass-greeting {
-    text-align: left;
-  }
-  .pass-greeting span {
-    font-size: 27px;
-    text-indent: 0;
-  }
-  .pass-greeting div,
-  .pass-greeting p {
-    font-size: 13px;
-    margin: 0;
   }
   .passport section {
     padding: 20px 22px 24px;
@@ -373,7 +306,7 @@
   }
   .passport aside {
     padding: 0 14px;
-    height: 92px;
+    height: 194px;
   }
   .passport > footer {
     justify-content: center;

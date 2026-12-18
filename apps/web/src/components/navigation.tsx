@@ -38,11 +38,11 @@ import { useAuthStore } from '../stores/auth.store';
 import { ThemeToggle } from './theme';
 
 const chinese = [
-  ['Lộ trình HSK', '/hoc', GraduationCap],
-  ['Kỹ năng', '/ky-nang', Headphones],
-  ['Chủ đề', '/chu-de', Library],
-  ['Tra từ', '/tra-tu', Search],
-  ['Hội thoại', '/hoi-thoai', MessagesSquare],
+  ['Lộ trình HSK', '/learn', GraduationCap],
+  ['Kỹ năng', '/skills', Headphones],
+  ['Chủ đề', '/topics', Library],
+  ['Tra từ', '/dictionary', Search],
+  ['Hội thoại', '/dialogues', MessagesSquare],
 ] as const;
 const study = [
   ['Khóa học', '/courses', GraduationCap],
@@ -145,30 +145,29 @@ export function SiteHeader() {
   const { pathname, hash, search } = useLocation();
   const { user } = useAuthStore();
   const current = pathname.startsWith('/lessons/') ? '/courses' : pathname;
-  const situation = pathname.startsWith('/chuyen-de/') && codes.find(code => code === pathname.split('/')[2]);
+  const situation = pathname.startsWith('/situations/') && codes.find(code => code === pathname.split('/')[2]);
   const base = situation ? courses[situation][2] : '/' + pathname.split('/')[1];
   const school = codes.find(code => code !== 'zh' && courses[code][2] === base);
   const languageTabs = (base: string) => [
-    ['Khóa giao tiếp', base + '#chuyen-de', MessagesSquare],
-    ['Lộ trình', base + '?lo-trinh=1', GraduationCap],
-    ['Tổng quan', base + '/tong-quan', LayoutDashboard],
-    ['Bảng chữ', base + '/bang-chu', PencilLine],
-    ['Kỹ năng', base + '/ky-nang', Headphones],
-    ['Từ vựng', base + '/hoc-tu', Library],
-    ['Luyện nghe', base + '/luyen-nghe', Headphones],
-    ['Luyện nói', base + '/luyen-noi', Mic],
-    ['Luyện đọc', base + '/luyen-doc', BookOpen],
-    ['Luyện viết', base + '/luyen-viet', PencilLine],
-    ['Kiểm tra', base + '/kiem-tra', ListChecks],
-    ['Chủ đề', base + '/chu-de', Library],
-    ['Tra từ', base + '/tu-dien', Search],
-    ['Hội thoại', base + '/hoi-thoai', MessagesSquare],
-    ['Sổ từ', base + '/so-tu', Bookmark],
-    ['Ôn tập', base + '/on-tap', RotateCcw],
+    ['Lộ trình', base + '?roadmap=1', GraduationCap],
+    ['Tổng quan', base + '/overview', LayoutDashboard],
+    ['Bảng chữ', base + '/alphabet', PencilLine],
+    ['Kỹ năng', base + '/skills', Headphones],
+    ['Từ vựng', base + '/vocabulary', Library],
+    ['Luyện nghe', base + '/listening', Headphones],
+    ['Luyện nói', base + '/speaking', Mic],
+    ['Luyện đọc', base + '/reading', BookOpen],
+    ['Luyện viết', base + '/writing', PencilLine],
+    ['Kiểm tra', base + '/quiz', ListChecks],
+    ['Chủ đề', base + '/topics', Library],
+    ['Tra từ', base + '/dictionary', Search],
+    ['Hội thoại', base + '/dialogues', MessagesSquare],
+    ['Sổ từ', base + '/wordbook', Bookmark],
+    ['Ôn tập', base + '/review', RotateCcw],
   ] as const;
-  const localTabs = languageTabs(base);
-  const active = situation ? base + '#chuyen-de' : school
-    ? localTabs.slice(2).find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || localTabs[1][1]
+  const [roadmap, ...localTabs] = languageTabs(base);
+  const active = school && !situation
+    ? localTabs.find(([, url]) => current === url || current.startsWith(url + '/'))?.[1] || roadmap[1]
     : base;
   const drawer = useRef<HTMLDialogElement>(null);
   const sidebar = useRef<HTMLElement>(null);
@@ -229,9 +228,7 @@ export function SiteHeader() {
               <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <div>
-              {links([['Giới thiệu', url, BookOpen]], selectedPath)}
               {code === 'zh' ? <>
-                {links([['Khóa giao tiếp', url + '#chuyen-de', MessagesSquare]], selectedPath)}
                 {links(chinese, selectedPath)}
                 {links(study, selectedPath)}
               </> : links(languageTabs(url), selectedPath)}

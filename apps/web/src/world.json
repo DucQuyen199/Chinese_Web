@@ -3070,5 +3070,1157 @@
     "kr": "Naenyeone yuhageul gal geoyeyo."
    }
   ]
+ },
+ {
+  "title": "Đàm phán thời hạn",
+  "tips": {
+   "en": "Thử dùng “As far as I know, …” để diễn đạt lại ý về thời hạn (deadline).",
+   "ja": "Thử dùng “私の知る限り、 …” để diễn đạt lại ý về thời hạn (締め切り).",
+   "ko": "Thử dùng “제가 아는 한 …” để diễn đạt lại ý về thời hạn (마감일)."
+  },
+  "cards": [
+   {
+    "id": 708,
+    "vi": "thời hạn",
+    "en": "deadline",
+    "ja": "締め切り",
+    "jp": "shimekiri",
+    "ko": "마감일",
+    "kr": "magamil"
+   },
+   {
+    "id": 709,
+    "vi": "gia hạn",
+    "en": "extension",
+    "ja": "延長",
+    "jp": "enchō",
+    "ko": "연장",
+    "kr": "yeonjang"
+   },
+   {
+    "id": 710,
+    "vi": "bản nháp",
+    "en": "draft",
+    "ja": "草案",
+    "jp": "sōan",
+    "ko": "초안",
+    "kr": "choan"
+   },
+   {
+    "id": 711,
+    "vi": "Ta có thể lùi thời hạn không?",
+    "en": "Could we push back the deadline?",
+    "ja": "締め切りを延ばせませんか。",
+    "jp": "shimekiri o nobase mase n ka .",
+    "ko": "마감일을 늦출 수 있을까요?",
+    "kr": "magamireul neutchul su isseulkkayo?"
+   },
+   {
+    "id": 712,
+    "vi": "Được, miễn là hôm nay có bản nháp.",
+    "en": "Yes, provided we get the draft today.",
+    "ja": "今日中に草案をいただければ大丈夫です。",
+    "jp": "kyō chū ni sōan o itadakere ba daijōbu desu .",
+    "ko": "오늘 초안을 받는다면 괜찮습니다.",
+    "kr": "oneul choaneul banneundamyeon gwaenchanseumnida."
+   },
+   {
+    "id": 713,
+    "vi": "Nhóm sẽ gửi bản nháp trước khi sửa bản cuối.",
+    "en": "The team will send a draft before revising the final version.",
+    "ja": "チームは最終版を修正する前に草案を送ります。",
+    "jp": "chīmu wa saishū ban o shūsei suru mae ni sōan o okuri masu .",
+    "ko": "팀은 최종본을 수정하기 전에 초안을 보낼 예정입니다.",
+    "kr": "timeun choejongboneul sujeonghagi jeone choaneul bonael yejeongimnida."
+   }
+  ]
+ },
+ {
+  "title": "Làm việc từ xa",
+  "tips": {
+   "en": "Thử dùng “In practice, …” để diễn đạt lại ý về làm việc từ xa (remote work).",
+   "ja": "Thử dùng “実際には、 …” để diễn đạt lại ý về làm việc từ xa (在宅勤務).",
+   "ko": "Thử dùng “실제로는 …” để diễn đạt lại ý về làm việc từ xa (재택근무)."
+  },
+  "cards": [
+   {
+    "id": 720,
+    "vi": "làm việc từ xa",
+    "en": "remote work",
+    "ja": "在宅勤務",
+    "jp": "zaitaku kinmu",
+    "ko": "재택근무",
+    "kr": "jaetaekgeunmu"
+   },
+   {
+    "id": 721,
+    "vi": "tính linh hoạt",
+    "en": "flexibility",
+    "ja": "柔軟性",
+    "jp": "jūnan sei",
+    "ko": "유연성",
+    "kr": "yuyeonseong"
+   },
+   {
+    "id": 722,
+    "vi": "cộng tác",
+    "en": "collaboration",
+    "ja": "共同作業",
+    "jp": "kyōdō sagyō",
+    "ko": "협업",
+    "kr": "hyeobeop"
+   },
+   {
+    "id": 723,
+    "vi": "Liệu lịch linh hoạt có ảnh hưởng đến cộng tác?",
+    "en": "Would flexible hours affect collaboration?",
+    "ja": "勤務時間を柔軟にすると共同作業に影響が出ますか。",
+    "jp": "kinmu jikan o jūnan ni suru to kyōdō sagyō ni eikyō ga de masu ka .",
+    "ko": "근무 시간을 유연하게 하면 협업에 영향이 있을까요?",
+    "kr": "geunmu siganeul yuyeonhage hamyeon hyeobeobe yeonghyangi isseulkkayo?"
+   },
+   {
+    "id": 724,
+    "vi": "Miễn là buổi sáng ai cũng trực tuyến thì không sao.",
+    "en": "Not if everyone is online in the morning.",
+    "ja": "午前中に全員がオンラインなら問題ありません。",
+    "jp": "gozen chū ni zen'in ga onrain nara mondai ari mase n .",
+    "ko": "오전에 모두 접속해 있으면 괜찮습니다.",
+    "kr": "ojeone modu jeopsokhae isseumyeon gwaenchanseumnida."
+   },
+   {
+    "id": 725,
+    "vi": "Buổi chiều mỗi người tự sắp xếp công việc.",
+    "en": "In the afternoon each person sets their own schedule.",
+    "ja": "午後は各自で予定を決めます。",
+    "jp": "gogo wa kakuji de yotei o kime masu .",
+    "ko": "오후에는 각자 일정을 정합니다.",
+    "kr": "ohueneun gakja iljeongeul jeonghamnida."
+   }
+  ]
+ },
+ {
+  "title": "Góp ý trong cuộc họp",
+  "tips": {
+   "en": "Thử dùng “In a nutshell, …” để diễn đạt lại ý về phản hồi (feedback).",
+   "ja": "Thử dùng “端的に言えば、 …” để diễn đạt lại ý về phản hồi (意見).",
+   "ko": "Thử dùng “간단히 말하자면 …” để diễn đạt lại ý về phản hồi (의견)."
+  },
+  "cards": [
+   {
+    "id": 732,
+    "vi": "phản hồi",
+    "en": "feedback",
+    "ja": "意見",
+    "jp": "iken",
+    "ko": "의견",
+    "kr": "euigyeon"
+   },
+   {
+    "id": 733,
+    "vi": "đề xuất",
+    "en": "proposal",
+    "ja": "提案",
+    "jp": "teian",
+    "ko": "제안",
+    "kr": "jean"
+   },
+   {
+    "id": 734,
+    "vi": "bằng chứng",
+    "en": "evidence",
+    "ja": "根拠",
+    "jp": "konkyo",
+    "ko": "근거",
+    "kr": "geungeo"
+   },
+   {
+    "id": 735,
+    "vi": "Bạn thấy lập luận này có thuyết phục không?",
+    "en": "Do you find this argument convincing?",
+    "ja": "この主張には説得力があると思いますか。",
+    "jp": "kono shuchō ni wa settoku ryoku ga aru to omoi masu ka .",
+    "ko": "이 주장이 설득력 있다고 보세요?",
+    "kr": "i jujangi seoldeungnyeok itdago boseyo?"
+   },
+   {
+    "id": 736,
+    "vi": "Khá rõ, nhưng cần thêm bằng chứng.",
+    "en": "It is clear, but it needs more evidence.",
+    "ja": "明確ですが、もう少し根拠が必要です。",
+    "jp": "meikaku desu ga , mōsukoshi konkyo ga hitsuyō desu .",
+    "ko": "명확하지만 근거가 더 필요합니다.",
+    "kr": "myeonghwakhajiman geungeoga deo piryohamnida."
+   },
+   {
+    "id": 737,
+    "vi": "Tôi sẽ bổ sung ví dụ cụ thể vào báo cáo.",
+    "en": "I will add concrete examples to the report.",
+    "ja": "報告書に具体例を加えます。",
+    "jp": "hōkoku sho ni gutai rei o kuwae masu .",
+    "ko": "보고서에 구체적인 예를 추가하겠습니다.",
+    "kr": "bogoseoe guchejeogin yereul chugahagetseumnida."
+   }
+  ]
+ },
+ {
+  "title": "Giải quyết khiếu nại",
+  "tips": {
+   "en": "Thử dùng “As far as I know, …” để diễn đạt lại ý về khiếu nại (complaint).",
+   "ja": "Thử dùng “私の知る限り、 …” để diễn đạt lại ý về khiếu nại (苦情).",
+   "ko": "Thử dùng “제가 아는 한 …” để diễn đạt lại ý về khiếu nại (불만)."
+  },
+  "cards": [
+   {
+    "id": 744,
+    "vi": "khiếu nại",
+    "en": "complaint",
+    "ja": "苦情",
+    "jp": "kujō",
+    "ko": "불만",
+    "kr": "bulman"
+   },
+   {
+    "id": 745,
+    "vi": "hoàn tiền",
+    "en": "refund",
+    "ja": "返金",
+    "jp": "henkin",
+    "ko": "환불",
+    "kr": "hwanbul"
+   },
+   {
+    "id": 746,
+    "vi": "đổi hàng",
+    "en": "exchange",
+    "ja": "交換",
+    "jp": "kōkan",
+    "ko": "교환",
+    "kr": "gyohwan"
+   },
+   {
+    "id": 747,
+    "vi": "Anh muốn hoàn tiền hay đổi hàng?",
+    "en": "Would you prefer a refund or an exchange?",
+    "ja": "返金と交換のどちらをご希望ですか。",
+    "jp": "henkin to kōkan no dochira o go kibō desu ka .",
+    "ko": "환불과 교환 중 어느 쪽을 원하세요?",
+    "kr": "hwanbulgwa gyohwan jung eoneu jjogeul wonhaseyo?"
+   },
+   {
+    "id": 748,
+    "vi": "Nếu còn hàng thì tôi muốn đổi.",
+    "en": "I would prefer an exchange if it is in stock.",
+    "ja": "在庫があれば交換をお願いします。",
+    "jp": "zaiko ga are ba kōkan o onegai shi masu .",
+    "ko": "재고가 있으면 교환하고 싶습니다.",
+    "kr": "jaegoga isseumyeon gyohwanhago sipseumnida."
+   },
+   {
+    "id": 749,
+    "vi": "Cửa hàng đồng ý gửi sản phẩm thay thế miễn phí.",
+    "en": "The shop agreed to send a replacement at no charge.",
+    "ja": "店は代替品を無料で送ることにしました。",
+    "jp": "mise wa daitai hin o muryō de okuru koto ni shi mashi ta .",
+    "ko": "가게는 교환 상품을 무료로 보내기로 했습니다.",
+    "kr": "gageneun gyohwan sangpumeul muryoro bonaegiro haetseumnida."
+   }
+  ]
+ },
+ {
+  "title": "Giao thông đô thị",
+  "tips": {
+   "en": "Thử dùng “According to the report, …” để diễn đạt lại ý về ùn tắc (congestion).",
+   "ja": "Thử dùng “報告によると、 …” để diễn đạt lại ý về ùn tắc (渋滞).",
+   "ko": "Thử dùng “보고서에 따르면 …” để diễn đạt lại ý về ùn tắc (정체)."
+  },
+  "cards": [
+   {
+    "id": 756,
+    "vi": "ùn tắc",
+    "en": "congestion",
+    "ja": "渋滞",
+    "jp": "jūtai",
+    "ko": "정체",
+    "kr": "jeongche"
+   },
+   {
+    "id": 757,
+    "vi": "làn đường riêng",
+    "en": "dedicated lane",
+    "ja": "専用車線",
+    "jp": "sen'yō shasen",
+    "ko": "전용 차로",
+    "kr": "jeonyong charo"
+   },
+   {
+    "id": 758,
+    "vi": "giờ cao điểm",
+    "en": "rush hour",
+    "ja": "ラッシュ時",
+    "jp": "rasshu ji",
+    "ko": "출퇴근 시간",
+    "kr": "chultoegeun sigan"
+   },
+   {
+    "id": 759,
+    "vi": "Làm sao để giảm ùn tắc giờ cao điểm?",
+    "en": "How could we ease rush-hour congestion?",
+    "ja": "ラッシュ時の渋滞をどう緩和できますか。",
+    "jp": "rasshu ji no jūtai o dō kanwa deki masu ka .",
+    "ko": "출퇴근 시간의 정체를 어떻게 줄일 수 있을까요?",
+    "kr": "chultoegeun siganeui jeongchereul eotteotge juril su isseulkkayo?"
+   },
+   {
+    "id": 760,
+    "vi": "Ta thử dành một làn riêng cho xe buýt nhé?",
+    "en": "Why not try a dedicated bus lane?",
+    "ja": "バス専用車線を試してはどうですか。",
+    "jp": "basu sen'yō shasen o tameshi te wa dō desu ka .",
+    "ko": "버스 전용 차로를 도입해 보면 어떨까요?",
+    "kr": "beoseu jeonyong charoreul doiphae bomyeon eotteolkkayo?"
+   },
+   {
+    "id": 761,
+    "vi": "Thành phố sẽ thử nghiệm làn xe buýt trong ba tháng.",
+    "en": "The city will test a bus lane for three months.",
+    "ja": "市はバス専用車線を三か月間試験運用します。",
+    "jp": "shi wa basu sen'yō shasen o san kagetsu kan shiken un'yō shi masu .",
+    "ko": "시는 석 달 동안 버스 전용 차로를 시범 운영합니다.",
+    "kr": "sineun seok dal dongan beoseu jeonyong charoreul sibeom unyeonghamnida."
+   }
+  ]
+ },
+ {
+  "title": "Du lịch có trách nhiệm",
+  "tips": {
+   "en": "Thử dùng “In practice, …” để diễn đạt lại ý về cư dân (resident).",
+   "ja": "Thử dùng “実際には、 …” để diễn đạt lại ý về cư dân (住民).",
+   "ko": "Thử dùng “실제로는 …” để diễn đạt lại ý về cư dân (주민)."
+  },
+  "cards": [
+   {
+    "id": 768,
+    "vi": "cư dân",
+    "en": "resident",
+    "ja": "住民",
+    "jp": "jūmin",
+    "ko": "주민",
+    "kr": "jumin"
+   },
+   {
+    "id": 769,
+    "vi": "bảo tồn",
+    "en": "conservation",
+    "ja": "保全",
+    "jp": "hozen",
+    "ko": "보전",
+    "kr": "bojeon"
+   },
+   {
+    "id": 770,
+    "vi": "di sản",
+    "en": "heritage",
+    "ja": "遺産",
+    "jp": "isan",
+    "ko": "유산",
+    "kr": "yusan"
+   },
+   {
+    "id": 771,
+    "vi": "Làm sao để tránh làm phiền cư dân?",
+    "en": "How can we avoid disturbing residents?",
+    "ja": "住民に迷惑をかけないためにはどうすればいいですか。",
+    "jp": "jūmin ni meiwaku o kake nai tame ni wa dō sure ba ii desu ka .",
+    "ko": "주민에게 피해를 주지 않으려면 어떻게 해야 할까요?",
+    "kr": "juminege pihaereul juji anheuryeomyeon eotteotge haeya halkkayo?"
+   },
+   {
+    "id": 772,
+    "vi": "Hãy chia khách thành các nhóm nhỏ.",
+    "en": "Let us split the visitors into small groups.",
+    "ja": "観光客を少人数のグループに分けましょう。",
+    "jp": "kankō kyaku o shō ninzū no gurūpu ni wake masho u .",
+    "ko": "관광객을 소규모로 나눕시다.",
+    "kr": "gwangwanggaegeul sogyumoro nanupsida."
+   },
+   {
+    "id": 773,
+    "vi": "Mỗi nhóm sẽ đi theo một lộ trình khác nhau.",
+    "en": "Each group will follow a different route.",
+    "ja": "各グループは別の道を通ります。",
+    "jp": "kaku gurūpu wa betsu no michi o tōri masu .",
+    "ko": "각 그룹은 서로 다른 길로 이동합니다.",
+    "kr": "gak geurubeun seoro dareun gilro idonghamnida."
+   }
+  ]
+ },
+ {
+  "title": "Sai lệch khảo sát",
+  "tips": {
+   "en": "Thử dùng “According to the report, …” để diễn đạt lại ý về mẫu khảo sát (sample).",
+   "ja": "Thử dùng “報告によると、 …” để diễn đạt lại ý về mẫu khảo sát (標本).",
+   "ko": "Thử dùng “보고서에 따르면 …” để diễn đạt lại ý về mẫu khảo sát (표본)."
+  },
+  "cards": [
+   {
+    "id": 780,
+    "vi": "mẫu khảo sát",
+    "en": "sample",
+    "ja": "標本",
+    "jp": "hyōhon",
+    "ko": "표본",
+    "kr": "pyobon"
+   },
+   {
+    "id": 781,
+    "vi": "thiên lệch",
+    "en": "bias",
+    "ja": "偏り",
+    "jp": "katayori",
+    "ko": "편향",
+    "kr": "pyeonhyang"
+   },
+   {
+    "id": 782,
+    "vi": "tính đại diện",
+    "en": "representativeness",
+    "ja": "代表性",
+    "jp": "daihyō sei",
+    "ko": "대표성",
+    "kr": "daepyoseong"
+   },
+   {
+    "id": 783,
+    "vi": "Mẫu này có đại diện không?",
+    "en": "Is the sample representative?",
+    "ja": "この標本には代表性がありますか。",
+    "jp": "kono hyōhon ni wa daihyō sei ga ari masu ka .",
+    "ko": "이 표본은 대표성이 있나요?",
+    "kr": "i pyoboneun daepyoseongi itnayo?"
+   },
+   {
+    "id": 784,
+    "vi": "Khó nói vì người làm ca đêm bị bỏ sót.",
+    "en": "Hardly, given that night workers were excluded.",
+    "ja": "夜勤者が抜けている以上、そうは言えません。",
+    "jp": "yakin sha ga nuke te iru ijō , sō wa ie mase n .",
+    "ko": "야간 근무자가 빠진 만큼 그렇다고 보기 어렵습니다.",
+    "kr": "yagan geunmujaga ppajin mankeum geureotdago bogi eoryeopseumnida."
+   },
+   {
+    "id": 785,
+    "vi": "Cần khảo sát bổ sung để giảm thiên lệch.",
+    "en": "A follow-up survey is needed to mitigate bias.",
+    "ja": "偏りを減らすには追加調査が必要です。",
+    "jp": "katayori o herasu ni wa tsuika chōsa ga hitsuyō desu .",
+    "ko": "편향을 줄이려면 추가 조사가 필요합니다.",
+    "kr": "pyeonhyangeul juriryeomyeon chuga josaga piryohamnida."
+   }
+  ]
+ },
+ {
+  "title": "Tương quan và nguyên nhân",
+  "tips": {
+   "en": "Thử dùng “Strictly speaking, …” để diễn đạt lại ý về tương quan (correlation).",
+   "ja": "Thử dùng “厳密に言えば、 …” để diễn đạt lại ý về tương quan (相関).",
+   "ko": "Thử dùng “엄밀히 말하면 …” để diễn đạt lại ý về tương quan (상관관계)."
+  },
+  "cards": [
+   {
+    "id": 792,
+    "vi": "tương quan",
+    "en": "correlation",
+    "ja": "相関",
+    "jp": "sōkan",
+    "ko": "상관관계",
+    "kr": "sanggwangwangye"
+   },
+   {
+    "id": 793,
+    "vi": "nguyên nhân",
+    "en": "cause",
+    "ja": "原因",
+    "jp": "gen'in",
+    "ko": "원인",
+    "kr": "wonin"
+   },
+   {
+    "id": 794,
+    "vi": "biến số",
+    "en": "variable",
+    "ja": "変数",
+    "jp": "hensū",
+    "ko": "변수",
+    "kr": "byeonsu"
+   },
+   {
+    "id": 795,
+    "vi": "Liệu quảng cáo có tạo ra mức tăng đó?",
+    "en": "Can we attribute the rise to advertising?",
+    "ja": "増加は広告によるものでしょうか。",
+    "jp": "zōka wa kōkoku niyoru mono desho u ka .",
+    "ko": "증가를 광고 덕분이라고 볼 수 있나요?",
+    "kr": "jeunggareul gwanggo deokbunirago bol su itnayo?"
+   },
+   {
+    "id": 796,
+    "vi": "Chỉ tương quan thì chưa đủ để kết luận.",
+    "en": "Correlation alone warrants no such conclusion.",
+    "ja": "相関だけではそう断定できません。",
+    "jp": "sōkan dake de wa sō dantei deki mase n .",
+    "ko": "상관관계만으로는 그렇게 단정할 수 없습니다.",
+    "kr": "sanggwangwangyemaneuroneun geureotge danjeonghal su eopseumnida."
+   },
+   {
+    "id": 797,
+    "vi": "Cần tính đến cả nhiệt độ.",
+    "en": "Temperature must also be accounted for.",
+    "ja": "気温も考慮に入れる必要があります。",
+    "jp": "kion mo kōryo ni ireru hitsuyō ga ari masu .",
+    "ko": "기온도 고려해야 합니다.",
+    "kr": "giondo goryeohaeya hamnida."
+   }
+  ]
+ },
+ {
+  "title": "Phản biện nghiên cứu",
+  "tips": {
+   "en": "Thử dùng “According to the report, …” để diễn đạt lại ý về phản biện đồng cấp (peer review).",
+   "ja": "Thử dùng “報告によると、 …” để diễn đạt lại ý về phản biện đồng cấp (査読).",
+   "ko": "Thử dùng “보고서에 따르면 …” để diễn đạt lại ý về phản biện đồng cấp (동료 심사)."
+  },
+  "cards": [
+   {
+    "id": 804,
+    "vi": "phản biện đồng cấp",
+    "en": "peer review",
+    "ja": "査読",
+    "jp": "sadoku",
+    "ko": "동료 심사",
+    "kr": "dongryo simsa"
+   },
+   {
+    "id": 805,
+    "vi": "khả năng tái lập",
+    "en": "reproducibility",
+    "ja": "再現性",
+    "jp": "saigen sei",
+    "ko": "재현성",
+    "kr": "jaehyeonseong"
+   },
+   {
+    "id": 806,
+    "vi": "quy trình",
+    "en": "protocol",
+    "ja": "手順",
+    "jp": "tejun",
+    "ko": "절차",
+    "kr": "jeolcha"
+   },
+   {
+    "id": 807,
+    "vi": "Vì sao bản thảo cần sửa?",
+    "en": "Why does the manuscript require revision?",
+    "ja": "なぜ原稿を修正するのですか。",
+    "jp": "naze genkō o shūsei suru no desu ka .",
+    "ko": "원고를 왜 수정해야 하나요?",
+    "kr": "wongoreul wae sujeonghaeya hanayo?"
+   },
+   {
+    "id": 808,
+    "vi": "Người phản biện nghi ngờ khả năng tái lập.",
+    "en": "The reviewer has cast doubt on reproducibility.",
+    "ja": "査読者が再現性に疑問を呈しました。",
+    "jp": "sadoku sha ga saigen sei ni gimon o teishi mashi ta .",
+    "ko": "심사자가 재현성에 의문을 제기했습니다.",
+    "kr": "simsajaga jaehyeonseonge euimuneul jegihaetseumnida."
+   },
+   {
+    "id": 809,
+    "vi": "Nhóm sẽ công bố quy trình trong phụ lục.",
+    "en": "The team will disclose the protocol in an appendix.",
+    "ja": "チームは付録で手順を公開します。",
+    "jp": "chīmu wa furoku de tejun o kōkai shi masu .",
+    "ko": "연구진은 부록에 절차를 공개할 예정입니다.",
+    "kr": "yeongujineun buroge jeolchareul gonggaehal yejeongimnida."
+   }
+  ]
+ },
+ {
+  "title": "Đánh đổi ngân sách",
+  "tips": {
+   "en": "Thử dùng “On balance, …” để diễn đạt lại ý về ngân sách (budget).",
+   "ja": "Thử dùng “総合的に見れば、 …” để diễn đạt lại ý về ngân sách (予算).",
+   "ko": "Thử dùng “종합적으로 보면 …” để diễn đạt lại ý về ngân sách (예산)."
+  },
+  "cards": [
+   {
+    "id": 816,
+    "vi": "ngân sách",
+    "en": "budget",
+    "ja": "予算",
+    "jp": "yosan",
+    "ko": "예산",
+    "kr": "yesan"
+   },
+   {
+    "id": 817,
+    "vi": "phân bổ",
+    "en": "allocation",
+    "ja": "配分",
+    "jp": "haibun",
+    "ko": "배분",
+    "kr": "baebun"
+   },
+   {
+    "id": 818,
+    "vi": "bảo trì",
+    "en": "maintenance",
+    "ja": "保守",
+    "jp": "hoshu",
+    "ko": "유지 보수",
+    "kr": "yuji bosu"
+   },
+   {
+    "id": 819,
+    "vi": "Có thể cắt đồng loạt không?",
+    "en": "Could we impose across-the-board cuts?",
+    "ja": "一律に削減できますか。",
+    "jp": "ichiritsu ni sakugen deki masu ka .",
+    "ko": "일괄 삭감이 가능할까요?",
+    "kr": "ilgwal sakgami ganeunghalkkayo?"
+   },
+   {
+    "id": 820,
+    "vi": "Làm vậy có thể ảnh hưởng an toàn.",
+    "en": "Doing so could compromise safety.",
+    "ja": "そうすると安全を損ないかねません。",
+    "jp": "sōsuruto anzen o sokonai kane mase n .",
+    "ko": "그러면 안전을 해칠 우려가 있습니다.",
+    "kr": "geureomyeon anjeoneul haechil uryeoga itseumnida."
+   },
+   {
+    "id": 821,
+    "vi": "Thành phố sẽ giữ nguyên kinh phí bảo trì.",
+    "en": "The city will leave maintenance funding intact.",
+    "ja": "市は保守費を据え置きます。",
+    "jp": "shi wa hoshu hi o sueoki masu .",
+    "ko": "시는 유지 보수비를 동결할 예정입니다.",
+    "kr": "sineun yuji bosubireul donggyeolhal yejeongimnida."
+   }
+  ]
+ },
+ {
+  "title": "Quyền riêng tư",
+  "tips": {
+   "en": "Thử dùng “Strictly speaking, …” để diễn đạt lại ý về quyền riêng tư (privacy).",
+   "ja": "Thử dùng “厳密に言えば、 …” để diễn đạt lại ý về quyền riêng tư (プライバシー).",
+   "ko": "Thử dùng “엄밀히 말하면 …” để diễn đạt lại ý về quyền riêng tư (사생활)."
+  },
+  "cards": [
+   {
+    "id": 828,
+    "vi": "quyền riêng tư",
+    "en": "privacy",
+    "ja": "プライバシー",
+    "jp": "puraibashī",
+    "ko": "사생활",
+    "kr": "sasaenghwal"
+   },
+   {
+    "id": 829,
+    "vi": "đồng thuận",
+    "en": "consent",
+    "ja": "同意",
+    "jp": "dōi",
+    "ko": "동의",
+    "kr": "dongeui"
+   },
+   {
+    "id": 830,
+    "vi": "ẩn danh hóa",
+    "en": "anonymization",
+    "ja": "匿名化",
+    "jp": "tokumei ka",
+    "ko": "익명화",
+    "kr": "ingmyeonghwa"
+   },
+   {
+    "id": 831,
+    "vi": "Ẩn danh hóa có đủ không?",
+    "en": "Does anonymization suffice?",
+    "ja": "匿名化だけで十分でしょうか。",
+    "jp": "tokumei ka dake de jūbun desho u ka .",
+    "ko": "익명화만으로 충분할까요?",
+    "kr": "ingmyeonghwamaneuro chungbunhalkkayo?"
+   },
+   {
+    "id": 832,
+    "vi": "Có trường hợp vẫn nhận diện được cá nhân.",
+    "en": "Individuals may still be identifiable in some cases.",
+    "ja": "個人を特定できる場合もあります。",
+    "jp": "kojin o tokutei dekiru baai mo ari masu .",
+    "ko": "여전히 개인을 식별할 수 있는 경우도 있습니다.",
+    "kr": "yeojeonhi gaeineul sikbyeolhal su itneun gyeongudo itseumnida."
+   },
+   {
+    "id": 833,
+    "vi": "Người dùng có thể rút lại sự đồng ý bất cứ lúc nào.",
+    "en": "Users may revoke consent at any time.",
+    "ja": "利用者はいつでも同意を撤回できます。",
+    "jp": "riyō sha wa itsu demo dōi o tekkai deki masu .",
+    "ko": "이용자는 언제든지 동의를 철회할 수 있습니다.",
+    "kr": "iyongjaneun eonjedeunji dongeuireul cheolhoehal su itseumnida."
+   }
+  ]
+ },
+ {
+  "title": "Kiểm chứng nguồn tin",
+  "tips": {
+   "en": "Thử dùng “According to the report, …” để diễn đạt lại ý về nguồn tin (source).",
+   "ja": "Thử dùng “報告によると、 …” để diễn đạt lại ý về nguồn tin (情報源).",
+   "ko": "Thử dùng “보고서에 따르면 …” để diễn đạt lại ý về nguồn tin (출처)."
+  },
+  "cards": [
+   {
+    "id": 840,
+    "vi": "nguồn tin",
+    "en": "source",
+    "ja": "情報源",
+    "jp": "jōhō gen",
+    "ko": "출처",
+    "kr": "chulcheo"
+   },
+   {
+    "id": 841,
+    "vi": "trích dẫn",
+    "en": "quotation",
+    "ja": "引用",
+    "jp": "in'yō",
+    "ko": "인용",
+    "kr": "inyong"
+   },
+   {
+    "id": 842,
+    "vi": "ngữ cảnh",
+    "en": "context",
+    "ja": "文脈",
+    "jp": "bunmyaku",
+    "ko": "맥락",
+    "kr": "maengnak"
+   },
+   {
+    "id": 843,
+    "vi": "Trích dẫn có chính xác không?",
+    "en": "Is the quotation accurate?",
+    "ja": "引用は正確ですか。",
+    "jp": "in'yō wa seikaku desu ka .",
+    "ko": "인용은 정확한가요?",
+    "kr": "inyongeun jeonghwakhangayo?"
+   },
+   {
+    "id": 844,
+    "vi": "Đúng từng chữ nhưng thiếu ngữ cảnh.",
+    "en": "It is verbatim, albeit out of context.",
+    "ja": "一字一句正しいものの、文脈が抜けています。",
+    "jp": "ichi ji ikku tadashii monono , bunmyaku ga nuke te i masu .",
+    "ko": "문구는 정확하지만 맥락이 빠져 있습니다.",
+    "kr": "munguneun jeonghwakhajiman maengnagi ppajyeo itseumnida."
+   },
+   {
+    "id": 845,
+    "vi": "Biên tập viên sẽ đối chiếu với bản ghi gốc.",
+    "en": "The editor will cross-check it against the original transcript.",
+    "ja": "編集者は元の記録と照合します。",
+    "jp": "henshū sha wa moto no kiroku to shōgō shi masu .",
+    "ko": "편집자는 원본 기록과 대조할 예정입니다.",
+    "kr": "pyeonjipjaneun wonbon girokgwa daejohal yejeongimnida."
+   }
+  ]
+ },
+ {
+  "title": "Ẩn ý ngoại giao",
+  "tips": {
+   "en": "Thử dùng “On this reading, …” để diễn đạt lại ý về ẩn ý (implication).",
+   "ja": "Thử dùng “この解釈に従えば、 …” để diễn đạt lại ý về ẩn ý (含意).",
+   "ko": "Thử dùng “이 해석에 따르면 …” để diễn đạt lại ý về ẩn ý (함의)."
+  },
+  "cards": [
+   {
+    "id": 852,
+    "vi": "ẩn ý",
+    "en": "implication",
+    "ja": "含意",
+    "jp": "gan'i",
+    "ko": "함의",
+    "kr": "hameui"
+   },
+   {
+    "id": 853,
+    "vi": "nhượng bộ",
+    "en": "concession",
+    "ja": "譲歩",
+    "jp": "jōho",
+    "ko": "양보",
+    "kr": "yangbo"
+   },
+   {
+    "id": 854,
+    "vi": "bế tắc",
+    "en": "impasse",
+    "ja": "こう着状態",
+    "jp": "kōchaku jōtai",
+    "ko": "교착 상태",
+    "kr": "gyochak sangtae"
+   },
+   {
+    "id": 855,
+    "vi": "Có thể hiểu im lặng là đồng ý không?",
+    "en": "Can silence be construed as assent?",
+    "ja": "沈黙を同意と見なしてよいのでしょうか。",
+    "jp": "chinmoku o dōi to minashi te yoi no desho u ka .",
+    "ko": "침묵을 동의로 간주해도 될까요?",
+    "kr": "chimmugeul dongeuiro ganjuhaedo doelkkayo?"
+   },
+   {
+    "id": 856,
+    "vi": "Suy diễn vậy thì hơi quá.",
+    "en": "That would be reading too much into it.",
+    "ja": "それは深読みが過ぎるというものです。",
+    "jp": "sore wa fuka yomi ga sugiru toyuu mono desu .",
+    "ko": "그렇게 보는 것은 지나친 해석입니다.",
+    "kr": "geureotge boneun geoseun jinachin haeseogimnida."
+   },
+   {
+    "id": 857,
+    "vi": "Hai bên vẫn tránh đưa ra cam kết.",
+    "en": "Both parties have stopped short of making a commitment.",
+    "ja": "双方とも確約を避けたままです。",
+    "jp": "sōhō tomo kakuyaku o sake ta mama desu .",
+    "ko": "양측 모두 확답을 피하고 있습니다.",
+    "kr": "yangcheuk modu hwakdabeul pihago itseumnida."
+   }
+  ]
+ },
+ {
+  "title": "Giọng mỉa mai",
+  "tips": {
+   "en": "Thử dùng “By one interpretation, …” để diễn đạt lại ý về mỉa mai (sarcasm).",
+   "ja": "Thử dùng “一つの解釈では、 …” để diễn đạt lại ý về mỉa mai (皮肉).",
+   "ko": "Thử dùng “한 가지 해석으로는 …” để diễn đạt lại ý về mỉa mai (빈정거림)."
+  },
+  "cards": [
+   {
+    "id": 864,
+    "vi": "mỉa mai",
+    "en": "sarcasm",
+    "ja": "皮肉",
+    "jp": "hiniku",
+    "ko": "빈정거림",
+    "kr": "binjeonggeorim"
+   },
+   {
+    "id": 865,
+    "vi": "nghĩa đen",
+    "en": "literal meaning",
+    "ja": "字義通りの意味",
+    "jp": "jigi dōri no imi",
+    "ko": "문자 그대로의 의미",
+    "kr": "munja geudaeroeui euimi"
+   },
+   {
+    "id": 866,
+    "vi": "giọng điệu",
+    "en": "tone",
+    "ja": "口調",
+    "jp": "kuchō",
+    "ko": "어조",
+    "kr": "eojo"
+   },
+   {
+    "id": 867,
+    "vi": "Lời khen ấy có thật lòng không?",
+    "en": "Was the compliment meant at face value?",
+    "ja": "あれは額面通りに受け取っていいのですか。",
+    "jp": "are wa gakumen dōri ni uketotte ii no desu ka .",
+    "ko": "그 칭찬을 곧이곧대로 받아들여도 될까요?",
+    "kr": "geu chingchaneul godigotdaero badadeuryeodo doelkkayo?"
+   },
+   {
+    "id": 868,
+    "vi": "Giọng điệu lại cho thấy điều ngược lại.",
+    "en": "The tone suggested quite the reverse.",
+    "ja": "口調からするとむしろ逆でしょう。",
+    "jp": "kuchō kara suru to mushiro gyaku desho u .",
+    "ko": "어조로 미루어 오히려 그 반대일 겁니다.",
+    "kr": "eojoro mirueo ohiryeo geu bandaeil geomnida."
+   },
+   {
+    "id": 869,
+    "vi": "Lời khen đúng giờ che giấu sự bực bội.",
+    "en": "The praise for punctuality barely concealed her irritation.",
+    "ja": "時間厳守を褒める言葉にいら立ちがにじんでいました。",
+    "jp": "jikan genshu o homeru kotoba ni iradachi ga nijin de i mashi ta .",
+    "ko": "시간을 잘 지킨다는 칭찬에 짜증이 묻어났습니다.",
+    "kr": "siganeul jal jikindaneun chingchane jjajeungi mudeonatseumnida."
+   }
+  ]
+ },
+ {
+  "title": "Ẩn dụ trong diễn văn",
+  "tips": {
+   "en": "Thử dùng “On this reading, …” để diễn đạt lại ý về ẩn dụ (metaphor).",
+   "ja": "Thử dùng “この解釈に従えば、 …” để diễn đạt lại ý về ẩn dụ (隠喩).",
+   "ko": "Thử dùng “이 해석에 따르면 …” để diễn đạt lại ý về ẩn dụ (은유)."
+  },
+  "cards": [
+   {
+    "id": 876,
+    "vi": "ẩn dụ",
+    "en": "metaphor",
+    "ja": "隠喩",
+    "jp": "in'yu",
+    "ko": "은유",
+    "kr": "eunyu"
+   },
+   {
+    "id": 877,
+    "vi": "diễn văn",
+    "en": "speech",
+    "ja": "演説",
+    "jp": "enzetsu",
+    "ko": "연설",
+    "kr": "yeonseol"
+   },
+   {
+    "id": 878,
+    "vi": "đoàn kết",
+    "en": "solidarity",
+    "ja": "連帯",
+    "jp": "rentai",
+    "ko": "연대",
+    "kr": "yeondae"
+   },
+   {
+    "id": 879,
+    "vi": "Ẩn dụ này bỏ qua điều gì?",
+    "en": "What does the metaphor gloss over?",
+    "ja": "この隠喩は何を覆い隠していますか。",
+    "jp": "kono in'yu wa nani o ooi kakushi te i masu ka .",
+    "ko": "이 은유는 무엇을 가리고 있나요?",
+    "kr": "i eunyuneun mueoseul garigo itnayo?"
+   },
+   {
+    "id": 880,
+    "vi": "Rủi ro đâu có chia đều.",
+    "en": "The risks are anything but evenly distributed.",
+    "ja": "リスクが平等に分配されているわけではありません。",
+    "jp": "risuku ga byōdō ni bunpai sa re te iru wake de wa ari mase n .",
+    "ko": "위험이 균등하게 분배되는 것은 아닙니다.",
+    "kr": "wiheomi gyundeunghage bunbaedoeneun geoseun animnida."
+   },
+   {
+    "id": 881,
+    "vi": "Hình ảnh con thuyền gợi số phận chung.",
+    "en": "The boat evokes a sense of shared destiny.",
+    "ja": "船のイメージは運命共同体を連想させます。",
+    "jp": "fune no imēji wa unmei kyōdō tai o rensō sa se masu .",
+    "ko": "배의 이미지는 운명 공동체를 떠올리게 합니다.",
+    "kr": "baeeui imijineun unmyeong gongdongchereul tteoolrige hamnida."
+   }
+  ]
+ },
+ {
+  "title": "Người kể chuyện thiếu tin cậy",
+  "tips": {
+   "en": "Thử dùng “By one interpretation, …” để diễn đạt lại ý về người kể chuyện (narrator).",
+   "ja": "Thử dùng “一つの解釈では、 …” để diễn đạt lại ý về người kể chuyện (語り手).",
+   "ko": "Thử dùng “한 가지 해석으로는 …” để diễn đạt lại ý về người kể chuyện (화자)."
+  },
+  "cards": [
+   {
+    "id": 888,
+    "vi": "người kể chuyện",
+    "en": "narrator",
+    "ja": "語り手",
+    "jp": "katarite",
+    "ko": "화자",
+    "kr": "hwaja"
+   },
+   {
+    "id": 889,
+    "vi": "hồi ức",
+    "en": "recollection",
+    "ja": "回想",
+    "jp": "kaisō",
+    "ko": "회상",
+    "kr": "hoesang"
+   },
+   {
+    "id": 890,
+    "vi": "mâu thuẫn",
+    "en": "contradiction",
+    "ja": "矛盾",
+    "jp": "mujun",
+    "ko": "모순",
+    "kr": "mosun"
+   },
+   {
+    "id": 891,
+    "vi": "Liệu người kể cố ý nói dối?",
+    "en": "Is the narrator deliberately misleading us?",
+    "ja": "語り手はわざと読者を欺いているのでしょうか。",
+    "jp": "katarite wa wazato dokusha o azamui te iru no desho u ka .",
+    "ko": "화자가 일부러 독자를 속이는 걸까요?",
+    "kr": "hwajaga ilbureo dokjareul sogineun geolkkayo?"
+   },
+   {
+    "id": 892,
+    "vi": "Cũng có thể ký ức đã phai mờ.",
+    "en": "It may well be that memory has faded.",
+    "ja": "記憶が薄れただけとも考えられます。",
+    "jp": "kioku ga usure ta dake to mo kangae rare masu .",
+    "ko": "기억이 흐려졌을 가능성도 배제할 수 없습니다.",
+    "kr": "gieogi heuryeojyeosseul ganeungseongdo baejehal su eopseumnida."
+   },
+   {
+    "id": 893,
+    "vi": "Ngày tháng mâu thuẫn làm lời kể mất độ tin cậy.",
+    "en": "Conflicting dates undermine the credibility of the account.",
+    "ja": "日付の矛盾が語りの信ぴょう性を揺るがします。",
+    "jp": "hizuke no mujun ga katari no shinpyō sei o yurugashi masu .",
+    "ko": "날짜의 모순은 진술의 신빙성을 떨어뜨립니다.",
+    "kr": "naljjaeui mosuneun jinsureui sinbingseongeul tteoreotteurimnida."
+   }
+  ]
+ },
+ {
+  "title": "Đạo đức biên tập",
+  "tips": {
+   "en": "Thử dùng “On balance, …” để diễn đạt lại ý về đạo đức (ethics).",
+   "ja": "Thử dùng “総合的に見れば、 …” để diễn đạt lại ý về đạo đức (倫理).",
+   "ko": "Thử dùng “종합적으로 보면 …” để diễn đạt lại ý về đạo đức (윤리)."
+  },
+  "cards": [
+   {
+    "id": 900,
+    "vi": "đạo đức",
+    "en": "ethics",
+    "ja": "倫理",
+    "jp": "rinri",
+    "ko": "윤리",
+    "kr": "yulli"
+   },
+   {
+    "id": 901,
+    "vi": "lợi ích công",
+    "en": "public interest",
+    "ja": "公益",
+    "jp": "kōeki",
+    "ko": "공익",
+    "kr": "gongik"
+   },
+   {
+    "id": 902,
+    "vi": "phẩm giá",
+    "en": "dignity",
+    "ja": "尊厳",
+    "jp": "songen",
+    "ko": "존엄성",
+    "kr": "joneomseong"
+   },
+   {
+    "id": 903,
+    "vi": "Lợi ích công có biện minh cho việc công bố không?",
+    "en": "Does the public interest warrant disclosure?",
+    "ja": "公益を理由に公表が正当化されるでしょうか。",
+    "jp": "kōeki o riyū ni kōhyō ga seitō ka sa reru desho u ka .",
+    "ko": "공익을 이유로 공개가 정당화될까요?",
+    "kr": "gongigeul iyuro gonggaega jeongdanghwadoelkkayo?"
+   },
+   {
+    "id": 904,
+    "vi": "Phải cân nhắc cả tổn hại có thể tránh được.",
+    "en": "Avoidable harm must also enter the equation.",
+    "ja": "防げる被害にも目を向けるべきです。",
+    "jp": "fusegeru higai ni mo me o mukeru beki desu .",
+    "ko": "예방할 수 있는 피해도 고려해야 합니다.",
+    "kr": "yebanghal su itneun pihaedo goryeohaeya hamnida."
+   },
+   {
+    "id": 905,
+    "vi": "Tòa soạn sẽ bỏ các chi tiết có thể làm lộ danh tính.",
+    "en": "The editors will omit potentially identifying details.",
+    "ja": "編集部は身元の特定につながる記述を削ります。",
+    "jp": "henshū bu wa mimoto no tokutei ni tsunagaru kijutsu o kezuri masu .",
+    "ko": "편집부는 신원이 드러날 만한 내용을 삭제할 예정입니다.",
+    "kr": "pyeonjipbuneun sinwoni deureonal manhan naeyongeul sakjehal yejeongimnida."
+   }
+  ]
+ },
+ {
+  "title": "Dịch thuật và sắc thái",
+  "tips": {
+   "en": "Thử dùng “On this reading, …” để diễn đạt lại ý về sắc thái (nuance).",
+   "ja": "Thử dùng “この解釈に従えば、 …” để diễn đạt lại ý về sắc thái (ニュアンス).",
+   "ko": "Thử dùng “이 해석에 따르면 …” để diễn đạt lại ý về sắc thái (뉘앙스)."
+  },
+  "cards": [
+   {
+    "id": 912,
+    "vi": "sắc thái",
+    "en": "nuance",
+    "ja": "ニュアンス",
+    "jp": "nyuansu",
+    "ko": "뉘앙스",
+    "kr": "nwiangseu"
+   },
+   {
+    "id": 913,
+    "vi": "tính đa nghĩa",
+    "en": "polysemy",
+    "ja": "多義性",
+    "jp": "tagi sei",
+    "ko": "다의성",
+    "kr": "daeuiseong"
+   },
+   {
+    "id": 914,
+    "vi": "dư âm",
+    "en": "lingering impression",
+    "ja": "余韻",
+    "jp": "yoin",
+    "ko": "여운",
+    "kr": "yeoun"
+   },
+   {
+    "id": 915,
+    "vi": "Sao không nói rõ ai đã ra đi?",
+    "en": "Why not spell out who left?",
+    "ja": "去ったのが誰か、なぜ明示しないのですか。",
+    "jp": "satta no ga dare ka , naze meiji shi nai no desu ka .",
+    "ko": "떠난 사람이 누구인지 왜 명시하지 않나요?",
+    "kr": "tteonan sarami nuguinji wae myeongsihaji annayo?"
+   },
+   {
+    "id": 916,
+    "vi": "Làm vậy sẽ thu hẹp cách hiểu.",
+    "en": "That would foreclose alternative readings.",
+    "ja": "そうしては別の解釈の余地がなくなります。",
+    "jp": "sōshite wa betsu no kaishaku no yochi ga nakunari masu .",
+    "ko": "그러면 다른 해석의 여지가 사라지기 때문입니다.",
+    "kr": "geureomyeon dareun haeseogeui yeojiga sarajigi ttaemunimnida."
+   },
+   {
+    "id": 917,
+    "vi": "Dịch giả chủ ý giữ sự mơ hồ của nguyên tác.",
+    "en": "The translator deliberately preserves the ambiguity of the original.",
+    "ja": "訳者はあえて原作の曖昧さを残しています。",
+    "jp": "yakusha wa aete gensaku no aimai sa o nokoshi te i masu .",
+    "ko": "번역가는 의도적으로 원작의 모호함을 살렸습니다.",
+    "kr": "beonyeokganeun euidojeogeuro wonjageui mohohameul salryeotseumnida."
+   }
+  ]
  }
 ]

@@ -1,0 +1,114 @@
+.greeting {
+  touch-action: pan-y pinch-zoom;
+  transition: background-color .5s;
+}
+#root .greeting {
+  background: var(--greeting-bg);
+  color: #183c3c;
+}
+#root .home-intro.greeting {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: clamp(480px, 34vw, 660px);
+}
+.greeting .greeting-copy { min-width: 0; }
+.greeting-text small {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .06em;
+}
+#root .greeting-text :is(h1, strong) {
+  display: block;
+  font-size: clamp(32px, 4.7vw, 70px);
+  color: #183c3c;
+  font-weight: 800;
+  line-height: 1.28;
+  margin: 8px 0 4px;
+  white-space: nowrap;
+}
+.greeting-sound { color: var(--accent); font-weight: 700; font-size: clamp(17px, 1.6vw, 24px); }
+.greeting-meaning { margin-top: 3px; font-size: 16px; }
+#root .greeting-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  margin-top: 12px;
+  font-weight: 750;
+}
+#root .greeting-link:hover { text-decoration: underline; }
+#root .greeting-copy > p { color: #364f50; }
+.greeting-controls { display: flex; align-items: center; gap: 2px; margin-top: 22px; }
+#root .greeting-controls button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  background: #ffffffa6;
+  color: var(--accent);
+  border: none;
+  border-radius: 50%;
+}
+#root .greeting-controls .greeting-dot { background: transparent; width: 26px; }
+.greeting-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 9px;
+  opacity: .36;
+}
+.greeting-dot[aria-pressed=true]::before { width: 22px; opacity: 1; }
+#root .greeting-controls button:hover { background: white; }
+.greeting-controls button:last-child { margin-left: 6px; }
+.passport .greeting { text-align: center; container-type: inline-size; }
+.passport .greeting-controls { justify-content: center; }
+#root .passport .greeting-text strong { font-size: clamp(27px, 8.5cqw, 54px); }
+.passport .greeting > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, black 20%, black 82%, transparent);
+}
+@media (min-width: 721px) {
+  #root .world .home-intro.greeting > img {
+    max-height: none;
+    min-height: 0;
+    height: 100%;
+    contain: size;
+  }
+}
+@media (max-width: 800px) {
+  .passport .greeting { text-align: left; }
+  .passport .greeting > img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 51%;
+    height: 100%;
+    mask-image: var(--banner-fade);
+    z-index: -1;
+  }
+  #root .passport .greeting-text strong { font-size: clamp(18px, 6.4cqw, 28px); }
+  .passport .greeting-sound, .passport .greeting-meaning { font-size: 13px; }
+  .passport .greeting-controls { margin-top: 12px; justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  #root .home-intro.greeting { min-height: 0; }
+  .home-intro.greeting > img { height: clamp(178px, 53vw, 290px); }
+  .home-intro .greeting-copy { width: 100%; }
+  .greeting-controls { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .greeting-text, .greeting > img { animation: greeting-in .5s ease-out; }
+  @keyframes greeting-in {
+    from { opacity: .25; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeting { transition: none; }
+}

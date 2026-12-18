@@ -62,10 +62,57 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } },
 });
 
+// Keep existing bookmarks, including lesson numbers and links saved before the URL migration.
+const oldSegments = new Map(Object.entries({
+  "tieng-trung": "chinese",
+  "tieng-anh": "english",
+  "tieng-han": "korean",
+  "tieng-nhat": "japanese",
+  "hoc": "learn",
+  "chuyen-de": "situations",
+  "ky-nang": "skills",
+  "chu-de": "topics",
+  "hoi-thoai": "dialogues",
+  "tra-tu": "dictionary",
+  "bai-hoc": "lessons",
+  "bang-chu": "alphabet",
+  "tong-quan": "overview",
+  "so-tu": "wordbook",
+  "on-tap": "review",
+  "tu-dien": "dictionary",
+  "hoc-tu": "vocabulary",
+  "luyen-nghe": "listening",
+  "luyen-noi": "speaking",
+  "luyen-doc": "reading",
+  "luyen-viet": "writing",
+  "kiem-tra": "quiz",
+  "bai-tap": "exercises",
+  "du-lich": "travel",
+  "am-thuc": "food",
+  "mua-sam": "shopping",
+  "cong-viec": "work",
+  "nha-o": "housing",
+  "ban-be": "friends"
+}));
+function englishLocation(pathname: string, search: string, hash: string) {
+  const parts = pathname.split('/');
+  const root = oldSegments.get(parts[1]) || parts[1];
+  parts[1] = root;
+  const language = ['english', 'japanese', 'korean'].includes(root);
+  if (language && parts[2]) parts[2] = oldSegments.get(parts[2]) || parts[2];
+  if (root === 'situations' && parts[3]) parts[3] = oldSegments.get(parts[3]) || parts[3];
+  const path = parts.join('/');
+  const query = language
+    ? search.replace(/([?&])chang=/g, '$1stage=').replace(/([?&])the=/g, '$1card=').replace(/([?&])lo-trinh=/g, '$1roadmap=')
+    : search;
+  const anchor = hash === '#chuyen-de' ? '#situations' : hash === '#bai-tap' ? '#exercises' : hash;
+  if (path !== pathname || query !== search || anchor !== hash) return { pathname: path, search: query, hash: anchor };
+}
+
 function Bootstrap() {
   const { pathname, search, hash } = useLocation();
   useEffect(() => {
-    if (!hash && pathname !== '/tra-tu') window.scrollTo(0, 0);
+    if (!hash && pathname !== '/dictionary') window.scrollTo(0, 0);
   }, [pathname, search, hash]);
   const bootstrap = useAuthStore((state) => state.bootstrap);
   useEffect(() => {
@@ -79,36 +126,38 @@ function Bootstrap() {
   }, [bootstrap]);
   const synced=useAccountProgress();
   if(!synced)return <p role="status">Đang đồng bộ tiến độ…</p>;
+  const canonical = englishLocation(pathname, search, hash);
+  if (canonical) return <Navigate replace to={canonical} />;
   const legacy: Record<string, string> = {
-    '#topics': '/chu-de',
-    '#dialogues': '/hoi-thoai',
-    '#practice': '/ky-nang',
+    '#topics': '/topics',
+    '#dialogues': '/dialogues',
+    '#practice': '/skills',
   };
   if (pathname === '/' && legacy[hash]) return <Navigate replace to={legacy[hash]} />;
-  if (pathname === '/hoc' && new URLSearchParams(search).has('search'))
-    return <Navigate replace to="/tra-tu" />;
+  if (pathname === '/learn' && new URLSearchParams(search).has('search'))
+    return <Navigate replace to="/dictionary" />;
   return (
     <Routes>
       <Route path="/" element={<World />} />
-      <Route path="/tieng-trung" element={<LandingPage />} />
+      <Route path="/chinese" element={<LandingPage />} />
       {!search && (['ja', 'en', 'ko'] as const).map(lang => (
         <Route key={lang} path={courses[lang][2]} element={<World lang={lang} catalog />} />
       ))}
       <Route element={<AuthGate><Outlet /></AuthGate>}>
-        {['/ky-nang', '/chu-de', '/tra-tu', '/hoi-thoai'].map((path) => (
+        {['/skills', '/topics', '/dictionary', '/dialogues'].map((path) => (
           <Route key={path} path={path} element={<Explore />} />
         ))}
         <Route
-          path="/hoc"
+          path="/learn"
           element={
             <Suspense fallback={<p role="status">Đang mở bài học…</p>}>
               <Academy />
             </Suspense>
           }
         />
-        <Route path="/tieng-nhat/*" element={<World lang="ja" />} />
-        <Route path="/tieng-anh/*" element={<World lang="en" />} />
-        <Route path="/tieng-han/*" element={<World lang="ko" />} />
+        <Route path="/japanese/*" element={<World lang="ja" />} />
+        <Route path="/english/*" element={<World lang="en" />} />
+        <Route path="/korean/*" element={<World lang="ko" />} />
       </Route>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
@@ -120,7 +169,7 @@ function Bootstrap() {
           </AuthGate>
         }
       >
-        <Route path="/chuyen-de/:lang/:slug/:unit" element={<SituationPage />} />
+        <Route path="/situations/:lang/:slug/:unit" element={<SituationPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/courses" element={<CoursesPage />} />
         <Route path="/courses/:slug" element={<CourseDetailPage />} />

@@ -11,7 +11,7 @@ import './catalogSections.css';
 
 const sections = [
   ['levels', 'Trình độ', Library],
-  ['chuyen-de', 'Khóa mới', MessagesSquare],
+  ['situations', 'Khóa mới', MessagesSquare],
   ['syllabus', 'Bài học', BookOpen],
   ['topics', 'Chủ đề', Shapes],
   ['dialogues', 'Hội thoại', MessagesSquare],
@@ -38,7 +38,7 @@ const themes = [
 const hskLevel = (i: number) => starts.findIndex(end => end > i);
 function hskPath(i: number) {
   const level = hskLevel(i);
-  return '/hoc?level=' + level + '&lesson=' + (i - starts[level - 1] + 1);
+  return '/learn?level=' + level + '&lesson=' + (i - starts[level - 1] + 1);
 }
 
 export function HskCatalog() {
@@ -110,22 +110,22 @@ export function CatalogSections({ lang, titles, icons, dialogues }: Props) {
   const [scene, selectScene] = useState(0);
   const chinese = lang === 'zh';
   const base = chinese ? '' : courses[lang][2];
-  const lesson = (id: number) => chinese ? hskPath(id) : base + '/bai-hoc/' + (id + 1);
+  const lesson = (id: number) => chinese ? hskPath(id) : base + '/lessons/' + (id + 1);
   const skills = chinese ? [
     ['Luyện nghe', 'Nghe và chọn chữ Hán', '1f3a7', 'listening'],
     ['Luyện nói', 'Ghi âm và so sánh', '1f399', 'speaking'],
     ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'reading'],
     ['Luyện viết', 'Tập viết theo nét', '270d', 'writing'],
   ] : [
-    ['Luyện nghe', 'Nghe và chọn nghĩa', '1f3a7', 'luyen-nghe'],
-    ['Luyện nói', 'Ghi âm và so sánh', '1f399', 'luyen-noi'],
-    ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'luyen-doc'],
-    ['Luyện viết', 'Viết từ và câu', '270d', 'luyen-viet'],
+    ['Luyện nghe', 'Nghe và chọn nghĩa', '1f3a7', 'listening'],
+    ['Luyện nói', 'Ghi âm và so sánh', '1f399', 'speaking'],
+    ['Luyện đọc', 'Đọc và chọn nghĩa', '1f4d6', 'reading'],
+    ['Luyện viết', 'Viết từ và câu', '270d', 'writing'],
   ];
   return (
     <>
       <section id="topics">
-        <h2>Học theo chủ đề <Link to={base + '/chu-de'}>Tất cả chủ đề <ArrowRight size={16} /></Link></h2>
+        <h2>Học theo chủ đề <Link to={base + '/topics'}>Tất cả chủ đề <ArrowRight size={16} /></Link></h2>
         <div className="catalog-picker" role="group" aria-label="Chủ đề">
           {themes.map(({ name }, i) => (
             <button key={name} aria-pressed={i === theme} onClick={() => selectTheme(i)}>{name}</button>
@@ -143,7 +143,7 @@ export function CatalogSections({ lang, titles, icons, dialogues }: Props) {
         </div>
       </section>
       <section id="dialogues">
-        <h2>Hội thoại mẫu <Link to={base + '/hoi-thoai'}>Luyện hội thoại <ArrowRight size={16} /></Link></h2>
+        <h2>Hội thoại mẫu <Link to={base + '/dialogues'}>Luyện hội thoại <ArrowRight size={16} /></Link></h2>
         <div className="dialog-preview">
           <div className="catalog-picker" role="group" aria-label="Tình huống">
             {dialogues.map(({ id }, i) => (
@@ -164,7 +164,7 @@ export function CatalogSections({ lang, titles, icons, dialogues }: Props) {
         </div>
       </section>
       <section id="skills">
-        <h2>Luyện kỹ năng <Link to={base + '/ky-nang'}>Chọn bài luyện <ArrowRight size={16} /></Link></h2>
+        <h2>Luyện kỹ năng <Link to={base + '/skills'}>Chọn bài luyện <ArrowRight size={16} /></Link></h2>
         <div className="study-tiles">
           {skills.map(([name, text, icon, mode]) => (
             <Link key={mode} to={chinese ? hskPath(0) + '&mode=' + mode : base + '/' + mode + '/1'}>

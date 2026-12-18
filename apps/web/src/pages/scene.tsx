@@ -1,3 +1,5 @@
+import { ReadPassage } from '../components/readCheck';
+import { matchesAnswer } from '../grading';
 import {queueProgress} from '../accountProgress';
 import { Listen } from '../components/Listen';
 import { useState } from 'react';
@@ -49,7 +51,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
   };
   return (
     <main className="hl-school">
-      <Link to={'/hoc?level=' + level}>← Về HSK {level}</Link>
+      <Link to={'/learn?level=' + level}>← Về HSK {level}</Link>
       <h1>{s.title}</h1>
       <p>
         Bài tổng hợp HSK {level} · {passed.filter(Boolean).length}/4 kỹ năng đã luyện
@@ -69,6 +71,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
             {s.text}
           </p>
         )}
+        {step === 1 && <ReadPassage lang="zh" text={s.text} />}
         {step < 2 ? (
           <>
             <h2>{step ? s.read : s.listen}</h2>
@@ -107,7 +110,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
             <Listen text={s.say} />
             <p>{s.prompt}</p>
             {step === 2 ? (
-              <RecordVoice done={pass} />
+              <RecordVoice text={s.say} lang="zh" done={pass} />
             ) : (
               <>
                 <textarea
@@ -125,6 +128,7 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
                   rows={4}
                   onChange={(e) => {
                     setWriting(e.target.value);
+                    setFeedback('');
                     setShow(false);
                   }}
                 />
@@ -132,11 +136,15 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
                   {count} chữ Hán · Mục tiêu ít nhất {s.min} chữ
                 </small>
                 <p>
-                  Bài viết chỉ giữ trong lần mở này. Tự kiểm tra nội dung, trật tự từ và dấu câu với bài mẫu.
+                  Viết lại theo mẫu. Hệ thống so khớp chữ và thứ tự từ. Cách diễn đạt khác có thể vẫn đúng.
                 </p>
-                <button disabled={count < s.min} onClick={() => setShow(true)}>
-                  Xem gợi ý đối chiếu
-                </button>
+                <button disabled={!writing.trim()} onClick={() => {
+                  const ok = matchesAnswer(writing, s.sample, 'zh');
+                  setFeedback(ok ? '✓ Chính xác!' : 'Chưa khớp bài mẫu. Hãy kiểm tra lại.');
+                  if (ok) pass();
+                }}>Kiểm tra</button>
+                <strong role="status">{feedback}</strong>
+                <button onClick={() => setShow(!show)}>{show ? 'Ẩn bài mẫu' : 'Xem bài mẫu'}</button>
               </>
             )}
             {show && (
@@ -144,7 +152,6 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
                 <strong>Gợi ý trả lời</strong>
                 <p lang="zh">{s.sample}</p>
                 <Listen text={s.sample} />
-                {step === 3 && <button onClick={pass}>Tôi đã tự kiểm tra bài viết</button>}
               </aside>
             )}
           </>
@@ -156,8 +163,8 @@ export function Scene({ level, storage, s }: { level: number; storage: string; s
         )}
         {error && <p role="alert">Trình duyệt không lưu được kết quả.</p>}
         {passed.filter(Boolean).length === 4 && (
-          <Link to={'/hoc?level=' + Math.min(4, level + 1)}>
-            Đã luyện đủ 4 kỹ năng · {level === 4 ? 'Ôn lại HSK 4' : 'Sang HSK ' + (level + 1)} →
+          <Link to={'/learn?level=' + Math.min(6, level + 1)}>
+            Đã luyện đủ 4 kỹ năng · {level === 6 ? 'Ôn lại HSK 6' : 'Sang HSK ' + (level + 1)} →
           </Link>
         )}
       </section>

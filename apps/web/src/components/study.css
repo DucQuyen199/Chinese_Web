@@ -85,7 +85,7 @@
   height: 100%;
   width: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(90deg, transparent, #000 22%);
+  mask-image: var(--banner-fade);
 }
 .study-welcome small {
   color: #995238;
@@ -314,7 +314,7 @@
     height: auto;
     aspect-ratio: 2 / 1;
     object-position: 55% 38%;
-    mask-image: none;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.6), black 85%);
   }
   .study-welcome h1 {
     font-size: clamp(20px, 5.7vw, 33px);

@@ -48,14 +48,14 @@ export function StudyFooter({ status }: { status?: string }) {
         </section>
         <section>
           <strong>Khóa học</strong>
-          <Link to="/tieng-trung">Tiếng Trung</Link>
-          <Link to="/tieng-nhat">Tiếng Nhật</Link>
-          <Link to="/tieng-anh">Tiếng Anh</Link>
-          <Link to="/tieng-han">Tiếng Hàn</Link>
+          <Link to="/chinese">Tiếng Trung</Link>
+          <Link to="/japanese">Tiếng Nhật</Link>
+          <Link to="/english">Tiếng Anh</Link>
+          <Link to="/korean">Tiếng Hàn</Link>
           <details>
             <summary>Lộ trình HSK</summary>
             {levelLabels.map((x, i) => (
-              <Link key={x} to={'/hoc?level=' + (i + 1)}>
+              <Link key={x} to={'/learn?level=' + (i + 1)}>
                 HSK {i + 1} · {x}
               </Link>
             ))}
@@ -63,7 +63,7 @@ export function StudyFooter({ status }: { status?: string }) {
           <details>
             <summary>Luyện tập HSK</summary>
             {labels.map((x, i) => (
-              <Link key={x} to={'/hoc?mode=' + paths[i]}>
+              <Link key={x} to={'/learn?mode=' + paths[i]}>
                 {x}
               </Link>
             ))}
@@ -71,11 +71,11 @@ export function StudyFooter({ status }: { status?: string }) {
         </section>
         <section>
           <strong>Tra cứu và dịch</strong>
-          <Link to="/tra-tu">Từ điển tiếng Trung</Link>
-          <Link to="/tieng-nhat/tu-dien">Từ điển tiếng Nhật</Link>
-          <Link to="/tieng-anh/tu-dien">Từ điển tiếng Anh</Link>
-          <Link to="/tieng-han/tu-dien">Từ điển tiếng Hàn</Link>
-          <Link to="/tra-tu?mode=translate">Dịch Trung ↔ Việt</Link>
+          <Link to="/dictionary">Từ điển tiếng Trung</Link>
+          <Link to="/japanese/dictionary">Từ điển tiếng Nhật</Link>
+          <Link to="/english/dictionary">Từ điển tiếng Anh</Link>
+          <Link to="/korean/dictionary">Từ điển tiếng Hàn</Link>
+          <Link to="/dictionary?mode=translate">Dịch Trung ↔ Việt</Link>
         </section>
         <section>
           <strong>Hướng dẫn và hỗ trợ</strong>
@@ -126,5 +126,12 @@ export function StudyFooter({ status }: { status?: string }) {
         </button>
       </div>
     </footer>
+  );
+}
+
+export function SituationImage({ slug, unit, size = 40 }: { slug: string; unit: number; size?: number }) {
+  return (
+    <img src={'/course-media/' + slug + '-' + (unit + 1) + '.webp'} alt="" width={size} height={size}
+      loading="lazy" decoding="async" style={{ borderRadius: '22%', flexShrink: 0 }} />
   );
 }

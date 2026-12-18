@@ -54,7 +54,7 @@ function languageTracks(user: string, saved: Record<string, boolean>, last: stri
         total: starts[starts.length - 1],
         started: resume || items.size > 0,
         lesson: resume ? Number(q.get('lesson')) || 1 : 1,
-        to: resume ? last : '/hoc?level=1&lesson=1',
+        to: resume ? last : '/learn?level=1&lesson=1',
         image: '/course-media/level-' + level + '.webp',
       };
     }
@@ -75,7 +75,7 @@ function languageTracks(user: string, saved: Record<string, boolean>, last: stri
         !!state.skills?.length ||
         state.saved.length > 0,
       lesson: next + 1,
-      to: courses[code][2] + '/bai-hoc/' + (next + 1),
+      to: courses[code][2] + '/lessons/' + (next + 1),
       image: '/course-media/' + code + '-' + (index + 1) + '.webp',
     };
   });
@@ -99,12 +99,12 @@ export function DashboardPage() {
   let last = '',
     saved: Record<string, boolean> = {};
   try {
-    last = localStorage.getItem(key + '-last') || '';
+    last = localStorage.getItem(key + '-last')?.replace(/^\/hoc\?/, '/learn?') || '';
     saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
   } catch {
     /* no local progress */
   }
-  const resume = last.startsWith('/hoc?') && new URLSearchParams(last.split('?')[1]).get('lesson') !== '0';
+  const resume = last.startsWith('/learn?') && new URLSearchParams(last.split('?')[1]).get('lesson') !== '0';
   const q = new URLSearchParams(last.split('?')[1]);
   const tracks = languageTracks(user?.id || 'guest', saved, last, resume);
   const studying = tracks
@@ -116,7 +116,7 @@ export function DashboardPage() {
     ? '/lessons/' + course.nextLesson.id
     : course
       ? '/courses/' + course.course.slug
-      : '/hoc?level=1&lesson=1';
+      : '/learn?level=1&lesson=1';
   const title = other
     ? courses[other.code][0] + ' · Bài ' + other.lesson
     : resume
@@ -249,7 +249,7 @@ export function DashboardPage() {
           <section className="hn-panel">
             <h2>
               Luyện tập{' '}
-              <Link to="/hoc">
+              <Link to="/learn">
                 Học HSK <ArrowRight size={16} />
               </Link>
             </h2>
@@ -307,7 +307,7 @@ export function DashboardPage() {
               <Link
                 key={name}
                 className="hn-line"
-                to={'/hoc?mode=' + ['listening', 'speaking', 'reading', 'writing'][i]}
+                to={'/learn?mode=' + ['listening', 'speaking', 'reading', 'writing'][i]}
               >
                 <Pic id={icons[i + 1]} size={23} />
                 {name}

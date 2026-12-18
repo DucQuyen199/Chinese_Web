@@ -3,7 +3,7 @@ import lessons from './world.json';
 import { readFileSync } from 'node:fs';
 
 it('keeps unique multilingual cards and matching audio for every lesson', () => {
-  expect(lessons).toHaveLength(48);
+  expect(lessons).toHaveLength(worldLessons);
   const ids = lessons.flatMap((l) => l.cards.map((c) => c.id));
   expect(new Set(ids).size).toBe(lessons.length * 6);
   expect(ids.slice(0, 180)).toEqual(Array.from({ length: 180 }, (_, i) => i));
@@ -68,7 +68,7 @@ it('adds six voiced extra words to every lesson', () => {
   });
 });
 
-import { worldLevels } from './worldProgress';
+import { worldLevels, worldLessons } from './worldProgress';
 it('groups every stage into exactly one proficiency level per language', () => {
   for (const levels of Object.values(worldLevels)) {
     expect(levels.flatMap((l) => l.stages)).toEqual(Array.from({ length: lessons.length / 6 }, (_, i) => i));
@@ -101,4 +101,11 @@ it('gives every lesson grammar, a dialogue, a reading and a culture note', () =>
       expect(d.c.length).toBeGreaterThan(40);
     }
   }
+});
+
+it('keeps the advanced lessons within the progress API card range', () => {
+  expect(worldLessons).toBe(66);
+  const ids = lessons.slice(48).flatMap((l, i) => [...l.cards, ...extra[i + 48]].map(c => c.id));
+  expect(ids).toEqual(Array.from({ length: 216 }, (_, i) => 708 + i));
+  expect([worldLevels.en, worldLevels.ja, worldLevels.ko].map(ls => ls.at(-1).code)).toEqual(['C2', 'N1', 'TOPIK 6']);
 });

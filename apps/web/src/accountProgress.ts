@@ -54,8 +54,8 @@ function local(id: string, lang: Code): Patch {
     get<boolean[]>(base + '-scene-' + level, []).forEach((v, i) => {
       if (v) p['scene-' + level + '-' + i] = true;
     });
-  const url = localStorage.getItem(base + '-last');
-  if (url?.startsWith('/hoc?') && url.length <= 512) p.last = url;
+  const url = localStorage.getItem(base + '-last')?.replace(/^\/hoc\?/, '/learn?');
+  if (url?.startsWith('/learn?') && url.length <= 512) p.last = url;
   return p;
 }
 export function situationMarks(id: string, lang: Code) {
@@ -125,7 +125,7 @@ async function retry(id: string) {
   try {
     await Promise.all(langs.map((lang) => flush(id, lang)));
     if (current() === id && !langs.some((l) => localStorage.getItem(pending(id, l))))
-      report('Đã đồng bộ với tài khoản');
+      report('');
   } catch {
     if (current() === id) report('Chưa đồng bộ · Sẽ thử lại');
   }
@@ -163,7 +163,7 @@ async function download(id: string) {
   const snapshot = await apiGet<Snapshot>(endpoint);
   if (current() !== id) return;
   for (const lang of langs) if (snapshot[lang]) hydrate(id, lang, snapshot[lang]!);
-  report('Đã đồng bộ với tài khoản');
+  report('');
 }
 export function useAccountProgress() {
   const id = useAuthStore((s) => s.user?.id);

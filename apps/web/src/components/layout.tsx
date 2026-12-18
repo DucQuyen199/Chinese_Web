@@ -20,7 +20,7 @@ export function AppShell() {
   }, [navigate]);
   const personal = ['/notebook', '/my-vocabulary', '/statistics', '/leaderboard'].includes(pathname);
   const admin = pathname.startsWith('/admin');
-  const learning = /^\/(chuyen-de|courses|lessons|vocabulary|my-vocabulary|review|listening|speaking|reading|writing|characters|radicals|grammar|hsk)(\/|$)/.test(pathname);
+  const learning = /^\/(situations|courses|lessons|vocabulary|my-vocabulary|review|listening|speaking|reading|writing|characters|radicals|grammar|hsk)(\/|$)/.test(pathname);
   return (
     <div className="hn-space">
       <SiteHeader />

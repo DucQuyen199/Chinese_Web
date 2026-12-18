@@ -1,3 +1,4 @@
+import { Greeting } from '../components/greeting';
 import {StudyFooter} from '../components/study';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
@@ -44,7 +45,6 @@ function destination(search: string) {
   return '/dashboard';
 }
 function AccountFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
-  const signup = mode === 'register';
   useEffect(() => {
     const old = document.title;
     document.title = titles[mode] + ' · HanLearn';
@@ -63,20 +63,7 @@ function AccountFrame({ mode, children }: { mode: Mode; children: ReactNode }) {
         </Link>
       </header>
       <main>
-        <aside>
-          <div className="pass-greeting">
-            <span lang="zh-CN">{signup ? '你好！' : '欢迎回来！'}</span>
-            <div>{signup ? 'Nǐ hǎo!' : 'Huānyíng huílái!'}</div>
-            <p>{signup ? 'Xin chào!' : 'Chào mừng bạn trở lại!'}</p>
-          </div>
-          <img src="/panda.webp" width="840" height="560" alt="Gấu trúc HanLearn đang luyện nghe và đọc sách" />
-          <div className="pass-summary">
-            <span>4 ngôn ngữ</span>
-            <i />
-            174 bài học
-            <i />4 kỹ năng
-          </div>
-        </aside>
+        <Greeting mode={mode} />
         <section>{children}</section>
       </main>
     </div>
@@ -154,7 +141,7 @@ function AccountForm({ signup }: { signup: boolean }) {
       <p>
         {signup
           ? 'Đăng ký miễn phí để lưu từ vựng và theo dõi tiến độ khóa học.'
-          : next.startsWith('/hoc')?'Đăng nhập để mở đủ 150 bài và tiếp tục bài bạn vừa chọn.':'Mở góc học tập và tiếp tục bài học của bạn.'}
+          : next.startsWith('/learn')?'Đăng nhập để mở đủ 150 bài và tiếp tục bài bạn vừa chọn.':'Mở góc học tập và tiếp tục bài học của bạn.'}
       </p>
       <form noValidate onSubmit={handleSubmit(submit)} onChange={() => setServer('')}>
         {signup && (

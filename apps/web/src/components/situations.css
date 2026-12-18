@@ -103,3 +103,8 @@
   .situ form { flex-direction: column; align-items: stretch; }
   .situ-nav button { padding: 10px; }
 }
+
+.situ-list a { padding-block: 8px; }
+.situ-list a span { flex: 1; }
+.situ-list a svg, .situ-list a small { flex-shrink: 0; }
+.situ header > img { float: right; margin: 0 0 12px 12px; max-width: 28%; height: auto; }

@@ -1,3 +1,5 @@
+import { ReadCheck } from '../components/readCheck';
+import { matchesAnswer } from '../grading';
 import {queueProgress,useSyncStatus} from '../accountProgress';
 import { Examples } from '../components/examples';
 import { SiteHeader } from '../components/navigation';
@@ -12,7 +14,15 @@ import { RecordVoice, Sound, Trace } from './practice';
 import { StudyFooter, Pic, icons, scenes } from '../components/study';
 import pictures from '../pictures.json';
 import './academy.css';
-const imageFor = (word: string) => (pictures.words as Record<string, string>)[word];
+function WordImage({ word, unit, size }: { word: string; unit: number; size: number }) {
+  const icon = (pictures.words as Record<string, string>)[word];
+  return icon ? <Pic id={icon} size={size} /> : (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      <Pic id={pictures.lessons[unit]} size={Math.min(size, 40)} />
+      <small>Chủ đề bài</small>
+    </span>
+  );
+}
 
 function toneHint(pinyin: string) {
   const mark = pinyin.normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/)?.[0];
@@ -63,6 +73,24 @@ function Choice({ answers, done }: { answers: string[]; done: () => void }) {
     </>
   );
 }
+function TypeHanzi({ text, done }: { text: string; done: () => void }) {
+  const [value, setValue] = useState('');
+  const [checked, check] = useState(false);
+  const correct = matchesAnswer(value, text, 'zh');
+  return (
+    <form className="type-hanzi" onSubmit={event => {
+      event.preventDefault();
+      check(true);
+      if (correct) done();
+    }}>
+      <input aria-label="Gõ chữ Hán" lang="zh" autoComplete="off" value={value}
+        placeholder="Gõ chữ Hán…" onChange={event => { check(false); setValue(event.target.value); }} />
+      <button type="submit" disabled={!value.trim()}>Kiểm tra</button>
+      {checked && <p role="status" data-correct={correct}>{correct ? '✓ Chính xác!' : 'Chưa đúng. Kiểm tra lại chữ và thứ tự từ.'}</p>}
+    </form>
+  );
+}
+
 function Compose({ text, done }: { text: string; done: () => void }) {
   const goal = text.replace(/[，、。？！]/g, '');
   const [chars] = useState(() => shuffled([...goal]));
@@ -156,14 +184,14 @@ function Course({
   const pos = Math.min(10, Math.max(0, parseInt(params.get('item') || '0') || 0));
   const [resume, setResume] = useState(() => {
     try {
-      return localStorage.getItem(storage + '-last') || '';
+      return localStorage.getItem(storage + '-last')?.replace(/^\/hoc\?/, '/learn?') || '';
     } catch {
       return '';
     }
   });
   useEffect(() => {
     if (!lesson) return;
-    const url = '/hoc?' + params.toString();
+    const url = '/learn?' + params.toString();
     setResume(url);
     try {
       localStorage.setItem(storage + '-last', url);
@@ -222,7 +250,7 @@ function Course({
 
   return (
     <main className={lesson ? 'hl-school hl-session' : 'hl-school'}>
-      <small role="status">{sync}</small>
+      {sync && <small role="status">{sync}</small>}
       {error && <p role="alert">Không lưu được tiến độ. Kiểm tra bộ nhớ trình duyệt.</p>}
       {!lesson ? (
         <>
@@ -231,7 +259,7 @@ function Course({
             <small>TIẾNG TRUNG • HSK 1–6</small>
             <h1>Chọn bài học</h1>
             <p>Chọn cấp độ và kỹ năng, rồi mở bài bạn muốn học.</p>
-            {resume.startsWith('/hoc?') && (
+            {resume.startsWith('/learn?') && (
               <Link to={resume}>
                 Tiếp tục bài gần nhất <ArrowRight size={17} />
               </Link>
@@ -252,7 +280,7 @@ function Course({
               </button>
             ))}
           </div>
-          <Link className="hl-note" to={'/hoc?scene=1&level=' + level}>
+          <Link className="hl-note" to={'/learn?scene=1&level=' + level}>
             <Pic id={scenes[level - 1]} size={26} /> Bài tổng hợp HSK {level} · Hội thoại và đọc hiểu{' '}
             <ArrowRight size={17} />
           </Link>
@@ -337,7 +365,7 @@ function Course({
             {(skill !== 1 || passedNow) && !(skill === 4 && sentence && !passedNow) && (
               <>
                 {(skill === 0 || skill === 2 || passedNow) && (
-                  <Pic id={sentence ? pictures.lessons[unit] : imageFor(w.z)} size={sentence ? 48 : 70} />
+                  sentence ? <Pic id={pictures.lessons[unit]} size={48} /> : <WordImage word={w.z} unit={unit} size={70} />
                 )}
                 <h2 lang="zh" className={sentence ? '' : 'hl-word'}>
                   {w.z}
@@ -384,15 +412,18 @@ function Course({
                 done={finish}
               />
             )}
-            {skill === 2 && <RecordVoice done={finish} />}
+            {skill === 2 && <RecordVoice lang="zh" text={w.z} done={finish} />}
             {skill === 3 && (
               <>
+                <ReadCheck text={w.z} lang="zh" />
                 <p>Chọn nghĩa phù hợp.</p>
                 <Choice answers={[w.v, ...answers.map((a) => a.v)]} done={finish} />
               </>
             )}
-            {skill === 4 &&
-              (sentence ? <Compose text={w.z} done={finish} /> : <Trace word={w.z} done={finish} />)}
+            {skill === 4 && <>
+              <TypeHanzi text={w.z} done={finish} />
+              {sentence ? <Compose text={w.z} done={finish} /> : <Trace word={w.z} done={finish} />}
+            </>}
             {skill > 0 && passedNow && <strong role="status">✓ Đã hoàn thành</strong>}
           </section>
           {total(unit) === 44 && (
@@ -437,7 +468,7 @@ function Course({
                 {items.map((x, i) => (
                   <button key={x.a} onClick={() => jump(level, lesson, 0, i, true)}>
                     <small>HSK {x.l}</small>
-                    <Pic id={imageFor(x.z)} size={28} />
+                    <WordImage word={x.z} unit={unit} size={28} />
                     {x.z} · {x.p} · {x.v}
                   </button>
                 ))}

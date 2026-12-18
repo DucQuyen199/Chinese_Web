@@ -14,10 +14,10 @@ import { Translator } from './translate';
 import './academy.css';
 
 const pages: Record<string, [string, string]> = {
-  '/ky-nang': ['Luyện kỹ năng', 'Chọn một bài để luyện nghe, nói, đọc hoặc viết.'],
-  '/chu-de': ['Học theo chủ đề', 'Tìm mẫu câu theo tình huống bạn thường gặp.'],
-  '/tra-tu': ['Tra từ tiếng Trung', 'Tra chữ Hán, pinyin, nghĩa tiếng Việt hoặc dịch câu hai chiều.'],
-  '/hoi-thoai': ['Hội thoại', 'Thử trả lời từng câu rồi luyện nghe đoạn hội thoại dài hơn.'],
+  '/skills': ['Luyện kỹ năng', 'Chọn một bài để luyện nghe, nói, đọc hoặc viết.'],
+  '/topics': ['Học theo chủ đề', 'Tìm mẫu câu theo tình huống bạn thường gặp.'],
+  '/dictionary': ['Tra từ tiếng Trung', 'Tra chữ Hán, pinyin, nghĩa tiếng Việt hoặc dịch câu hai chiều.'],
+  '/dialogues': ['Hội thoại', 'Thử trả lời từng câu rồi luyện nghe đoạn hội thoại dài hơn.'],
 };
 const levelOf = (i: number) => starts.findIndex((n) => n > i);
 const locationOf = (i: number) => 'level=' + levelOf(i) + '&lesson=' + (i - starts[levelOf(i) - 1] + 1);
@@ -71,7 +71,7 @@ function Skills({ data }: Data) {
       </div>
       <div className="ex-grid ex-skills">
         {labels.slice(1).map((name, i) => (
-          <Link key={name} to={'/hoc?' + locationOf(unit) + '&mode=' + paths[i + 1]}>
+          <Link key={name} to={'/learn?' + locationOf(unit) + '&mode=' + paths[i + 1]}>
             <Pic id={icons[i + 1]} size={48} />
             <div>
               <strong>Luyện {name.toLowerCase()}</strong>
@@ -120,7 +120,7 @@ function Topics({ data }: Data) {
       </div>
       <div className="ex-grid ex-topics">
         {themes[cat][1].map((n) => (
-          <Link key={n} to={'/hoc?' + locationOf(n) + '&item=10'}>
+          <Link key={n} to={'/learn?' + locationOf(n) + '&item=10'}>
             <Pic id={pictures.lessons[n]} size={40} />
             <div>
               <small>{lessonLabel(n)}</small>
@@ -323,7 +323,7 @@ function WordList({ data }: Data) {
                   <span>{example.v}</span>
                 </div>
               )}
-              <Link to={'/hoc?' + locationOf(unit) + '&item=' + (i % 10)}>
+              <Link to={'/learn?' + locationOf(unit) + '&item=' + (i % 10)}>
                 {lessonLabel(unit)} <ArrowRight size={16} />
               </Link>
             </details>
@@ -340,7 +340,7 @@ function WordList({ data }: Data) {
         </button>
       )}
       {data.deck.length === 30 && (
-        <Link className="ex-open" to={'/login?next=' + encodeURIComponent('/tra-tu?' + params)}>
+        <Link className="ex-open" to={'/login?next=' + encodeURIComponent('/dictionary?' + params)}>
           Đăng nhập để học 1.500 từ HSK có âm thanh <ArrowRight size={16} />
         </Link>
       )}
@@ -373,7 +373,7 @@ function Dialogues({ data }: Data) {
       <h2>Bài hội thoại tổng hợp</h2>
       <div className="ex-grid ex-skills">
         {['Hẹn bạn đi ăn', 'Đổi lịch cuối tuần', 'Học nhóm', 'Sự kiện cộng đồng'].map((t, i) => (
-          <Link key={t} to={'/hoc?scene=1&level=' + (i + 1)}>
+          <Link key={t} to={'/learn?scene=1&level=' + (i + 1)}>
             <Pic id={scenes[i]} size={44} />
             <div>
               <small>HSK {i + 1}</small>
@@ -394,7 +394,7 @@ export function Explore() {
   const { data, isError, refetch } = useMaterials();
   const user = useAuthStore((s) => s.user);
   const Content =
-    page === '/tra-tu' ? Dictionary : page === '/chu-de' ? Topics : page === '/ky-nang' ? Skills : Dialogues;
+    page === '/dictionary' ? Dictionary : page === '/topics' ? Topics : page === '/skills' ? Skills : Dialogues;
   return (
     <>
       <SiteHeader />

@@ -2686,5 +2686,1013 @@
    "ko": "외국어를 공부하다",
    "kr": "oegugeoreul gongbuhada"
   }
+ ],
+ [
+  {
+   "id": 714,
+   "vi": "tiến độ",
+   "en": "progress",
+   "ja": "進捗",
+   "jp": "shinchoku",
+   "ko": "진행 상황",
+   "kr": "jinhaeng sanghwang"
+  },
+  {
+   "id": 715,
+   "vi": "bàn giao",
+   "en": "handover",
+   "ja": "引き継ぎ",
+   "jp": "hikitsugi",
+   "ko": "인계",
+   "kr": "ingye"
+  },
+  {
+   "id": 716,
+   "vi": "phê duyệt",
+   "en": "approval",
+   "ja": "承認",
+   "jp": "shōnin",
+   "ko": "승인",
+   "kr": "seungin"
+  },
+  {
+   "id": 717,
+   "vi": "sửa đổi",
+   "en": "revision",
+   "ja": "修正",
+   "jp": "shūsei",
+   "ko": "수정",
+   "kr": "sujeong"
+  },
+  {
+   "id": 718,
+   "vi": "trì hoãn",
+   "en": "delay",
+   "ja": "遅れ",
+   "jp": "okure",
+   "ko": "지연",
+   "kr": "jiyeon"
+  },
+  {
+   "id": 719,
+   "vi": "ưu tiên",
+   "en": "priority",
+   "ja": "優先順位",
+   "jp": "yūsen jun'i",
+   "ko": "우선순위",
+   "kr": "useonsunwi"
+  }
+ ],
+ [
+  {
+   "id": 726,
+   "vi": "múi giờ",
+   "en": "time zone",
+   "ja": "時間帯",
+   "jp": "jikan tai",
+   "ko": "시간대",
+   "kr": "sigandae"
+  },
+  {
+   "id": 727,
+   "vi": "năng suất",
+   "en": "productivity",
+   "ja": "生産性",
+   "jp": "seisan sei",
+   "ko": "생산성",
+   "kr": "saengsanseong"
+  },
+  {
+   "id": 728,
+   "vi": "cuộc họp trực tuyến",
+   "en": "online meeting",
+   "ja": "オンライン会議",
+   "jp": "onrain kaigi",
+   "ko": "화상 회의",
+   "kr": "hwasang hoeeui"
+  },
+  {
+   "id": 729,
+   "vi": "sự tập trung",
+   "en": "concentration",
+   "ja": "集中力",
+   "jp": "shūchū ryoku",
+   "ko": "집중력",
+   "kr": "jipjungryeok"
+  },
+  {
+   "id": 730,
+   "vi": "đồng nghiệp",
+   "en": "colleague",
+   "ja": "同僚",
+   "jp": "dōryō",
+   "ko": "동료",
+   "kr": "dongryo"
+  },
+  {
+   "id": 731,
+   "vi": "lịch làm việc",
+   "en": "work schedule",
+   "ja": "勤務日程",
+   "jp": "kinmu nittei",
+   "ko": "근무 일정",
+   "kr": "geunmu iljeong"
+  }
+ ],
+ [
+  {
+   "id": 738,
+   "vi": "minh họa",
+   "en": "illustration",
+   "ja": "図解",
+   "jp": "zukai",
+   "ko": "도해",
+   "kr": "dohae"
+  },
+  {
+   "id": 739,
+   "vi": "lập luận",
+   "en": "argument",
+   "ja": "主張",
+   "jp": "shuchō",
+   "ko": "주장",
+   "kr": "jujang"
+  },
+  {
+   "id": 740,
+   "vi": "tóm tắt",
+   "en": "summary",
+   "ja": "要約",
+   "jp": "yōyaku",
+   "ko": "요약",
+   "kr": "yoyak"
+  },
+  {
+   "id": 741,
+   "vi": "báo cáo",
+   "en": "report",
+   "ja": "報告書",
+   "jp": "hōkoku sho",
+   "ko": "보고서",
+   "kr": "bogoseo"
+  },
+  {
+   "id": 742,
+   "vi": "dữ liệu",
+   "en": "data",
+   "ja": "データ",
+   "jp": "dēta",
+   "ko": "자료",
+   "kr": "jaryo"
+  },
+  {
+   "id": 743,
+   "vi": "nhận xét",
+   "en": "comment",
+   "ja": "コメント",
+   "jp": "komento",
+   "ko": "논평",
+   "kr": "nonpyeong"
+  }
+ ],
+ [
+  {
+   "id": 750,
+   "vi": "bảo hành",
+   "en": "warranty",
+   "ja": "保証",
+   "jp": "hoshō",
+   "ko": "보증",
+   "kr": "bojeung"
+  },
+  {
+   "id": 751,
+   "vi": "lỗi sản phẩm",
+   "en": "defect",
+   "ja": "不具合",
+   "jp": "fuguai",
+   "ko": "결함",
+   "kr": "gyeolham"
+  },
+  {
+   "id": 752,
+   "vi": "biên lai",
+   "en": "receipt",
+   "ja": "領収書",
+   "jp": "ryōshū sho",
+   "ko": "영수증",
+   "kr": "yeongsujeung"
+  },
+  {
+   "id": 753,
+   "vi": "bồi thường",
+   "en": "compensation",
+   "ja": "補償",
+   "jp": "hoshō",
+   "ko": "보상",
+   "kr": "bosang"
+  },
+  {
+   "id": 754,
+   "vi": "phí vận chuyển",
+   "en": "shipping fee",
+   "ja": "送料",
+   "jp": "sōryō",
+   "ko": "배송비",
+   "kr": "baesongbi"
+  },
+  {
+   "id": 755,
+   "vi": "hàng tồn kho",
+   "en": "stock",
+   "ja": "在庫",
+   "jp": "zaiko",
+   "ko": "재고",
+   "kr": "jaego"
+  }
+ ],
+ [
+  {
+   "id": 762,
+   "vi": "hành khách",
+   "en": "passenger",
+   "ja": "乗客",
+   "jp": "jōkyaku",
+   "ko": "승객",
+   "kr": "seunggaek"
+  },
+  {
+   "id": 763,
+   "vi": "tuyến xe",
+   "en": "route",
+   "ja": "路線",
+   "jp": "rosen",
+   "ko": "노선",
+   "kr": "noseon"
+  },
+  {
+   "id": 764,
+   "vi": "trạm dừng",
+   "en": "bus stop",
+   "ja": "停留所",
+   "jp": "teiryūjo",
+   "ko": "정류장",
+   "kr": "jeongryujang"
+  },
+  {
+   "id": 765,
+   "vi": "giá vé",
+   "en": "fare",
+   "ja": "運賃",
+   "jp": "unchin",
+   "ko": "요금",
+   "kr": "yogeum"
+  },
+  {
+   "id": 766,
+   "vi": "chuyển tuyến",
+   "en": "transfer",
+   "ja": "乗り換え",
+   "jp": "norikae",
+   "ko": "환승",
+   "kr": "hwanseung"
+  },
+  {
+   "id": 767,
+   "vi": "thử nghiệm",
+   "en": "trial",
+   "ja": "試験運用",
+   "jp": "shiken un'yō",
+   "ko": "시범 운영",
+   "kr": "sibeom unyeong"
+  }
+ ],
+ [
+  {
+   "id": 774,
+   "vi": "hướng dẫn viên",
+   "en": "guide",
+   "ja": "案内人",
+   "jp": "annai jin",
+   "ko": "안내인",
+   "kr": "annaein"
+  },
+  {
+   "id": 775,
+   "vi": "khu dân cư",
+   "en": "residential area",
+   "ja": "住宅街",
+   "jp": "jūtaku gai",
+   "ko": "주택가",
+   "kr": "jutaekga"
+  },
+  {
+   "id": 776,
+   "vi": "tiếng ồn",
+   "en": "noise",
+   "ja": "騒音",
+   "jp": "sōon",
+   "ko": "소음",
+   "kr": "soeum"
+  },
+  {
+   "id": 777,
+   "vi": "sự cho phép",
+   "en": "permission",
+   "ja": "許可",
+   "jp": "kyoka",
+   "ko": "허가",
+   "kr": "heoga"
+  },
+  {
+   "id": 778,
+   "vi": "văn hóa địa phương",
+   "en": "local culture",
+   "ja": "地域文化",
+   "jp": "chiiki bunka",
+   "ko": "지역 문화",
+   "kr": "jiyeok munhwa"
+  },
+  {
+   "id": 779,
+   "vi": "giới hạn",
+   "en": "limit",
+   "ja": "上限",
+   "jp": "jōgen",
+   "ko": "상한선",
+   "kr": "sanghanseon"
+  }
+ ],
+ [
+  {
+   "id": 786,
+   "vi": "bảng hỏi",
+   "en": "questionnaire",
+   "ja": "調査票",
+   "jp": "chōsa hyō",
+   "ko": "설문지",
+   "kr": "seolmunji"
+  },
+  {
+   "id": 787,
+   "vi": "phản hồi",
+   "en": "response",
+   "ja": "回答",
+   "jp": "kaitō",
+   "ko": "응답",
+   "kr": "eungdap"
+  },
+  {
+   "id": 788,
+   "vi": "tỷ lệ",
+   "en": "proportion",
+   "ja": "割合",
+   "jp": "wariai",
+   "ko": "비율",
+   "kr": "biyul"
+  },
+  {
+   "id": 789,
+   "vi": "giả định",
+   "en": "assumption",
+   "ja": "前提",
+   "jp": "zentei",
+   "ko": "전제",
+   "kr": "jeonje"
+  },
+  {
+   "id": 790,
+   "vi": "phạm vi",
+   "en": "scope",
+   "ja": "範囲",
+   "jp": "han'i",
+   "ko": "범위",
+   "kr": "beomwi"
+  },
+  {
+   "id": 791,
+   "vi": "sai số",
+   "en": "margin of error",
+   "ja": "誤差の幅",
+   "jp": "gosa no haba",
+   "ko": "오차 범위",
+   "kr": "ocha beomwi"
+  }
+ ],
+ [
+  {
+   "id": 798,
+   "vi": "nhiệt độ",
+   "en": "temperature",
+   "ja": "気温",
+   "jp": "kion",
+   "ko": "기온",
+   "kr": "gion"
+  },
+  {
+   "id": 799,
+   "vi": "doanh số",
+   "en": "sales",
+   "ja": "売上",
+   "jp": "uriage",
+   "ko": "매출",
+   "kr": "maechul"
+  },
+  {
+   "id": 800,
+   "vi": "dữ liệu",
+   "en": "data",
+   "ja": "データ",
+   "jp": "dēta",
+   "ko": "자료",
+   "kr": "jaryo"
+  },
+  {
+   "id": 801,
+   "vi": "giả thuyết",
+   "en": "hypothesis",
+   "ja": "仮説",
+   "jp": "kasetsu",
+   "ko": "가설",
+   "kr": "gaseol"
+  },
+  {
+   "id": 802,
+   "vi": "xu hướng",
+   "en": "trend",
+   "ja": "傾向",
+   "jp": "keikō",
+   "ko": "추세",
+   "kr": "chuse"
+  },
+  {
+   "id": 803,
+   "vi": "bằng chứng",
+   "en": "evidence",
+   "ja": "証拠",
+   "jp": "shōko",
+   "ko": "증거",
+   "kr": "jeunggeo"
+  }
+ ],
+ [
+  {
+   "id": 810,
+   "vi": "thí nghiệm",
+   "en": "experiment",
+   "ja": "実験",
+   "jp": "jikken",
+   "ko": "실험",
+   "kr": "silheom"
+  },
+  {
+   "id": 811,
+   "vi": "giới hạn",
+   "en": "limitation",
+   "ja": "限界",
+   "jp": "genkai",
+   "ko": "한계",
+   "kr": "hangye"
+  },
+  {
+   "id": 812,
+   "vi": "kiểm chứng",
+   "en": "verification",
+   "ja": "検証",
+   "jp": "kenshō",
+   "ko": "검증",
+   "kr": "geomjeung"
+  },
+  {
+   "id": 813,
+   "vi": "bản thảo",
+   "en": "manuscript",
+   "ja": "原稿",
+   "jp": "genkō",
+   "ko": "원고",
+   "kr": "wongo"
+  },
+  {
+   "id": 814,
+   "vi": "phụ lục",
+   "en": "appendix",
+   "ja": "付録",
+   "jp": "furoku",
+   "ko": "부록",
+   "kr": "burok"
+  },
+  {
+   "id": 815,
+   "vi": "kết luận",
+   "en": "conclusion",
+   "ja": "結論",
+   "jp": "ketsuron",
+   "ko": "결론",
+   "kr": "gyeolron"
+  }
+ ],
+ [
+  {
+   "id": 822,
+   "vi": "cắt giảm",
+   "en": "cutback",
+   "ja": "削減",
+   "jp": "sakugen",
+   "ko": "삭감",
+   "kr": "sakgam"
+  },
+  {
+   "id": 823,
+   "vi": "thâm hụt",
+   "en": "deficit",
+   "ja": "赤字",
+   "jp": "akaji",
+   "ko": "적자",
+   "kr": "jeokja"
+  },
+  {
+   "id": 824,
+   "vi": "trợ cấp",
+   "en": "subsidy",
+   "ja": "補助金",
+   "jp": "hojo kin",
+   "ko": "보조금",
+   "kr": "bojogeum"
+  },
+  {
+   "id": 825,
+   "vi": "nguồn thu",
+   "en": "revenue source",
+   "ja": "財源",
+   "jp": "zaigen",
+   "ko": "재원",
+   "kr": "jaewon"
+  },
+  {
+   "id": 826,
+   "vi": "chi phí",
+   "en": "expense",
+   "ja": "経費",
+   "jp": "keihi",
+   "ko": "경비",
+   "kr": "gyeongbi"
+  },
+  {
+   "id": 827,
+   "vi": "ưu đãi",
+   "en": "incentive",
+   "ja": "優遇措置",
+   "jp": "yūgū sochi",
+   "ko": "우대 조치",
+   "kr": "udae jochi"
+  }
+ ],
+ [
+  {
+   "id": 834,
+   "vi": "lưu trữ",
+   "en": "retention",
+   "ja": "保管",
+   "jp": "hokan",
+   "ko": "보관",
+   "kr": "bogwan"
+  },
+  {
+   "id": 835,
+   "vi": "mục đích",
+   "en": "purpose",
+   "ja": "目的",
+   "jp": "mokuteki",
+   "ko": "목적",
+   "kr": "mokjeok"
+  },
+  {
+   "id": 836,
+   "vi": "rút lại",
+   "en": "withdrawal",
+   "ja": "撤回",
+   "jp": "tekkai",
+   "ko": "철회",
+   "kr": "cheolhoe"
+  },
+  {
+   "id": 837,
+   "vi": "mã hóa",
+   "en": "encryption",
+   "ja": "暗号化",
+   "jp": "angō ka",
+   "ko": "암호화",
+   "kr": "amhohwa"
+  },
+  {
+   "id": 838,
+   "vi": "rò rỉ",
+   "en": "leak",
+   "ja": "漏えい",
+   "jp": "rōei",
+   "ko": "유출",
+   "kr": "yuchul"
+  },
+  {
+   "id": 839,
+   "vi": "quyền truy cập",
+   "en": "access rights",
+   "ja": "アクセス権",
+   "jp": "akusesu ken",
+   "ko": "접근 권한",
+   "kr": "jeopgeun gwonhan"
+  }
+ ],
+ [
+  {
+   "id": 846,
+   "vi": "đính chính",
+   "en": "correction",
+   "ja": "訂正",
+   "jp": "teisei",
+   "ko": "정정",
+   "kr": "jeongjeong"
+  },
+  {
+   "id": 847,
+   "vi": "bản ghi",
+   "en": "transcript",
+   "ja": "記録",
+   "jp": "kiroku",
+   "ko": "기록",
+   "kr": "girok"
+  },
+  {
+   "id": 848,
+   "vi": "tin đồn",
+   "en": "rumor",
+   "ja": "うわさ",
+   "jp": "uwasa",
+   "ko": "소문",
+   "kr": "somun"
+  },
+  {
+   "id": 849,
+   "vi": "tính xác thực",
+   "en": "authenticity",
+   "ja": "真偽",
+   "jp": "shingi",
+   "ko": "진위",
+   "kr": "jinwi"
+  },
+  {
+   "id": 850,
+   "vi": "báo chí",
+   "en": "press",
+   "ja": "報道機関",
+   "jp": "hōdō kikan",
+   "ko": "언론",
+   "kr": "eollon"
+  },
+  {
+   "id": 851,
+   "vi": "đoạn trích",
+   "en": "excerpt",
+   "ja": "抜粋",
+   "jp": "bassui",
+   "ko": "발췌문",
+   "kr": "balchwemun"
+  }
+ ],
+ [
+  {
+   "id": 858,
+   "vi": "đàm phán",
+   "en": "negotiation",
+   "ja": "交渉",
+   "jp": "kōshō",
+   "ko": "협상",
+   "kr": "hyeopsang"
+  },
+  {
+   "id": 859,
+   "vi": "thỏa hiệp",
+   "en": "compromise",
+   "ja": "妥協",
+   "jp": "dakyō",
+   "ko": "타협",
+   "kr": "tahyeop"
+  },
+  {
+   "id": 860,
+   "vi": "bảo lưu",
+   "en": "reservation",
+   "ja": "留保",
+   "jp": "ryūho",
+   "ko": "유보",
+   "kr": "yubo"
+  },
+  {
+   "id": 861,
+   "vi": "đề xuất",
+   "en": "proposal",
+   "ja": "提案",
+   "jp": "teian",
+   "ko": "제안",
+   "kr": "jean"
+  },
+  {
+   "id": 862,
+   "vi": "thể diện",
+   "en": "face",
+   "ja": "面子",
+   "jp": "menko",
+   "ko": "체면",
+   "kr": "chemyeon"
+  },
+  {
+   "id": 863,
+   "vi": "tuyên bố chung",
+   "en": "joint statement",
+   "ja": "共同声明",
+   "jp": "kyōdō seimei",
+   "ko": "공동 성명",
+   "kr": "gongdong seongmyeong"
+  }
+ ],
+ [
+  {
+   "id": 870,
+   "vi": "lời khen",
+   "en": "compliment",
+   "ja": "褒め言葉",
+   "jp": "home kotoba",
+   "ko": "칭찬",
+   "kr": "chingchan"
+  },
+  {
+   "id": 871,
+   "vi": "cường điệu",
+   "en": "hyperbole",
+   "ja": "誇張",
+   "jp": "kochō",
+   "ko": "과장",
+   "kr": "gwajang"
+  },
+  {
+   "id": 872,
+   "vi": "ngữ điệu",
+   "en": "intonation",
+   "ja": "抑揚",
+   "jp": "yokuyō",
+   "ko": "억양",
+   "kr": "eogyang"
+  },
+  {
+   "id": 873,
+   "vi": "thái độ",
+   "en": "attitude",
+   "ja": "態度",
+   "jp": "taido",
+   "ko": "태도",
+   "kr": "taedo"
+  },
+  {
+   "id": 874,
+   "vi": "trách móc",
+   "en": "reproach",
+   "ja": "非難",
+   "jp": "hinan",
+   "ko": "비난",
+   "kr": "binan"
+  },
+  {
+   "id": 875,
+   "vi": "bực bội",
+   "en": "irritation",
+   "ja": "いら立ち",
+   "jp": "iradachi",
+   "ko": "짜증",
+   "kr": "jjajeung"
+  }
+ ],
+ [
+  {
+   "id": 882,
+   "vi": "hình ảnh",
+   "en": "imagery",
+   "ja": "イメージ",
+   "jp": "imēji",
+   "ko": "심상",
+   "kr": "simsang"
+  },
+  {
+   "id": 883,
+   "vi": "tu từ",
+   "en": "rhetoric",
+   "ja": "修辞",
+   "jp": "shūji",
+   "ko": "수사법",
+   "kr": "susabeop"
+  },
+  {
+   "id": 884,
+   "vi": "thính giả",
+   "en": "audience",
+   "ja": "聴衆",
+   "jp": "chōshū",
+   "ko": "청중",
+   "kr": "cheongjung"
+  },
+  {
+   "id": 885,
+   "vi": "số phận",
+   "en": "fate",
+   "ja": "運命",
+   "jp": "unmei",
+   "ko": "운명",
+   "kr": "unmyeong"
+  },
+  {
+   "id": 886,
+   "vi": "tương phản",
+   "en": "contrast",
+   "ja": "対比",
+   "jp": "taihi",
+   "ko": "대비",
+   "kr": "daebi"
+  },
+  {
+   "id": 887,
+   "vi": "sức thuyết phục",
+   "en": "persuasiveness",
+   "ja": "説得力",
+   "jp": "settoku ryoku",
+   "ko": "설득력",
+   "kr": "seoldeungnyeok"
+  }
+ ],
+ [
+  {
+   "id": 894,
+   "vi": "điểm nhìn",
+   "en": "perspective",
+   "ja": "視点",
+   "jp": "shiten",
+   "ko": "시점",
+   "kr": "sijeom"
+  },
+  {
+   "id": 895,
+   "vi": "độc giả",
+   "en": "reader",
+   "ja": "読者",
+   "jp": "dokusha",
+   "ko": "독자",
+   "kr": "dokja"
+  },
+  {
+   "id": 896,
+   "vi": "dụng ý",
+   "en": "intention",
+   "ja": "意図",
+   "jp": "ito",
+   "ko": "의도",
+   "kr": "euido"
+  },
+  {
+   "id": 897,
+   "vi": "hư cấu",
+   "en": "fiction",
+   "ja": "虚構",
+   "jp": "kyokō",
+   "ko": "허구",
+   "kr": "heogu"
+  },
+  {
+   "id": 898,
+   "vi": "manh mối",
+   "en": "clue",
+   "ja": "手掛かり",
+   "jp": "tegakari",
+   "ko": "단서",
+   "kr": "danseo"
+  },
+  {
+   "id": 899,
+   "vi": "độ tin cậy",
+   "en": "credibility",
+   "ja": "信ぴょう性",
+   "jp": "shinpyō sei",
+   "ko": "신빙성",
+   "kr": "sinbingseong"
+  }
+ ],
+ [
+  {
+   "id": 906,
+   "vi": "tổn hại",
+   "en": "harm",
+   "ja": "被害",
+   "jp": "higai",
+   "ko": "피해",
+   "kr": "pihae"
+  },
+  {
+   "id": 907,
+   "vi": "nhân chứng",
+   "en": "witness",
+   "ja": "目撃者",
+   "jp": "mokugeki sha",
+   "ko": "목격자",
+   "kr": "mokgyeokja"
+  },
+  {
+   "id": 908,
+   "vi": "bút danh",
+   "en": "pen name",
+   "ja": "筆名",
+   "jp": "hitsumei",
+   "ko": "필명",
+   "kr": "pilmyeong"
+  },
+  {
+   "id": 909,
+   "vi": "trách nhiệm",
+   "en": "accountability",
+   "ja": "説明責任",
+   "jp": "setsumei sekinin",
+   "ko": "책무",
+   "kr": "chaengmu"
+  },
+  {
+   "id": 910,
+   "vi": "công bố",
+   "en": "publication",
+   "ja": "公表",
+   "jp": "kōhyō",
+   "ko": "공표",
+   "kr": "gongpyo"
+  },
+  {
+   "id": 911,
+   "vi": "xâm phạm",
+   "en": "infringement",
+   "ja": "侵害",
+   "jp": "shingai",
+   "ko": "침해",
+   "kr": "chimhae"
+  }
+ ],
+ [
+  {
+   "id": 918,
+   "vi": "nguyên tác",
+   "en": "original work",
+   "ja": "原作",
+   "jp": "gensaku",
+   "ko": "원작",
+   "kr": "wonjak"
+  },
+  {
+   "id": 919,
+   "vi": "dịch sát chữ",
+   "en": "literal translation",
+   "ja": "直訳",
+   "jp": "chokuyaku",
+   "ko": "직역",
+   "kr": "jigyeok"
+  },
+  {
+   "id": 920,
+   "vi": "dịch thoát ý",
+   "en": "free translation",
+   "ja": "意訳",
+   "jp": "iyaku",
+   "ko": "의역",
+   "kr": "euiyeok"
+  },
+  {
+   "id": 921,
+   "vi": "sự mơ hồ",
+   "en": "ambiguity",
+   "ja": "曖昧さ",
+   "jp": "aimai sa",
+   "ko": "모호함",
+   "kr": "mohoham"
+  },
+  {
+   "id": 922,
+   "vi": "văn phong",
+   "en": "prose style",
+   "ja": "文体",
+   "jp": "buntai",
+   "ko": "문체",
+   "kr": "munche"
+  },
+  {
+   "id": 923,
+   "vi": "cách diễn giải",
+   "en": "interpretation",
+   "ja": "解釈",
+   "jp": "kaishaku",
+   "ko": "해석",
+   "kr": "haeseok"
+  }
  ]
 ]

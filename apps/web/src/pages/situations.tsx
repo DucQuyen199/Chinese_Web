@@ -1,3 +1,6 @@
+import { SituationImage } from '../components/study';
+import { ReadCheck } from '../components/readCheck';
+import { matchesAnswer } from '../grading';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Headphones, Mic, PenLine } from 'lucide-react';
@@ -39,8 +42,8 @@ function Lesson({ user, lang, id }: { user: string; lang: Code; id: number }) {
   const index = position % 4;
   const completed = (m: number) => lines.filter((_, n) => marks[mark(id, m, n)]).length;
   const count = modes.reduce((total, _, m) => total + completed(m), 0);
-  const base = '/chuyen-de/' + lang + '/' + course.slug + '/';
-  const home = courses[lang][2] + '#chuyen-de';
+  const base = '/situations/' + lang + '/' + course.slug + '/';
+  const home = courses[lang][2] + '#situations';
   function pass() {
     const k = mark(id, skill, index);
     setMarks(old => ({ ...old, [k]: true }));
@@ -50,10 +53,11 @@ function Lesson({ user, lang, id }: { user: string; lang: Code; id: number }) {
     <article className="situ">
       <Link to={home}><ArrowLeft size={16} /> {courses[lang][0]} · Khóa giao tiếp</Link>
       <header>
+        <SituationImage slug={course.slug} unit={unit} size={84} />
         <small>{course.title} · Bài {unit + 1}/4</small>
         <h1>{course.units[unit]}</h1>
         <progress max={16} value={count} aria-label="Tiến độ bài" />
-        <p role="status">{count}/16 hoạt động · {warning ? 'Chưa lưu được trên thiết bị' : sync}</p>
+        <p role="status">{count}/16 hoạt động{warning ? ' · Chưa lưu được trên thiết bị' : sync && ' · ' + sync}</p>
       </header>
       <div className="situ-tabs">
         {modes.map(([name, Icon], m) => (
@@ -134,9 +138,10 @@ function Exercise({ lang, lines, skill, index, pass }: {
             onClick={() => { setAnswer(text); check(text === line.vi); }}>{text}</button>
         ))}
       </div>}
-      {skill === 1 && result !== 'right' && <RecordVoice done={() => check(true)} />}
+      {skill === 1 && result !== 'right' && <RecordVoice text={line[lang]} lang={lang} done={() => check(true)} />}
+      {skill === 2 && <ReadCheck text={line[lang]} lang={lang} />}
       {skill === 3 && <>
-        <form onSubmit={e => { e.preventDefault(); check(clean(answer) === clean(line[lang])); }}>
+        <form onSubmit={e => { e.preventDefault(); check(matchesAnswer(answer, line[lang], lang)); }}>
           <input aria-label="Câu trả lời" autoComplete="off" lang={lang} value={answer}
             placeholder={'Viết bằng ' + courses[lang][0].toLowerCase()}
             onChange={e => { setAnswer(e.target.value); setResult(undefined); }} />
@@ -145,7 +150,7 @@ function Exercise({ lang, lines, skill, index, pass }: {
         <details><summary>Xem câu mẫu</summary><b lang={lang}>{line[lang]}</b></details>
       </>}
       <p role="status">{result === 'right' ? <><CheckCircle2 size={18} />
-        {skill === 1 ? 'Đã nghe lại và tự đối chiếu.' : 'Chính xác!'} {line[lang]}</> :
+        {skill === 1 ? 'Đọc đúng nội dung!' : 'Chính xác!'} {line[lang]}</> :
         result === 'wrong' ? 'Chưa khớp với câu mẫu. Hãy thử lại.' : ''}</p>
     </section>
   );

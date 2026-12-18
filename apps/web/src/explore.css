@@ -126,7 +126,7 @@
   object-fit: cover;
   width: 42%;
   height: 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 23%);
+  mask-image: var(--banner-fade);
   z-index: -1;
 }
 .ex-page {

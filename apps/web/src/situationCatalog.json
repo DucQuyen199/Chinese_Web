@@ -1,6 +1,6 @@
 [
   {
-    "slug": "du-lich",
+    "slug": "travel",
     "title": "Du lịch tự túc",
     "goal": "Chủ động đặt chỗ, tìm đường và thay đổi kế hoạch.",
     "icon": "1f686",
@@ -12,7 +12,7 @@
     ]
   },
   {
-    "slug": "am-thuc",
+    "slug": "food",
     "title": "Ăn uống và gọi món",
     "goal": "Đặt bàn, tùy chỉnh món và thanh toán tại quán.",
     "icon": "1f35c",
@@ -24,7 +24,7 @@
     ]
   },
   {
-    "slug": "mua-sam",
+    "slug": "shopping",
     "title": "Mua sắm thông minh",
     "goal": "Thử đồ, so sánh giá, đổi hàng và nhận bưu kiện.",
     "icon": "1f6cd",
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "slug": "cong-viec",
+    "slug": "work",
     "title": "Giao tiếp công sở",
     "goal": "Trao đổi lịch, tài liệu và tiến độ với đồng nghiệp.",
     "icon": "1f4bc",
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "slug": "nha-o",
+    "slug": "housing",
     "title": "Nhà ở và dịch vụ",
     "goal": "Xem nhà, sắp xếp lịch sửa chữa và giao nhận.",
     "icon": "1f3e0",
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "slug": "ban-be",
+    "slug": "friends",
     "title": "Kết nối bạn bè",
     "goal": "Mời bạn, thương lượng thời gian và giữ liên lạc.",
     "icon": "1f91d",

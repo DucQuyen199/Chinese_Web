@@ -1,7 +1,8 @@
+import { Greeting } from '../components/greeting';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Headphones, Mic, PenLine, Volume2 } from 'lucide-react';
-import { Pic } from '../components/study';
+import { Pic, SituationImage } from '../components/study';
 import { codes, courses, worldLessons } from '../worldProgress';
 import { starts } from '../courseData';
 import catalog from '../situationCatalog.json';
@@ -18,10 +19,7 @@ const skills = [
 
 export function HomeIntro({ member }: { member: boolean }) {
   return (
-    <section className="home-intro">
-      <div>
-        <small>HANLEARN · NGOẠI NGỮ CHO NGƯỜI VIỆT</small>
-        <h1>Học ngoại ngữ qua<br /><em>chuyện hằng ngày</em></h1>
+    <Greeting mode="home">
         <p>Gọi một ly trà, đổi vé tàu hay hẹn lại giờ họp. Với HanLearn, bạn có thể học theo trình độ
           hoặc chọn ngay tình huống mình cần, với lời giải thích bằng tiếng Việt.</p>
         <div className="home-actions">
@@ -32,9 +30,7 @@ export function HomeIntro({ member }: { member: boolean }) {
           )}
           <a href="#listen"><Volume2 size={18} /> Nghe thử</a>
         </div>
-      </div>
-      <img src="/panda.webp" alt="" width="840" height="560" />
-    </section>
+    </Greeting>
   );
 }
 
@@ -67,8 +63,8 @@ export function HomeGuide({ member }: { member: boolean }) {
               ))}
             </div>
             {course.units.map((title, i) => (
-              <Link key={title} to={'/chuyen-de/' + lang + '/' + course.slug + '/' + (i + 1)}>
-                <small>0{i + 1}</small>{title}<ArrowRight size={17} />
+              <Link key={title} to={'/situations/' + lang + '/' + course.slug + '/' + (i + 1)}>
+                <SituationImage slug={course.slug} unit={i} />{title}<ArrowRight size={17} />
               </Link>
             ))}
             {!member && <p>Đăng nhập để mở bài đã chọn và lưu tiến độ.</p>}

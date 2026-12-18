@@ -20,9 +20,9 @@
     { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Tiếng Trung", "url": "/tieng-trung", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Tiếng Nhật", "url": "/tieng-nhat", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Tiếng Anh", "url": "/tieng-anh", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Tiếng Hàn", "url": "/tieng-han", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Tiếng Trung", "url": "/chinese", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tiếng Nhật", "url": "/japanese", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tiếng Anh", "url": "/english", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tiếng Hàn", "url": "/korean", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

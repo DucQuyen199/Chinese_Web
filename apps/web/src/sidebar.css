@@ -169,7 +169,7 @@
   .language-catalog .study-welcome > div { padding: 16px; width: 100%; }
   .language-catalog .study-welcome img {
     position: static;
-    mask-image: none;
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.6), black 85%);
     width: 100%;
     height: clamp(156px, 49vw, 290px);
     object-position: center 40%;
@@ -347,9 +347,9 @@
   .hn-head .study-sidebar[data-compact="true"] nav > a[aria-current]::after { display: none; }
 }
 
-/* Keep navigation, dashboard and learning pages within the same desktop frame. */
+/* One desktop frame for all routes, including fixed side panels. */
 @media (min-width: 1024px) {
-  #root:has(main > .hn-board, main:is(.study-content, .wl-course, .hl-school, .ex-page, .language-catalog, .hsk-catalog)) {
+  #root {
     --study-max: 2560px;
     --study-gutter: clamp(20px, 1.8vw, 46px);
     box-sizing: border-box;
@@ -358,13 +358,23 @@
     & .study-sidebar {
       left: max(0px, (100% - var(--study-max)) / 2);
     }
-    & :is(.hn-row, main:not(.lesson-content), .sf-columns, .sf-bottom) {
+    & :is(.hn-row, main:not(.lesson-content), .passport > header, .sf-columns, .sf-bottom) {
       width: calc(100% - 2 * var(--study-gutter));
       max-width: none;
       margin-inline: auto;
     }
   }
-  #root main.hl-school { padding-inline: 0; }
+  #root :is(main.hl-school, main.hn-admin, .passport) { padding-inline: 0; }
+  #root :is(.hn-body, .hn-admin) > .page-stack {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  #root .passport > main > section {
+    padding-inline: max(36px, calc(50% - 275px));
+  }
+  #root .passport aside img { max-width: 660px; }
+  .world .wl-home .home-intro img { max-height: 520px; }
   #root :is(.wl-course .wl-guide, .study-content .situ, .study-content .review-page) {
     max-width: none;
     min-width: 0;
@@ -402,9 +412,6 @@
   .hn-board .hn-hero > div { padding-left: clamp(36px, 2vw, 52px); }
 }
 
-@media (min-width: 1024px) {
-  .hn-space .personal-content { width: min(1480px, 95%); }
-}
 .personal-content .page-stack { gap: 22px; }
 .personal-content .page-header {
   background: linear-gradient(115deg, var(--paper), var(--soft));
@@ -575,7 +582,8 @@
     margin-inline-start: auto;
   }
   #root:has(.word-panel[open]) .hn-head .word-toggle { display: none; }
-  .word-panel { right: max(0px, (100% - var(--study-max, 100%)) / 2); }
+  .word-panel { right: max(0px, (100% - var(--study-max, 100%)) / 2); border-left: none; }
+  .word-inner { background: linear-gradient(var(--border), var(--border)) left 0 top 74px / 1px calc(100% - 74px) no-repeat; }
 }
 @media (max-width: 1439px) {
   html:has(.word-panel[open]) { overflow: hidden; }
@@ -655,3 +663,53 @@
   .hn-head .study-sidebar[data-compact="true"] .account-menu :is(summary strong, summary > svg) { display: none; }
   .hn-head .study-sidebar[data-compact="true"] .account-menu .hn-menu { right: auto; width: 225px; }
 }
+
+.read-check, .practice-playback {
+  margin: 12px auto;
+  width: min(100%, 580px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.read-check > button, .practice-playback > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #b63826;
+  color: white;
+  gap: 8px;
+}
+.read-check > button[aria-pressed=true] { background: #17614f; color: white; }
+.read-check > small { display: block; margin: 8px auto; font-size: 13px; font-weight: 400; letter-spacing: normal; }
+.practice-playback summary { cursor: pointer; font-weight: 650; }
+.practice-playback audio { display: block; max-width: 100%; margin: 10px auto; }
+.type-hanzi { display: flex; flex-wrap: wrap; gap: 8px; width: min(100%, 540px); margin: 8px auto; }
+.hl-school .type-hanzi input { flex: 1; min-width: 0; }
+.type-hanzi p { flex-basis: 100%; }
+#root main [data-correct="false"] { color: #b63826; font-weight: 650; }
+#root main [data-correct="true"] { color: #157252; font-weight: 650; }
+.dark #root main [data-correct="false"] { color: #ffab93; }
+.dark #root main [data-correct="true"] { color: #67e5b4; }
+.read-passage { margin-block: 14px; }
+.read-passage summary { cursor: pointer; font-weight: 650; }
+.read-passage > div:first-of-type { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.read-passage > div:first-of-type button { border: 1px solid var(--border, #ccd8d8); border-radius: 10px; padding: 8px 14px; }
+.read-passage > div:first-of-type button[aria-pressed=true] { background: #b63826; color: white; }
+
+/* Let the illustration gradually emerge beneath the copy. */
+:root {
+  --banner-fade: linear-gradient(to right, transparent, rgb(0 0 0 / 0.06) 18%, rgb(0 0 0 / 0.38) 36%, rgb(0 0 0 / 0.82) 58%, rgb(0 0 0 / 0.97) 80%, black);
+}
+@media (min-width: 801px) {
+  #root :is(.home-intro, .study-welcome, .hn-hero) > img {
+    width: 130%;
+    max-width: none;
+    min-width: 0;
+    justify-self: end;
+    pointer-events: none;
+  }
+  :is(.home-intro, .hn-hero) > div { z-index: 1; }
+  .hl-school .hl-cover-intro > img { width: 54%; z-index: -1; }
+}
+.hn-hero > svg.wl-art { mask-image: var(--banner-fade); }

@@ -1,3 +1,5 @@
+import { ReadCheck, ReadPassage } from '../components/readCheck';
+import { matchesAnswer } from '../grading';
 import { SituationList } from '../components/situationList';
 import { CatalogLinks, CatalogSections } from '../components/catalogSections';
 import dialogData from '../dialogs.json';
@@ -212,21 +214,21 @@ function AudioButton({ lang, card, slow = false }: { lang: Lang; card: Record<La
 }
 const routes: Record<string, string> = {
   '': '',
-  tq: 'tong-quan',
-  bai: 'bai-hoc',
-  chu: 'bang-chu',
-  tu: 'so-tu',
-  on: 'on-tap',
-  dict: 'tu-dien',
-  practice: 'ky-nang',
-  topics: 'chu-de',
-  dialogue: 'hoi-thoai',
-  hoc: 'hoc-tu',
-  nghe: 'luyen-nghe',
-  noi: 'luyen-noi',
-  doc: 'luyen-doc',
-  viet: 'luyen-viet',
-  thi: 'kiem-tra',
+  tq: 'overview',
+  bai: 'lessons',
+  chu: 'alphabet',
+  tu: 'wordbook',
+  on: 'review',
+  dict: 'dictionary',
+  practice: 'skills',
+  topics: 'topics',
+  dialogue: 'dialogues',
+  hoc: 'vocabulary',
+  nghe: 'listening',
+  noi: 'speaking',
+  doc: 'reading',
+  viet: 'writing',
+  thi: 'quiz',
 };
 const skills = [
   ['hoc', 'Từ vựng', BookOpen],
@@ -252,10 +254,10 @@ function LanguageCatalog({ lang, user }: { lang: Lang; user: string }) {
   const active = levels[selected];
   const media = '/course-media/' + lang + '-';
   const tools = [
-    ['Bảng chữ', 'bang-chu', '1f524', 'Nghe và đọc từng âm'],
-    ['Từ điển', 'tu-dien', '1f4d5', 'Tra từ và cách đọc'],
-    ['Hội thoại', 'hoi-thoai', '1f4ac', 'Luyện nói theo tình huống'],
-    ['Ôn tập', 'on-tap', '1f4da', 'Ôn lại từ đã học'],
+    ['Bảng chữ', 'alphabet', '1f524', 'Nghe và đọc từng âm'],
+    ['Từ điển', 'dictionary', '1f4d5', 'Tra từ và cách đọc'],
+    ['Hội thoại', 'dialogues', '1f4ac', 'Luyện nói theo tình huống'],
+    ['Ôn tập', 'review', '1f4da', 'Ôn lại từ đã học'],
   ];
   return (
     <div className="study-home">
@@ -267,7 +269,7 @@ function LanguageCatalog({ lang, user }: { lang: Lang; user: string }) {
             <h1>Học {name.replace('Tiếng', 'tiếng')}<br /><em lang={lang}>{greeting}</em></h1>
             <p>{introductions[lang]}</p>
             <div>
-              <Link className="study-btn" to={href + '/bai-hoc/' + (resume ? last + 1 : 1)}>
+              <Link className="study-btn" to={href + '/lessons/' + (resume ? last + 1 : 1)}>
                 {resume ? 'Tiếp tục học' : 'Bắt đầu bài 1'} <ArrowRight size={18} />
               </Link>
               <Link className="study-outline" to="#levels">Chọn trình độ</Link>
@@ -277,21 +279,21 @@ function LanguageCatalog({ lang, user }: { lang: Lang; user: string }) {
         </section>
         <CatalogLinks />
         <section id="levels">
-          <h2>Chọn trình độ <Link to={href + '?lo-trinh=1'}>Tất cả {lessons.length} bài <ArrowRight size={16} /></Link></h2>
+          <h2>Chọn trình độ <Link to={href + '?roadmap=1'}>Tất cả {lessons.length} bài <ArrowRight size={16} /></Link></h2>
           <div className="catalog-levels">
             {levels.map((level, index) => {
               const first = level.stages[0];
               const count = level.stages.length * 6;
               return (
                 <article key={level.code}>
-                  <img src={media + (index + 1) + '.webp'} alt="" width="768" height="512" />
+                  <img src={media + (index + 1) + '.webp'} loading="lazy" decoding="async" alt="" width="768" height="384" />
                   <div>
                     <h3>{levelLabel(lang, level)} <small>{count} bài</small></h3>
                     <b>{level.name} · Bài {first * 6 + 1}–{first * 6 + count}</b>
                     <p>{level.about}</p>
                     <footer>
                       <a href="#syllabus" onClick={() => setSelected(index)}>Xem nội dung</a>
-                      <Link to={href + '?chang=' + (first + 1)}>Vào học <ArrowRight size={16} /></Link>
+                      <Link to={href + '?stage=' + (first + 1)}>Vào học <ArrowRight size={16} /></Link>
                     </footer>
                   </div>
                 </article>
@@ -323,7 +325,7 @@ function LanguageCatalog({ lang, user }: { lang: Lang; user: string }) {
                 {lessons.slice(stage * 6, stage * 6 + 6).map((lesson, i) => {
                   const id = stage * 6 + i;
                   return (
-                    <Link key={id} to={href + '/bai-hoc/' + (id + 1)}>
+                    <Link key={id} to={href + '/lessons/' + (id + 1)}>
                       <Pic id={lessonIcons[id]} size={28} />
                       <span><b>{id + 1}. {lesson.title}</b><small lang={lang}>{lesson.cards[0][lang]}</small></span>
                       {progress.scores[id] === 6 ? <CheckCircle2 size={17} /> : <ArrowRight size={16} />}
@@ -431,18 +433,18 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
           0,
           lessons.findIndex((_, j) => state.scores[j] !== 6),
         );
-  const picked = Number(params.get('chang'));
+  const picked = Number(params.get('stage'));
   const stage = Number.isInteger(picked) && picked >= 1 && picked <= stages.length ? picked - 1 : Math.floor(next / 6);
   const level = levelOfStage(lang, stage);
   const link = (j: number, mode = 'hoc', n = 0) =>
-    href + '/' + (routes[mode] || 'hoc-tu') + '/' + (j + 1) + (n ? '?the=' + n : '');
+    href + '/' + (routes[mode] || 'vocabulary') + '/' + (j + 1) + (n ? '?card=' + n : '');
   const skill = skills.find(([id]) => id === page);
   const mode = skill?.[0] || 'hoc';
   const nextSkill = skills[skills.findIndex(([key]) => key === mode) + 1];
   function mark(type: string) {
     set((old) => ({ ...old, skills: Array.from(new Set([...(old.skills || []), type + '-' + card!.id])) }));
   }
-  const pos = Number(params.get('the') || 0);
+  const pos = Number(params.get('card') || 0);
   const index = Number.isInteger(pos) && pos >= 0 && pos < 6 ? pos : 0;
   const card = lesson?.cards[index];
   useEffect(() => {
@@ -474,9 +476,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             {done}/{lessons.length} bài hoàn thành
           </b>
           <progress value={done} max={lessons.length} />
-          <span className="wl-sync" role="status">
-            {sync}
-          </span>
+          {sync && <span className="wl-sync" role="status">{sync}</span>}
         </div>
       </header>
       {error && <p role="alert">Không lưu được tiến độ. Hãy kiểm tra quyền lưu trữ của trình duyệt.</p>}
@@ -499,10 +499,10 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
       ) : lesson && card ? (
         <section>
           <div className="wl-flex">
-            <Link className="wl-back" to={href + '/' + routes[mode] + '?chang=' + (Math.floor(i / 6) + 1)}>
+            <Link className="wl-back" to={href + '/' + routes[mode] + '?stage=' + (Math.floor(i / 6) + 1)}>
               <ArrowLeft size={16} /> Tất cả bài học
             </Link>
-            <Link className="wl-back" to={href + '/bai-hoc/' + (i + 1)}>
+            <Link className="wl-back" to={href + '/lessons/' + (i + 1)}>
               <BookOpen size={16} /> Xem bài chi tiết
             </Link>
           </div>
@@ -560,6 +560,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                   <Writing card={card} lang={lang} pass={() => mark('viet')} />
                 ) : (
                   <>
+                    <div className="wl-topic-label"><Pic id={lessonIcons[i]} size={36} />{lesson.title}</div>
                     <h3 lang={lang}>{card[lang]}</h3>
                     {roman(card, lang) && <em>{roman(card, lang)}</em>}
                     <p>{card.vi}</p>
@@ -567,7 +568,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                       <AudioButton lang={lang} card={card} />
                       <AudioButton lang={lang} card={card} slow />
                     </div>
-                    {page === 'noi' && <Speaking pass={() => mark('noi')} />}
+                    {page === 'noi' && <Speaking card={card} lang={lang} pass={() => mark('noi')} />}
                   </>
                 )}
                 <div className="wl-flex">
@@ -633,7 +634,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     hoc: 'Nghe phát âm, đọc từ và ghi nhớ ví dụ.',
                     nghe: 'Nghe ở hai tốc độ và chọn nghĩa tiếng Việt phù hợp.',
                     doc: 'Đọc từ hoặc câu và chọn nghĩa trước khi xem phiên âm.',
-                    noi: 'Nghe câu mẫu, ghi âm và tự đối chiếu.',
+                    noi: 'Nghe mẫu, đọc thành tiếng và kiểm tra nội dung.',
                     viet: 'Đọc nghĩa tiếng Việt và viết lại bằng ngôn ngữ đang học.',
                     thi: 'Làm đúng 6 câu để hoàn thành bài.',
                   }[skill[0]]
@@ -672,7 +673,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     key={lv.code}
                     role="tab"
                     replace
-                    to={'?chang=' + (target + 1)}
+                    to={'?stage=' + (target + 1)}
                     aria-selected={n === level}
                     aria-current={n === level ? 'true' : undefined}
                   >
@@ -702,7 +703,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                     key={title}
                     role="tab"
                     replace
-                    to={'?chang=' + (s + 1)}
+                    to={'?stage=' + (s + 1)}
                     aria-selected={s === stage}
                     aria-current={s === stage ? 'true' : undefined}
                     title={title}
@@ -727,7 +728,7 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
                   <Link
                     key={j}
                     className={doneHere ? 'is-done' : ''}
-                    to={skill ? link(j, mode) : href + '/bai-hoc/' + (j + 1)}
+                    to={skill ? link(j, mode) : href + '/lessons/' + (j + 1)}
                   >
                     <Pic id={lessonIcons[j] || stageIcons[stage]} size={40} />
                     <small>
@@ -761,14 +762,14 @@ function Course({ lang, storage }: { lang: Lang; storage: string }) {
             </div>
             <div className="wl-flex wl-pager">
               {stage > 0 ? (
-                <Link replace to={'?chang=' + stage}>
+                <Link replace to={'?stage=' + stage}>
                   <ArrowLeft size={16} /> Chặng {stage}
                 </Link>
               ) : (
                 <span />
               )}
               {stage < stages.length - 1 && (
-                <Link replace to={'?chang=' + (stage + 2)}>
+                <Link replace to={'?stage=' + (stage + 2)}>
                   Chặng {stage + 2} <ArrowRight size={16} />
                 </Link>
               )}
@@ -789,8 +790,11 @@ const stages = [
   'Thói quen và cuộc sống',
   'Dịch vụ và giải trí',
   'Sự nghiệp và tương lai',
+  'Thương lượng và cộng đồng',
+  'Phân tích và phản biện',
+  'Hàm ý và sắc thái',
 ].slice(0, Math.ceil(lessons.length / 6));
-const stageIcons = ['1f44b', '2615', '1f4bc', '1f3e0', '2708', '1f4c5', '1f3c3', '1f393'];
+const stageIcons = ['1f44b', '2615', '1f4bc', '1f3e0', '2708', '1f4c5', '1f3c3', '1f393', '1f91d', '1f50d', '1f3a8'];
 /** One picture per lesson, in lesson order (like the HSK lesson cards). */
 const lessonIcons = [
   '1f44b', '1f91d', '1f3e1', '1f9d1-200d-1f91d-200d-1f9d1', '1f522', '23f0',
@@ -801,6 +805,9 @@ const lessonIcons = [
   '1f305', '1f4c6', '1f341', '1f3a8', '1f9cd', '1f604',
   '1f3e6', '1f471', '1f3c3', '1f431', '1f38a', '1f381',
   '1f454', '2709', '1f4bb', '1f37d', '26a0', '1f31f',
+  '23f0', '1f4bb', '1f4bc', '1f4e6', '1f68c', '1f5fa',
+  '1f522', '1f4c8', '1f393', '1f3e6', '1f3eb', '1f50d',
+  '1f91d', '1f604', '1f30a', '1f4da', '2709', '1f3a8',
 ];
 const skillNames: Record<string, string> = { hoc: 'Từ vựng', nghe: 'Nghe', noi: 'Nói', doc: 'Đọc', viet: 'Viết' };
 const scriptHint: Record<Lang, string> = {
@@ -869,6 +876,7 @@ function Reading({ lang, i, reading }: { lang: Lang; i: number; reading: Detail[
     <div className="wl-reading">
       <div className="wl-reading-text">
         <p lang={lang}>{text}</p>
+        <ReadPassage key={text} text={text} lang={lang} />
         <div className="wl-controls">
           <AudioButton lang={lang} card={spoken(-1 - i, text)} />
           <AudioButton lang={lang} card={spoken(-1 - i, text)} slow />
@@ -948,10 +956,11 @@ function LessonGuide({
   );
   return (
     <article className="wl-guide">
-      <Link className="wl-back" to={back + '?chang=' + (Math.floor(i / 6) + 1)}>
+      <Link className="wl-back" to={back + '?stage=' + (Math.floor(i / 6) + 1)}>
         <ArrowLeft size={16} /> Tất cả bài học
       </Link>
       <header>
+        <span className="wl-topic-art"><Pic id={lessonIcons[i]} size={64} /></span>
         <small>
           Bài {i + 1}/{lessons.length} · {levelLabel(lang, worldLevels[lang][levelOfStage(lang, Math.floor(i / 6))])} ·{' '}
           {stages[Math.floor(i / 6)]}
@@ -1040,7 +1049,7 @@ function LessonGuide({
           <aside className="wl-culture">{detail.c}</aside>
         </section>
       )}
-      <section id="bai-tap">
+      <section id="exercises">
         {heading('Bài tập')}
         <p className="wl-hint">Làm bài tập ngay trên trang để ghi nhớ từ và mẫu câu của bài.</p>
         <Drills key={i} lang={lang} i={i} best={state.drills || {}} onDrill={onDrill} />
@@ -1071,14 +1080,14 @@ function LessonGuide({
       </section>
       <nav className="wl-flex wl-pager">
         {i > 0 ? (
-          <Link to={back + '/bai-hoc/' + i}>
+          <Link to={back + '/lessons/' + i}>
             <ArrowLeft size={16} /> Bài {i}: {lessons[i - 1].title}
           </Link>
         ) : (
           <span />
         )}
         {i < lessons.length - 1 && (
-          <Link to={back + '/bai-hoc/' + (i + 2)}>
+          <Link to={back + '/lessons/' + (i + 2)}>
             Bài {i + 2}: {lessons[i + 1].title} <ArrowRight size={16} />
           </Link>
         )}
@@ -1109,14 +1118,14 @@ function Overview({
   const target = resume ? link(next, state.mode || 'hoc', state.step) : link(next);
   const metrics = [
     ['Bài hoàn thành', done + '/' + lessons.length, pct + '% lộ trình', '1f3af', href],
-    ['Thẻ đã luyện', String(learned), 'trên ' + all.length + ' thẻ học', '1f4da', href + '/hoc-tu'],
-    ['Từ đã lưu', String(state.saved.length), 'Xem sổ từ', '1f4dd', href + '/so-tu'],
+    ['Thẻ đã luyện', String(learned), 'trên ' + all.length + ' thẻ học', '1f4da', href + '/vocabulary'],
+    ['Từ đã lưu', String(state.saved.length), 'Xem sổ từ', '1f4dd', href + '/wordbook'],
     [
       'Điểm kiểm tra',
       scores.length ? avg.toFixed(1) + '/6' : '—',
       scores.length + ' bài đã làm',
       '1f31f',
-      href + '/kiem-tra',
+      href + '/quiz',
     ],
   ];
   const recent = [...scores].sort((a, b) => b[0] - a[0]).slice(0, 5);
@@ -1134,7 +1143,7 @@ function Overview({
           </small>
           <h2>Chào {userName || 'bạn'}!</h2>
         </div>
-        <Link to={href + '/on-tap'}>
+        <Link to={href + '/review'}>
           <RotateCcw size={17} /> Ôn tập
         </Link>
       </div>
@@ -1168,7 +1177,7 @@ function Overview({
               ? 'Bạn đã hoàn thành toàn bộ lộ trình sơ cấp!'
               : 'Còn ' + (lessons.length - done) + ' bài để hoàn thành lộ trình sơ cấp.'}
           </p>
-          <Link to={href + '/on-tap'}>
+          <Link to={href + '/review'}>
             <Flame size={16} /> Ôn tập · {state.saved.length} từ đã lưu <ArrowRight size={16} />
           </Link>
         </section>
@@ -1188,19 +1197,19 @@ function Overview({
           <section className="hn-panel">
             <h2>
               Luyện tập{' '}
-              <Link to={href + '/ky-nang'}>
+              <Link to={href + '/skills'}>
                 Kỹ năng <ArrowRight size={16} />
               </Link>
             </h2>
             <div className="hn-shortcuts">
               {(
                 [
-                  ['Nghe', 'luyen-nghe', '1f3a7'],
-                  ['Nói', 'luyen-noi', '1f399'],
-                  ['Viết', 'luyen-viet', '270d'],
-                  ['Đọc', 'luyen-doc', '1f4d6'],
-                  ['Bảng chữ', 'bang-chu', '1f524'],
-                  ['Từ điển', 'tu-dien', '1f4d6'],
+                  ['Nghe', 'listening', '1f3a7'],
+                  ['Nói', 'speaking', '1f399'],
+                  ['Viết', 'writing', '270d'],
+                  ['Đọc', 'reading', '1f4d6'],
+                  ['Bảng chữ', 'alphabet', '1f524'],
+                  ['Từ điển', 'dictionary', '1f4d6'],
                 ] as const
               ).map(([t, url, pic]) => (
                 <Link key={url} to={href + '/' + url}>
@@ -1220,7 +1229,7 @@ function Overview({
             {stages.map((title, s) => {
               const n = lessons.slice(s * 6, s * 6 + 6).filter((_, k) => state.scores[s * 6 + k] === 6).length;
               return (
-                <Link key={title} className="hn-line" to={href + '?chang=' + (s + 1)}>
+                <Link key={title} className="hn-line" to={href + '?stage=' + (s + 1)}>
                   <Pic id={stageIcons[s]} />
                   <div>
                     <strong>
@@ -1249,14 +1258,14 @@ function Overview({
                 </b>
               </Link>
             ))}
-            <Link className="hn-line" to={href + '/kiem-tra'}>
+            <Link className="hn-line" to={href + '/quiz'}>
               <Pic id="1f3a7" size={23} />
               Kiểm tra
               <b>
                 {done}/{lessons.length}
               </b>
             </Link>
-            <Link className="hn-line" to={href + '/bai-hoc/' + (next + 1) + '#bai-tap'}>
+            <Link className="hn-line" to={href + '/lessons/' + (next + 1) + '#exercises'}>
               <Pic id="1f3af" size={23} />
               Bài tập đã làm đủ 3 dạng
               <b>
@@ -1303,6 +1312,7 @@ function Comprehension({ lang, card, cards, listening, pass }: {
     <>
       <p>{listening ? 'Nghe và chọn nghĩa tiếng Việt.' : 'Đọc và chọn nghĩa tiếng Việt.'}</p>
       {(!listening || correct) && <h3 lang={lang}>{card[lang]}</h3>}
+      {!listening && <ReadCheck text={card[lang]} lang={lang} />}
       {correct && roman(card, lang) && <em>{roman(card, lang)}</em>}
       {(listening || correct) && (
         <div className="wl-controls">
@@ -1326,14 +1336,14 @@ function Comprehension({ lang, card, cards, listening, pass }: {
   );
 }
 
-function Speaking({ pass }: { pass: () => void }) {
+function Speaking({ card, lang, pass }: { card: Card; lang: Lang; pass: () => void }) {
   const [done, set] = useState(false);
   return (
     <div className="wl-record">
       {done ? (
-        <b>Đã luyện nói câu này.</b>
+        <b>✓ Đọc đúng nội dung câu mẫu.</b>
       ) : (
-        <RecordVoice
+        <RecordVoice text={card[lang]} lang={lang}
           done={() => {
             set(true);
             pass();
@@ -1347,7 +1357,7 @@ function Speaking({ pass }: { pass: () => void }) {
 function Writing({ card, lang, pass }: { card: Card; lang: Lang; pass: () => void }) {
   const [value, write] = useState('');
   const [status, set] = useState('');
-  const ok = clean(value) === clean(card[lang]);
+  const ok = matchesAnswer(value, card[lang], lang);
   return (
     <form
       onSubmit={(e) => {
@@ -2018,8 +2028,8 @@ function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onSco
                 <strong>{a[lang]}</strong>
                 <p>{a.vi}</p>
                 <div className="wl-controls">
-                  <Link to={base + '/bai-hoc/' + (i + 1)}>Xem bài →</Link>
-                  <Link to={base + '/hoi-thoai?unit=' + (i + 1)}>Hội thoại →</Link>
+                  <Link to={base + '/lessons/' + (i + 1)}>Xem bài →</Link>
+                  <Link to={base + '/dialogues?unit=' + (i + 1)}>Hội thoại →</Link>
                 </div>
               </article>
             );
@@ -2028,7 +2038,7 @@ function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onSco
       </section>
     );
   if (practice) {
-    const url = base + '/ky-nang?unit=' + unit;
+    const url = base + '/skills?unit=' + unit;
     return (
       <section>
         <h2>Kỹ năng</h2>
@@ -2038,7 +2048,7 @@ function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onSco
             <Link className="wl-back" to={url}>
               ← Chọn kỹ năng
             </Link>
-            <Link className="wl-back" to={base + '/bai-hoc/' + unit}>Xem bài chi tiết</Link>
+            <Link className="wl-back" to={base + '/lessons/' + unit}>Xem bài chi tiết</Link>
             <h3>{exercise === 'listen' ? 'Luyện nghe' : 'Luyện đọc'}</h3>
             <Quiz
               key={unit + exercise}
@@ -2054,10 +2064,10 @@ function ExploreWorld({ lang, page, onScore }: { lang: Lang; page: string; onSco
           <div className="wl-tiles">
             {(
               [
-                [Headphones, 'Luyện nghe', 'Nghe và chọn nghĩa đúng', base + '/luyen-nghe/' + unit],
-                [Mic, 'Luyện nói', 'Nghe mẫu và ghi âm', base + '/luyen-noi/' + unit],
-                [BookOpen, 'Luyện đọc', 'Đọc và chọn nghĩa đúng', base + '/luyen-doc/' + unit],
-                [PenLine, 'Luyện viết', 'Viết lại từ và câu', base + '/luyen-viet/' + unit],
+                [Headphones, 'Luyện nghe', 'Nghe và chọn nghĩa đúng', base + '/listening/' + unit],
+                [Mic, 'Luyện nói', 'Nghe mẫu và ghi âm', base + '/speaking/' + unit],
+                [BookOpen, 'Luyện đọc', 'Đọc và chọn nghĩa đúng', base + '/reading/' + unit],
+                [PenLine, 'Luyện viết', 'Viết lại từ và câu', base + '/writing/' + unit],
               ] as const
             ).map(([Icon, title, desc, to]) => (
               <Link key={title} to={to}>

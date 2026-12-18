@@ -252,7 +252,7 @@ export function SearchPage() {
             <Link
               key={r.index + '-' + r.item}
               className="hn-line"
-              to={'/hoc?level=' + level + '&lesson=' + lesson + '&item=' + r.item}
+              to={'/learn?level=' + level + '&lesson=' + lesson + '&item=' + r.item}
             >
               <div>
                 <strong>{r.title}</strong>

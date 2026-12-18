@@ -20,11 +20,11 @@ export function LandingPage() {
   const user = useAuthStore((s) => s.user);
   let last = '';
   try {
-    last = localStorage.getItem('hanlearn-hsk-v1-' + (user?.id || 'guest') + '-last') || '';
+    last = localStorage.getItem('hanlearn-hsk-v1-' + (user?.id || 'guest') + '-last')?.replace(/^\/hoc\?/, '/learn?') || '';
   } catch {
     /* Storage may be unavailable. */
   }
-  const resume = last.startsWith('/hoc?');
+  const resume = last.startsWith('/learn?');
   const [playing, setPlaying] = useState(-1);
   const [daily, setDaily] = useState(Math.floor(Date.now() / 86400000) % samples.length);
   const [attempt, setAttempt] = useState('');
@@ -49,7 +49,7 @@ export function LandingPage() {
                 : 'Đăng nhập để học 150 bài HSK và luyện đủ 4 kỹ năng.'}
             </p>
             <div>
-              <Link className="study-btn" to={resume ? last : '/hoc?level=1&lesson=1'}>
+              <Link className="study-btn" to={resume ? last : '/learn?level=1&lesson=1'}>
                 {resume ? 'Tiếp tục học' : 'Bắt đầu bài 1'} <ArrowRight size={19} />
               </Link>
               <Link className="study-outline" to="#levels">
@@ -68,13 +68,13 @@ export function LandingPage() {
         <section id="levels">
           <h2>
             Chọn trình độ{' '}
-            <Link to="/hoc">
+            <Link to="/learn">
               Tất cả 150 bài <ChevronRight size={16} />
             </Link>
           </h2>
           <div className="hl-covers">
             {levelLabels.map((title, i) => (
-              <Link to={'/hoc?level=' + (i + 1)} key={title}>
+              <Link to={'/learn?level=' + (i + 1)} key={title}>
                 <img
                   src={'/course-media/level-' + (i + 1) + '.webp'}
                   width="800"
@@ -99,7 +99,7 @@ export function LandingPage() {
         <section>
           <h2>
             Chạm để nghe{' '}
-            <Link to="/tra-tu">
+            <Link to="/dictionary">
               Tra từ tiếng Trung <ChevronRight size={16} />
             </Link>
           </h2>

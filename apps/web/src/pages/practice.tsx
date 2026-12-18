@@ -1,3 +1,4 @@
+import { ReadCheck } from '../components/readCheck';
 import { claimAudio, playVoice } from '../mandarin';
 import { useEffect, useRef, useState } from 'react';
 import { getMaterial } from '../materials';
@@ -72,12 +73,12 @@ export function Sound({ src, text }: { src: string; text: string }) {
   );
 }
 
-export function RecordVoice({ done }: { done: () => void }) {
+export function RecordVoice({ text, lang, done }: { text: string; lang: import("../grading").StudyLanguage; done?: () => void }) {
   const recorder = useRef<MediaRecorder>();
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [recording, setRecording] = useState(false);
-  const [heard, setHeard] = useState(false);
+
   const [message, setMessage] = useState('');
   const alive = useRef(true);
   useEffect(() => {
@@ -119,7 +120,7 @@ export function RecordVoice({ done }: { done: () => void }) {
         if (blob.size) setUrl(URL.createObjectURL(blob));
         else setMessage('Không có âm thanh. Hãy ghi lại.');
       };
-      setHeard(false);
+
       setUrl('');
       rec.start();
       setRecording(true);
@@ -135,17 +136,18 @@ export function RecordVoice({ done }: { done: () => void }) {
   }
   return (
     <>
-      <p>
-        Nghe mẫu, đọc theo rồi nghe lại để so cách phát âm và nhịp. Bản ghi chỉ ở trên thiết bị và sẽ mất khi
-        chuyển câu.
-      </p>
+      {!recording && !busy && <ReadCheck text={text} lang={lang} done={done} />}
+      <details className="practice-playback">
+        <summary>Ghi âm riêng để nghe lại</summary>
+        <p>Bản ghi này chỉ nằm trên thiết bị. Để chấm nội dung, dùng “Đọc và kiểm tra”.</p>
       <button className="hl-main" disabled={busy} onClick={start}>
         <Mic size={18} />
         {recording ? 'Dừng ghi' : url ? 'Ghi lại' : 'Ghi âm • 20 giây'}
       </button>
-      {url && <audio controls src={url} onEnded={() => setHeard(true)} />}
-      {heard && <button onClick={done}>Tôi đã nghe lại và tự đối chiếu</button>}
+      {url && <audio controls src={url} />}
+
       <p role="status">{message}</p>
+      </details>
     </>
   );
 }
