@@ -1,6 +1,6 @@
 import json,pathlib
 from pypinyin import lazy_pinyin,Style
-w=json.load(open('src/hsk.json'))[:1200]
+w=json.load(open('catalog/hsk.json'))[:1200]
 for level in (5,6):
     source={x['simplified']:x for x in json.load(open(f'/source/wordlists/exclusive/old/{level}.json'))}
     for i,line in enumerate(open('words.txt')):
@@ -16,5 +16,5 @@ for level in (5,6):
             w.append(dict(z=z,p=p,v=v,l=level))
 assert len(w)==1500
 
-with open('src/hsk.json','w') as f:
+with open('catalog/hsk.json','w') as f:
     f.write('[\n'+',\n'.join('  '+json.dumps(x,ensure_ascii=False) for x in w)+'\n]\n')

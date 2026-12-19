@@ -122,46 +122,65 @@ pub async fn get_course_by_slug(db: &PgPool, slug: &str, user_id: Option<&str>) 
     Ok(CourseDetail { course, level, category, progress, modules })
 }
 
-pub async fn get_lesson(db: &PgPool, lesson_id: &str, user_id: Option<&str>) -> AppResult<LessonDetail> {
+pub async fn get_lesson(db: &PgPool, lesson_id: &str, user_id: Option<&str>, section: Option<u8>) -> AppResult<LessonDetail> {
     let lesson: Lesson = sqlx::query_as(r#"SELECT * FROM "Lesson" WHERE "id" = $1 AND "status" = 'PUBLISHED'"#)
         .bind(lesson_id)
         .fetch_optional(db)
         .await?
         .ok_or_else(|| AppError::not_found("Không tìm thấy bài học."))?;
     let module = module_with_course_ref(db, &lesson.module_id).await?;
-    let sections = lesson_sections(db, lesson_id).await?;
-    let content_blocks = lesson_content_blocks(db, lesson_id).await?;
-    let lesson_words: Vec<LessonWord> = sqlx::query_as(
-        r#"SELECT lv."lessonId", lv."vocabularyId", lv."sortOrder", v.*
-           FROM "LessonVocabulary" lv JOIN "Vocabulary" v ON v."id" = lv."vocabularyId"
-           WHERE lv."lessonId" = $1 ORDER BY lv."sortOrder" ASC"#,
-    )
-    .bind(lesson_id)
-    .fetch_all(db)
-    .await?;
-
-    let listening: Vec<ListeningExercise> =
-        sqlx::query_as(r#"SELECT * FROM "ListeningExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
-            .bind(lesson_id)
-            .fetch_all(db)
-            .await?;
-    let listening = attach_questions(db, "ListeningQuestion", listening, |e| e.id.clone()).await?;
-    let speaking: Vec<SpeakingExercise> =
-        sqlx::query_as(r#"SELECT * FROM "SpeakingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
-            .bind(lesson_id)
-            .fetch_all(db)
-            .await?;
-    let reading: Vec<ReadingExercise> = sqlx::query_as(r#"SELECT * FROM "ReadingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
+    let wants = |n| section.is_none() || section == Some(n);
+    let sections = if section.is_none() { lesson_sections(db, lesson_id).await? } else { Vec::new() };
+    let content_blocks = if wants(1) { lesson_content_blocks(db, lesson_id).await? } else { Vec::new() };
+    let lesson_words = if wants(2) {
+        sqlx::query_as::<_, LessonWord>(
+            r#"SELECT lv."lessonId", lv."vocabularyId", lv."sortOrder", v.*
+               FROM "LessonVocabulary" lv JOIN "Vocabulary" v ON v."id" = lv."vocabularyId"
+               WHERE lv."lessonId" = $1 ORDER BY lv."sortOrder" ASC"#,
+        )
         .bind(lesson_id)
         .fetch_all(db)
-        .await?;
-    let reading = attach_questions(db, "ReadingQuestion", reading, |e| e.id.clone()).await?;
-    let writing: Vec<WritingExercise> = sqlx::query_as(r#"SELECT * FROM "WritingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
-        .bind(lesson_id)
-        .fetch_all(db)
-        .await?;
-    let quizzes = lesson_quizzes(db, lesson_id).await?;
-
+        .await?
+    } else {
+        Vec::new()
+    };
+    let listening = if wants(3) {
+        let listening: Vec<ListeningExercise> =
+            sqlx::query_as(r#"SELECT * FROM "ListeningExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
+                .bind(lesson_id)
+                .fetch_all(db)
+                .await?;
+        attach_questions(db, "ListeningQuestion", listening, |e| e.id.clone()).await?
+    } else {
+        Vec::new()
+    };
+    let speaking = if wants(4) {
+        sqlx::query_as::<_, SpeakingExercise>(r#"SELECT * FROM "SpeakingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
+            .bind(lesson_id)
+            .fetch_all(db)
+            .await?
+    } else {
+        Vec::new()
+    };
+    let reading = if wants(5) {
+        let reading: Vec<ReadingExercise> =
+            sqlx::query_as(r#"SELECT * FROM "ReadingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
+                .bind(lesson_id)
+                .fetch_all(db)
+                .await?;
+        attach_questions(db, "ReadingQuestion", reading, |e| e.id.clone()).await?
+    } else {
+        Vec::new()
+    };
+    let writing = if wants(6) {
+        sqlx::query_as::<_, WritingExercise>(r#"SELECT * FROM "WritingExercise" WHERE "lessonId" = $1 ORDER BY "sortOrder" ASC"#)
+            .bind(lesson_id)
+            .fetch_all(db)
+            .await?
+    } else {
+        Vec::new()
+    };
+    let quizzes = if section.is_none() { lesson_quizzes(db, lesson_id).await? } else { Vec::new() };
     let progress = match user_id {
         Some(user_id) => {
             sqlx::query_as(r#"SELECT * FROM "UserLessonProgress" WHERE "userId" = $1 AND "lessonId" = $2"#)

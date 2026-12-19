@@ -1,7 +1,7 @@
 import json
 from pypinyin import lazy_pinyin,Style
-def read(n):return json.load(open('src/'+n+'.json'))
-def save(n,x):open('src/'+n+'.json','w').write(json.dumps(x,indent=2,ensure_ascii=False)+'\n')
+def read(n):return json.load(open('catalog/'+n+'.json'))
+def save(n,x):open('catalog/'+n+'.json','w').write(json.dumps(x,indent=2,ensure_ascii=False)+'\n')
 def py(z):
  p=' '.join(lazy_pinyin(z,style=Style.TONE))
  return p.replace('xià zài','xià zǎi').replace('biàn dé','biàn de').replace('hé tóng','hé tong')

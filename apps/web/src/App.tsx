@@ -1,62 +1,64 @@
+import { useLanguages } from './features/study/accountProgress';
+import { LanguageSetup } from './features/auth/LanguageSetup';
 import { ThemeSync } from './components/theme';
-import {useAccountProgress} from './accountProgress';
+import {useAccountProgress} from './features/study/accountProgress';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { AppShell, AuthGate } from './components/layout';
 
 import { lazy, Suspense } from 'react';
-import { courses } from './worldProgress';
-import { LandingPage } from './pages/landing';
+import { courses } from './features/study/worldProgress';
+import { LandingPage } from './features/catalog/landing';
 
 import { InstallPrompt } from './components/install';
 import { NotFoundPage } from './components/states';
 import { useAuthStore } from './stores/auth.store';
 
-const SituationPage = lazy(() => import('./pages/situations'));
-const LoginPage = lazy(async () => ({ default: (await import('./pages/auth')).LoginPage }));
-const RegisterPage = lazy(async () => ({ default: (await import('./pages/auth')).RegisterPage }));
-const ForgotPasswordPage = lazy(async () => ({ default: (await import('./pages/auth')).ForgotPasswordPage }));
-const DashboardPage = lazy(async () => ({ default: (await import('./pages/dashboard')).DashboardPage }));
-const CourseDetailPage = lazy(async () => ({ default: (await import('./pages/courses')).CourseDetailPage }));
-const CoursesPage = lazy(async () => ({ default: (await import('./pages/courses')).CoursesPage }));
-const LessonPage = lazy(async () => ({ default: (await import('./pages/lesson')).LessonPage }));
-const CharactersPage = lazy(async () => ({ default: (await import('./pages/learning')).CharactersPage }));
-const GrammarPage = lazy(async () => ({ default: (await import('./pages/learning')).GrammarPage }));
-const RadicalsPage = lazy(async () => ({ default: (await import('./pages/learning')).RadicalsPage }));
-const ReviewPage = lazy(async () => ({ default: (await import('./pages/learning')).ReviewPage }));
-const SkillPage = lazy(async () => ({ default: (await import('./pages/learning')).SkillPage }));
-const VocabularyPage = lazy(async () => ({ default: (await import('./pages/learning')).VocabularyPage }));
-const HskPage = lazy(async () => ({ default: (await import('./pages/misc')).HskPage }));
-const NotebookPage = lazy(async () => ({ default: (await import('./pages/misc')).NotebookPage }));
-const NotificationsPage = lazy(async () => ({ default: (await import('./pages/misc')).NotificationsPage }));
-const SearchPage = lazy(async () => ({ default: (await import('./pages/misc')).SearchPage }));
-const SettingsPage = lazy(async () => ({ default: (await import('./pages/misc')).SettingsPage }));
-const LeaderboardPage = lazy(async () => ({ default: (await import('./pages/progress')).LeaderboardPage }));
-const ProfilePage = lazy(async () => ({ default: (await import('./pages/progress')).ProfilePage }));
-const StatisticsPage = lazy(async () => ({ default: (await import('./pages/progress')).StatisticsPage }));
-const AdminCoursesPage = lazy(async () => ({ default: (await import('./pages/admin')).AdminCoursesPage }));
-const AdminHskPage = lazy(async () => ({ default: (await import('./pages/admin')).AdminHskPage }));
+const SituationPage = lazy(() => import('./features/study/situations'));
+const LoginPage = lazy(async () => ({ default: (await import('./features/auth/auth')).LoginPage }));
+const RegisterPage = lazy(async () => ({ default: (await import('./features/auth/auth')).RegisterPage }));
+const ForgotPasswordPage = lazy(async () => ({ default: (await import('./features/auth/auth')).ForgotPasswordPage }));
+const DashboardPage = lazy(async () => ({ default: (await import('./features/account/dashboard')).DashboardPage }));
+const CourseDetailPage = lazy(async () => ({ default: (await import('./features/catalog/courses')).CourseDetailPage }));
+const CoursesPage = lazy(async () => ({ default: (await import('./features/catalog/courses')).CoursesPage }));
+const LessonPage = lazy(async () => ({ default: (await import('./features/study/lesson')).LessonPage }));
+const CharactersPage = lazy(async () => ({ default: (await import('./features/study/learning')).CharactersPage }));
+const GrammarPage = lazy(async () => ({ default: (await import('./features/study/learning')).GrammarPage }));
+const RadicalsPage = lazy(async () => ({ default: (await import('./features/study/learning')).RadicalsPage }));
+const ReviewPage = lazy(async () => ({ default: (await import('./features/study/learning')).ReviewPage }));
+const SkillPage = lazy(async () => ({ default: (await import('./features/study/learning')).SkillPage }));
+const VocabularyPage = lazy(async () => ({ default: (await import('./features/study/learning')).VocabularyPage }));
+const HskPage = lazy(async () => ({ default: (await import('./features/system/misc')).HskPage }));
+const NotebookPage = lazy(async () => ({ default: (await import('./features/system/misc')).NotebookPage }));
+const NotificationsPage = lazy(async () => ({ default: (await import('./features/system/misc')).NotificationsPage }));
+const SearchPage = lazy(async () => ({ default: (await import('./features/system/misc')).SearchPage }));
+const SettingsPage = lazy(async () => ({ default: (await import('./features/system/misc')).SettingsPage }));
+const LeaderboardPage = lazy(async () => ({ default: (await import('./features/account/progress')).LeaderboardPage }));
+const ProfilePage = lazy(async () => ({ default: (await import('./features/account/progress')).ProfilePage }));
+const StatisticsPage = lazy(async () => ({ default: (await import('./features/account/progress')).StatisticsPage }));
+const AdminCoursesPage = lazy(async () => ({ default: (await import('./features/admin/admin')).AdminCoursesPage }));
+const AdminHskPage = lazy(async () => ({ default: (await import('./features/admin/admin')).AdminHskPage }));
 const AdminLessonContentPage = lazy(async () => ({
-  default: (await import('./pages/admin')).AdminLessonContentPage,
+  default: (await import('./features/admin/admin')).AdminLessonContentPage,
 }));
 const AdminLessonsContentTreePage = lazy(async () => ({
-  default: (await import('./pages/admin')).AdminLessonsContentTreePage,
+  default: (await import('./features/admin/admin')).AdminLessonsContentTreePage,
 }));
 const AdminNotificationsPage = lazy(async () => ({
-  default: (await import('./pages/admin')).AdminNotificationsPage,
+  default: (await import('./features/admin/admin')).AdminNotificationsPage,
 }));
-const AdminPage = lazy(async () => ({ default: (await import('./pages/admin')).AdminPage }));
+const AdminPage = lazy(async () => ({ default: (await import('./features/admin/admin')).AdminPage }));
 const AdminStatisticsPage = lazy(async () => ({
-  default: (await import('./pages/admin')).AdminStatisticsPage,
+  default: (await import('./features/admin/admin')).AdminStatisticsPage,
 }));
-const AdminUsersPage = lazy(async () => ({ default: (await import('./pages/admin')).AdminUsersPage }));
+const AdminUsersPage = lazy(async () => ({ default: (await import('./features/admin/admin')).AdminUsersPage }));
 const AdminVocabularyPage = lazy(async () => ({
-  default: (await import('./pages/admin')).AdminVocabularyPage,
+  default: (await import('./features/admin/admin')).AdminVocabularyPage,
 }));
-const World = lazy(async () => ({default:(await import('./pages/world')).World}));
-const Explore = lazy(async () => ({ default: (await import('./pages/explore')).Explore }));
-const Academy = lazy(async () => ({ default: (await import('./pages/academy')).Academy }));
+const World = lazy(async () => ({default:(await import('./features/study/world')).World}));
+const Explore = lazy(async () => ({ default: (await import('./features/study/explore')).Explore }));
+const Academy = lazy(async () => ({ default: (await import('./features/study/academy')).Academy }));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } },
@@ -110,6 +112,7 @@ function englishLocation(pathname: string, search: string, hash: string) {
 }
 
 function Bootstrap() {
+  const { mask } = useLanguages();
   const { pathname, search, hash } = useLocation();
   useEffect(() => {
     if (!hash && pathname !== '/dictionary') window.scrollTo(0, 0);
@@ -125,6 +128,7 @@ function Bootstrap() {
     return () => window.removeEventListener('hanlearn:session-expired', expire);
   }, [bootstrap]);
   const synced=useAccountProgress();
+  if (synced && mask === -1) return <LanguageSetup />;
   if(!synced)return <p role="status">Đang đồng bộ tiến độ…</p>;
   const canonical = englishLocation(pathname, search, hash);
   if (canonical) return <Navigate replace to={canonical} />;

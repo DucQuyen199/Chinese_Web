@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import './styles.css';
-import './admin.css';
-import './hub.css';
-import './explore.css';
-import './dark.css';
-import './sidebar.css';
+import './styles/styles.css';
+import './styles/admin.css';
+import './styles/hub.css';
+import './styles/explore.css';
+import './styles/dark.css';
+import './styles/sidebar.css';
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 

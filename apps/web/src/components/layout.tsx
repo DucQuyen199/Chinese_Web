@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/auth.store';
 import { Brand } from './brand';
-import { SiteHeader } from './navigation';
+import { SiteHeader } from './navigation/navigation';
 import { StudyFooter } from './study';
 
 export function AppShell() {

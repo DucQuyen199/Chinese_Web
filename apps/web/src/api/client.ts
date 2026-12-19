@@ -43,8 +43,8 @@ apiClient.interceptors.response.use(
   },
 );
 
-export async function apiGet<T>(url: string, params?: Record<string, string | number | undefined>) {
-  const response = await apiClient.get<ApiResponse<T>>(url, { params });
+export async function apiGet<T>(url: string, params?: Record<string, string | number | undefined>, signal?: AbortSignal) {
+  const response = await apiClient.get<ApiResponse<T>>(url, { params, signal });
   return response.data.data;
 }
 

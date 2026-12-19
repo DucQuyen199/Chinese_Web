@@ -39,7 +39,7 @@ def encode(y,path):
 if __name__=='__main__':
     for prefix,source in [('w','hsk'),('x','extra')]:
         if os.getenv('PREFIX') and os.getenv('PREFIX')!=prefix:continue
-        for i,w in enumerate(json.load(open('src/'+source+'.json'))):
+        for i,w in enumerate(json.load(open('catalog/'+source+'.json'))):
             if len(w['z'])!=1:continue
             t=to_tone3(w['p'].lower())[-1]
             if t not in '1234':continue

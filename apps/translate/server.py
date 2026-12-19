@@ -21,12 +21,21 @@ sp = sentencepiece.SentencePieceProcessor(model_file=str(root/'sentencepiece.bpe
 mt = ctranslate2.Translator(str(root), compute_type='int8', intra_threads=2)
 gate = asyncio.Semaphore(1)
 
-@lru_cache(4)
+# Pin both model and speaker. Japanese uses pyopenjtalk's bundled mei_normal.
+VOICE_MODELS = {
+    'zh': 'zh/model.onnx',
+    'en': 'tabs-en/en_US-lessac-medium.onnx',
+    'ko': 'tabs-ko/ko_KO-kss_low.onnx',
+    'vi': 'vits-piper-vi_VN-vais1000-medium/vi_VN-vais1000-medium.onnx',
+}
+
+@lru_cache(len(VOICE_MODELS))
 def voice(lang):
     zh = lang == 'zh'
-    folder = root/('zh' if zh else 'vits-piper-vi_VN-vais1000-medium' if lang=='vi' else 'tabs-'+lang)
+    model = root / VOICE_MODELS[lang]
+    folder = model.parent
     vits = so.OfflineTtsVitsModelConfig(
-        model=str(folder/'model.onnx' if zh else next(folder.glob('*.onnx'))),
+        model=str(model),
         tokens=str(folder/'tokens.txt'),
         lexicon=str(folder/'lexicon.txt') if zh else '',
         data_dir='' if zh else str(folder/'espeak-ng-data'))

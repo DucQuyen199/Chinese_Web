@@ -20,6 +20,8 @@ fn valid(lang:&str,k:&str,v:&Value)->bool {
             [lesson, skill, line] if below(lesson, 24) && below(skill, 4) && below(line, 4));
     }
     if lang=="zh" {
+        // Account-wide sidebar choices, stored once alongside the Chinese progress.
+        if k=="sidebarLanguages" { return v.as_u64().is_some_and(|mask| mask <= 15) }
         if k=="last" {return v.as_str().is_some_and(|s|(s.starts_with("/learn?") || s.starts_with("/hoc?")) && s.len()<=512 && !s.contains('\\'))}
         let parts:Vec<_>=k.split('-').collect();
         return v==true && matches!(&parts[..],[a,b,c] if (*a=="scene" && below(b,7) && below(c,4)) || (below(a,150)&&below(b,5)&&below(c,11)));

@@ -79,7 +79,7 @@ def generate(text):
     raise ValueError('Insufficient voiced audio')
 
 def read(name):
-    return json.load(open('src/'+name+'.json'))
+    return json.load(open('catalog/'+name+'.json'))
 
 selected=set(sys.argv[2:])
 scenes = [{'z':s['talk']} for s in read('scenes')]

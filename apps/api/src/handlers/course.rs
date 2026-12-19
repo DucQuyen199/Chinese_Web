@@ -20,8 +20,19 @@ pub async fn detail(State(state): State<AppState>, user: MaybeUser, Path(slug): 
     Ok(ApiResponse::ok(course::get_course_by_slug(&state.db, &slug, user.id()).await?))
 }
 
-pub async fn lesson(State(state): State<AppState>, user: MaybeUser, Path(id): Path<String>) -> AppResult<ApiResponse<LessonDetail>> {
-    Ok(ApiResponse::ok(course::get_lesson(&state.db, &id, user.id()).await?))
+pub async fn lesson(
+    State(state): State<AppState>,
+    user: MaybeUser,
+    Path(id): Path<String>,
+    QueryParams(query): QueryParams,
+) -> AppResult<ApiResponse<LessonDetail>> {
+    let section = query["section"]
+        .as_str()
+        .map(|s| {
+            s.parse::<u8>().ok().filter(|v| *v <= 6).ok_or_else(|| crate::http::error::AppError::bad_request("Mục bài học không hợp lệ."))
+        })
+        .transpose()?;
+    Ok(ApiResponse::ok(course::get_lesson(&state.db, &id, user.id(), section).await?))
 }
 
 pub async fn complete(

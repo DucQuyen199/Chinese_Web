@@ -1,9 +1,9 @@
 import json,miniaudio
 from collections import Counter
-words=json.load(open('src/hsk.json'))
-units=json.load(open('src/units.json'))
+words=json.load(open('catalog/hsk.json'))
+units=json.load(open('catalog/units.json'))
 assert Counter(w['l'] for w in words)=={1:150,2:150,3:300,4:600}
-assert len(units)==len(json.load(open('src/notes.json')))==120
+assert len(units)==len(json.load(open('catalog/notes.json')))==120
 assert len({(w['z'],w['p'],w['v']) for w in words})==1200
 assert all(all(w.values()) for w in words+units)
 chars=set(''.join(w['z'] for w in words))
@@ -11,7 +11,7 @@ for ch in chars:
     data=json.load(open('public/strokes/'+ch+'.json'))
     assert len(data['medians'])==len(data['strokes'])>0 and all(data['medians'])
 print(len(chars),'glyphs')
-for prefix,items in [('w',words),('x',json.load(open('src/extra.json'))),('s',units),('d',[{'z':s['talk']} for s in json.load(open('src/scenes.json'))])]:
+for prefix,items in [('w',words),('x',json.load(open('catalog/extra.json'))),('s',units),('d',[{'z':s['talk']} for s in json.load(open('catalog/scenes.json'))])]:
     durations=[]
     for i,item in enumerate(items):
         d=miniaudio.decode_file('public/audio/'+prefix+str(i)+'.mp3',nchannels=1,sample_rate=22050)

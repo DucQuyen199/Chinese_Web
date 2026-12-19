@@ -1,0 +1,114 @@
+.lesson-switch {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0;
+}
+.lesson-switch :is(button, select), .lesson-exchange .exchange-head button {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.lesson-switch select { width: 100%; min-width: 0; padding: 0 12px; text-overflow: ellipsis; }
+.lesson-switch button { display: grid; place-items: center; padding: 0; }
+.lesson-switch button:disabled { opacity: .35; cursor: default; }
+.lesson-exchange {
+  margin: 16px 0;
+  padding: clamp(12px, 2vw, 22px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  text-align: left;
+}
+.exchange-head, .exchange-head strong { display: flex; align-items: center; gap: 10px; }
+.exchange-head { flex-wrap: wrap; justify-content: space-between; }
+.exchange-head svg { flex-shrink: 0; }
+.lesson-exchange .exchange-head button { padding: 0 14px; font-size: 14px; }
+.exchange-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 12px; margin: 12px 0; }
+.exchange-lines > div {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  gap: 10px; padding: 14px; border-radius: 14px; background: #28978311; overflow-wrap: anywhere;
+}
+.exchange-lines > div + div { background: #ef963c14; }
+.exchange-lines b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); }
+.exchange-lines strong { font-size: 18px; line-height: 1.55; }
+.exchange-lines span { display: block; margin-top: 6px; }
+.lesson-exchange small { font-size: 13px; opacity: .8; }
+
+/* HSK layout shared across the four learning tracks. */
+.world main.wl-course {
+  --accent: #bc372d;
+  --tint: #fff0e6;
+  color: var(--ink);
+}
+.world:has(.wl-course) { background: var(--bg, #f7f9fc); }
+.world main.wl-course :is(.wl-guide > section, .wl-grammar, .wl-study, .wl-units a, .wl-tiles article, .wl-entries article, .wl-chat article) {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.world main.wl-course :is(.wl-units a, .wl-modes a):hover { border-color: var(--accent); }
+.world main.wl-course .wl-modes a[aria-current] { color: white; background: #bc372d; }
+.world main.wl-course .wl-modes a[aria-current] span { color: inherit; }
+.world .hl-school .hl-steps.lesson-six {
+  grid-template-columns: repeat(6, minmax(0,1fr));
+}
+.hl-school.hl-session :is(.lesson-skills,.hl-steps) button {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  min-width: 0;
+  font-weight: 600;
+  padding: 7px 4px;
+  gap: 5px;
+  border-radius: 12px;
+}
+.hl-school.hl-session :is(.lesson-skills,.hl-steps) button[aria-pressed="true"],
+.world .hl-school .hl-next .hl-main {
+  background: #bc372d;
+  color: white;
+  border-color: #bc372d;
+}
+.hl-school.hl-session :is(.lesson-skills,.hl-steps) button:hover { border-color: #bc372d; }
+.wl-course .lesson-focus .hl-examples { background: transparent; border: 0; padding: 0; margin: 0; }
+.world .hl-school .lesson-focus .hl-model {
+  width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center;
+  gap: 10px; overflow-wrap: anywhere;
+}
+.world .lesson-focus .hl-model > .wl-flex { width: 100%; justify-content: center; }
+.world .lesson-focus .hl-model > h3 { font-size: clamp(24px, 2.3vw, 40px); line-height: 1.3; margin: 0; }
+.world .lesson-focus .hl-model > em, .world .lesson-focus .hl-sample b {
+  font-style: normal; font-weight: 650; color: #b4322b;
+}
+.world .lesson-focus .wl-answers { width: 100%; }
+.world .lesson-focus .wl-controls { justify-content: center; }
+.world .lesson-focus .hl-sample { margin-bottom: 18px; }
+.world .lesson-focus .hl-sample h2 { margin: 6px 0; }
+.world .lesson-focus .hl-sample button { vertical-align: middle; }
+.world .lesson-focus form { max-width: 100%; }
+.world .lesson-focus form input { min-width: 0; max-width: 100%; }
+html.dark .world main.wl-course { --accent: #ff998c; --tint: #392825; }
+html.dark .world .lesson-focus :is(.hl-model > em, .hl-sample b) { color: #ff998c; }
+@media (max-width: 850px) {
+  .hl-school.hl-session .lesson-skills button { font-size: 13px; gap: 3px; padding: 5px 2px; }
+  .world .lesson-focus .hl-examples { padding-top: 16px; border-top: 1px solid var(--border); }
+}
+
+.world main.wl-course section.lesson-work { margin-top: 0; }
+.world .hl-school .hl-steps.lesson-six button:last-child { grid-column: auto; }
+.world .lesson-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.world .lesson-heading h1 { flex: 1; font-size: 22px; margin: 0; }
+.world .lesson-heading button[aria-pressed="true"] { background: #bc372d; color: white; }
+@media (max-width: 720px) {
+  .world .lesson-heading { gap: 6px; justify-content: space-between; }
+  .world .lesson-heading h1 { order: 1; flex-basis: 100%; font-size: 19px; }
+  .world main.wl-course .lesson-heading :is(a,button) { font-size: 12px; padding: 6px; }
+}

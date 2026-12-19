@@ -17,8 +17,8 @@ else:
         return np.array(a.samples),tts.sample_rate
 out=Path('/web/public/voices')/lang
 out.mkdir(parents=True,exist_ok=True)
-examples = [{ 'id': item['id'], lang: (item['letter']+' is for '+item['example']+'.' if lang=='en' else item['example'])} for item in json.load(open('/web/src/scripts.json'))[lang]]
-for lesson in json.load(open('/web/src/world.json'))+[{'cards':examples+json.load(open('/web/src/dialogs.json'))['extra']}]+[{'cards':g} for g in json.load(open('/web/src/worldExtra.json'))]:
+examples = [{ 'id': item['id'], lang: (item['letter']+' is for '+item['example']+'.' if lang=='en' else item['example'])} for item in json.load(open('/web/catalog/scripts.json'))[lang]]
+for lesson in json.load(open('/web/catalog/world.json'))+[{'cards':examples+json.load(open('/web/catalog/dialogs.json'))['extra']}]+[{'cards':g} for g in json.load(open('/web/catalog/worldExtra.json'))]:
     for card in lesson['cards']:
         path=out/(str(card['id'])+'.mp3')
         if path.exists(): continue
